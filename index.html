@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen Interno Termitas — NC Plagas</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-light: #e8f1f8;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dce3ec;
+      --green-bg: #dcfce7;
+      --green-border: #16a34a;
+      --green-text: #14532d;
+      --red-bg: #fee2e2;
+      --red-border: #dc2626;
+      --red-text: #7f1d1d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 60px;
+    }
+
+    /* Barra superior fija */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+    }
+
+    .stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .pill.grade-pill {
+      background: #16a34a;
+      display: none;
+    }
+
+    .pill.grade-pill.fail {
+      background: #dc2626;
+    }
+
+    .progress-track {
+      max-width: 920px;
+      margin: 8px auto 0;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #4ade80;
+      transition: width 0.3s ease;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-card h1 {
+      font-size: 1.55rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .field input:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+
+    .instructions {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .instructions ul {
+      margin-left: 18px;
+      margin-top: 4px;
+    }
+
+    .block-title {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      margin: 30px 0 16px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .block-title span {
+      font-size: 0.85rem;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    .question-card {
+      padding: 20px;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .q-num {
+      flex-shrink: 0;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .q-text {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #eef2f6;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    /* Estados tras responder */
+    .option-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+      font-weight: 600;
+    }
+
+    .option-btn.correct .opt-letter {
+      background: var(--green-border);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    .option-btn.wrong .opt-letter {
+      background: var(--red-border);
+      color: #fff;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.6;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: var(--green-bg);
+      border-left: 4px solid var(--green-border);
+      color: var(--green-text);
+    }
+
+    .feedback.ko {
+      background: #fff7ed;
+      border-left: 4px solid var(--red-border);
+      color: #7c2d12;
+    }
+
+    .feedback.blank {
+      background: #f1f5f9;
+      border-left: 4px solid var(--muted);
+      color: var(--text);
+    }
+
+    .feedback .ref {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Caja de finalización */
+    .finish-box {
+      text-align: center;
+      padding: 28px 24px;
+    }
+
+    .finish-box p {
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    /* Panel final de resultados (oculto hasta finalizar) */
+    .summary-card {
+      display: none;
+      border: 2px solid var(--primary);
+      text-align: center;
+    }
+
+    .summary-card.show {
+      display: block;
+    }
+
+    .summary-card h2 {
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .grade-badge.pass {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid var(--green-border);
+    }
+
+    .grade-badge.fail {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border: 1px solid var(--red-border);
+    }
+
+    .big-score {
+      font-size: 3.1rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    .big-score.pass {
+      color: var(--green-border);
+    }
+
+    .big-score.fail {
+      color: var(--red-border);
+    }
+
+    .score-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin: 14px 0 20px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .score-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .block-scores {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+      text-align: left;
+    }
+
+    .block-stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.88rem;
+    }
+
+    .block-stat strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .block-stat .b-grade {
+      margin-top: 4px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 12px 22px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--green-border);
+      color: #fff;
+      font-size: 1.02rem;
+      padding: 13px 28px;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    @media (max-width: 640px) {
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats {
+        gap: 8px;
+        font-size: 0.82rem;
+      }
+      .big-score {
+        font-size: 2.5rem;
+      }
+    }
+
+    @media print {
+      .topbar, .actions, .finish-box {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+
+.exam-hero{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:26px;background:#fff;border:1px solid #d9e0e7;border-radius:16px;padding:26px 28px 24px;margin:16px 0;box-shadow:0 6px 24px rgba(15,40,70,.08);overflow:hidden}
+.exam-hero::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,#0f4c81,#14a3a3)}
+.exam-hero .hero-logo{padding-right:26px;border-right:1px solid #e3e8ee}
+.exam-hero .hero-logo img{display:block;width:190px;height:auto}
+.exam-hero .hero-kicker{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0f4c81;margin-bottom:6px}
+.exam-hero h1{font-size:1.65rem;line-height:1.2;margin:0 0 8px;color:#0f2238;font-weight:800}
+.exam-hero h1 em{color:#0f4c81;font-style:italic}
+.exam-hero .hero-sub{color:#5b6b7c;font-size:.93rem;margin:0 0 14px;line-height:1.45}
+.exam-hero .hero-chips{display:flex;flex-wrap:wrap;gap:8px}
+.exam-hero .hero-chips span{font-size:.82rem;font-weight:600;color:#0f4c81;background:#eaf2fb;border:1px solid #d3e3f5;border-radius:999px;padding:4px 12px}
+@media (max-width:640px){.exam-hero{grid-template-columns:1fr;text-align:center;gap:16px;padding:24px 18px 20px}.exam-hero .hero-logo{border-right:0;padding:0 0 16px;border-bottom:1px solid #e3e8ee}.exam-hero .hero-logo img{margin:0 auto;width:170px}.exam-hero .hero-chips{justify-content:center}.exam-hero h1{font-size:1.4rem}}
+@media print{.exam-hero{box-shadow:none}}
+
+  
+.review-list{margin-top:18px;text-align:left}
+.review-list h3{font-size:1.05rem;color:var(--primary);margin:6px 0 10px}
+.review-item{border:1px solid var(--border);border-left:4px solid var(--red-border);border-radius:8px;padding:10px 14px;margin-bottom:10px;font-size:.92rem;background:#fff}
+.review-item.blank{border-left-color:#94a3b8}
+.review-item .ri-q{font-weight:600;margin-bottom:4px}
+.review-item .ri-bad{color:var(--red-text)}
+.review-item .ri-ok{color:var(--green-text);font-weight:600}
+.review-item .ri-ref{display:block;color:var(--muted);font-size:.84rem;margin-top:4px}
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">NC Plagas · Control de Termitas</div>
+      <div class="stats">
+        <span class="pill" id="answeredCount">Respondidas: 0 / 30</span>
+        <span class="pill grade-pill" id="topGradePill">Nota: 0,00 / 10</span>
+        <span class="pill" id="timerDisplay">⏱ 45:00</span>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+  </div>
+
+  <main class="container">
+    <header class="exam-hero">
+      <div class="hero-logo"><img src="logo-nc-plagas.png" alt="NC Plagas" width="190" height="82"></div>
+      <div class="hero-text">
+        <span class="hero-kicker">Evaluación técnica · Operarios</span>
+        <h1>Examen Interno de Control de <em>Termitas</em></h1>
+        <p class="hero-sub">PNE 56418 (protocolo en cascos urbanos) y guía «Termitas. Tratamiento y métodos de control»</p>
+        <div class="hero-chips"><span>30 preguntas al azar</span><span>4 bloques</span><span>45 minutos</span><span>Banco de 77 preguntas</span></div>
+      </div>
+    </header>
+    <section class="card header-card">
+
+      <div class="meta-grid">
+        <div class="field">
+          <label for="operario">Nombre y apellidos del operario (obligatorio)</label>
+          <input type="text" id="operario" required aria-required="true" placeholder="Escribe tu nombre completo..." />
+          <p style="color: var(--muted); font-size: 0.85rem; margin: 6px 0 0;">Sin nombre no se podrá finalizar ni enviar el examen. El nombre aparecerá en el resultado impreso.</p>
+        </div>
+      </div>
+
+      <div class="instructions">
+        <strong>Instrucciones:</strong>
+        <ul>
+          <li>Cada vez que abres o reinicias la página se genera un examen distinto de <strong>30 preguntas</strong> elegidas al azar de un banco de 77, en 4 bloques. Tiempo: <strong>45 minutos</strong>, que empiezan a contar al responder la primera pregunta.</li>
+          <li>Cada acierto suma <strong>1 punto</strong>. Las respuestas incorrectas y en blanco valen <strong>0 puntos</strong>.</li>
+          <li>Al pulsar una opción, la <strong>respuesta correcta se marcará en verde</strong> y verás la explicación y la <strong>fuente</strong> (documento, apartado y página).</li>
+          <li>Al finalizar verás la <strong>nota de 0 a 10</strong> y la lista de preguntas falladas o en blanco con su respuesta correcta y su fuente.</li>
+          <li><strong>Es obligatorio escribir tu nombre y apellidos</strong> para finalizar y ver la nota.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div id="quizContainer"></div>
+
+    <!-- Botón para finalizar examen -->
+    <section class="card finish-box" id="finishBox">
+      <p id="finishHint">Cuando hayas respondido todas las preguntas, pulsa el botón para finalizar el examen y obtener tu nota sobre 10.</p>
+      <button class="btn btn-success" onclick="finishExam(false)">Finalizar examen y calcular nota</button>
+    </section>
+
+    <!-- Panel de calificación final (solo visible al terminar) -->
+    <section class="card summary-card" id="summaryCard">
+      <h2>Resultado Final del Examen</h2>
+      <div id="operarioSummary" style="color: var(--muted); font-size: 0.95rem; margin-bottom: 10px;"></div>
+      <div class="grade-badge" id="gradeBadge"></div>
+      <div class="big-score" id="finalGrade10">0,00 / 10</div>
+
+      <div class="score-breakdown">
+        <span class="score-chip" id="statHits">Aciertos: 0 / 30</span>
+        <span class="score-chip" id="statWrong">Errores: 0</span>
+        <span class="score-chip" id="statBlank">En blanco: 0</span>
+        <span class="score-chip" id="statTime">Tiempo: 00:00</span>
+      </div>
+
+      <div class="block-scores" id="blockScores"></div>
+      <div class="review-list" id="reviewList"></div>
+      <p id="registroEstado" style="color: var(--muted); font-size: 0.95rem; margin-top: 12px;"></p>
+
+      <div class="actions">
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / Guardar PDF</button>
+        <button class="btn btn-secondary" onclick="resetQuiz()">Nuevo examen</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ===== Banco de preguntas (77). Fuentes: PNE 56418 y guía «Termitas. Tratamiento y métodos de control».
+    // Para añadir preguntas: copia un objeto, pon un id nuevo, el bloque (1-4), la respuesta correcta y 3 distractores.
+    const BANK = [
+ {
+  "id": "N01",
+  "block": 1,
+  "text": "¿Cuántas especies de termitas existen aproximadamente en el mundo según la norma?",
+  "correct": "Más de 2 600",
+  "wrong": [
+   "Unas 300",
+   "Más de 12 000",
+   "Menos de 500"
+  ],
+  "justification": "La norma indica más de 2 600 especies, sobre todo en climas tropicales y subtropicales, de las que apenas un centenar causan plagas.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 0 Introducción y A.1, p. 2"
+ },
+ {
+  "id": "N02",
+  "block": 1,
+  "text": "Además de R. grassei y R. banyulensis, ¿qué termita subterránea se cita como posible tercera especie en España?",
+  "correct": "Reticulitermes flavipes",
+  "wrong": [
+   "Coptotermes formosanus",
+   "Kalotermes flavicollis",
+   "Cryptotermes brevis"
+  ],
+  "justification": "K. flavicollis y C. brevis son termitas de madera seca; la posible tercera subterránea es R. flavipes.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 0 Introducción, p. 2"
+ },
+ {
+  "id": "N03",
+  "block": 1,
+  "text": "¿Qué dos especies de termitas de madera seca cita la norma en España?",
+  "correct": "Kalotermes flavicollis y Cryptotermes brevis",
+  "wrong": [
+   "Reticulitermes grassei y R. banyulensis",
+   "Coptotermes gestroi y Heterotermes indicola",
+   "Kalotermes flavicollis y Reticulitermes flavipes"
+  ],
+  "justification": "Las Reticulitermes son subterráneas; las de madera seca citadas son K. flavicollis y C. brevis.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 0 Introducción, p. 2"
+ },
+ {
+  "id": "N04",
+  "block": 2,
+  "text": "¿Qué porcentaje de los cascos históricos españoles se estima que están afectados en mayor o menor medida por termitas?",
+  "correct": "Más del 80 %",
+  "wrong": [
+   "Alrededor del 25 %",
+   "Cerca del 50 %",
+   "Menos del 10 %"
+  ],
+  "justification": "A falta de datos oficiales, la norma estima que más del 80 % de los cascos históricos están afectados.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 0 Introducción, p. 3"
+ },
+ {
+  "id": "N05",
+  "block": 4,
+  "text": "¿Qué normas estandarizan los servicios de control de organismos nocivos, según la introducción?",
+  "correct": "UNE 171210 y EN 16636",
+  "wrong": [
+   "UNE-EN 335 y UNE-EN 351-1",
+   "UNE-EN 117 y UNE-EN 118",
+   "EN 1995-1-1 y DB SE-M"
+  ],
+  "justification": "La norma cita UNE 171210 (buenas prácticas DDD) y EN 16636 (servicios de gestión de plagas).",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 0 Introducción, p. 3"
+ },
+ {
+  "id": "N06",
+  "block": 4,
+  "text": "¿Por qué, según la norma, las administraciones no están obligadas a controlar las termitas?",
+  "correct": "Porque no están consideradas plaga de interés sanitario",
+  "wrong": [
+   "Porque solo afectan a madera privada",
+   "Porque existe una ley estatal que lo delega en los propietarios",
+   "Porque su control corresponde a las aseguradoras"
+  ],
+  "justification": "La norma señala que las termitas no están consideradas plaga de interés sanitario y por tanto de obligado control.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 0 Introducción, p. 3"
+ },
+ {
+  "id": "N07",
+  "block": 3,
+  "text": "Según las definiciones, ¿qué es una barrera fisicoquímica?",
+  "correct": "Un material que impide o dificulta el paso de las termitas e incorpora un producto químico o biocida",
+  "wrong": [
+   "Los materiales del edificio impregnados con biocidas",
+   "Una zanja perimetral rellena de grava",
+   "Una malla metálica sin ningún tratamiento"
+  ],
+  "justification": "La barrera química es el material del edificio impregnado; la fisicoquímica es un material barrera que además lleva biocida.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 3.3, p. 4"
+ },
+ {
+  "id": "N08",
+  "block": 4,
+  "text": "¿Cuándo se considera controlada una plaga de termitas según la definición 3.10?",
+  "correct": "Cuando no se detecta su presencia ni nuevos síntomas durante al menos una temporada de máxima actividad",
+  "wrong": [
+   "Cuando se han colocado todas las estaciones de cebo",
+   "Cuando han pasado 3 meses sin capturas",
+   "Cuando el técnico firma el certificado de aplicación"
+  ],
+  "justification": "El criterio es la ausencia de presencia o nuevos síntomas durante al menos una temporada de máxima actividad termítica.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 3.10, p. 5"
+ },
+ {
+  "id": "N09",
+  "block": 4,
+  "text": "En la Península Ibérica, ¿con qué épocas suele coincidir la máxima actividad termítica?",
+  "correct": "Primavera y otoño",
+  "wrong": [
+   "Verano e invierno",
+   "Solo verano",
+   "Solo invierno"
+  ],
+  "justification": "La definición de control de la plaga indica que la máxima actividad suele coincidir con primavera y otoño.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 3.10, p. 5"
+ },
+ {
+  "id": "N10",
+  "block": 4,
+  "text": "¿Qué es la durabilidad natural de la madera?",
+  "correct": "Su resistencia intrínseca a los organismos destructores",
+  "wrong": [
+   "La resistencia que se consigue aplicando un tratamiento",
+   "El contenido de humedad de equilibrio",
+   "La clase de uso según UNE-EN 335"
+  ],
+  "justification": "La durabilidad natural es intrínseca; la conferida es la que se consigue con un tratamiento.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 3.12, p. 5"
+ },
+ {
+  "id": "N11",
+  "block": 3,
+  "text": "¿Qué son los inhibidores metabólicos?",
+  "correct": "Biocidas que interfieren en procesos fisiológicos celulares, como la respiración mitocondrial o la neurotransmisión",
+  "wrong": [
+   "Biocidas que impiden la síntesis de quitina",
+   "Sustratos de celulosa sin materia activa",
+   "Repelentes que forman una barrera física"
+  ],
+  "justification": "Los RCI afectan al crecimiento; los inhibidores metabólicos alteran procesos celulares como la respiración mitocondrial.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 3.13, p. 5"
+ },
+ {
+  "id": "N12",
+  "block": 4,
+  "text": "¿Qué norma define la figura del responsable técnico citada en la PNE 56418?",
+  "correct": "Real Decreto 830/2010",
+  "wrong": [
+   "Reglamento (UE) 528/2012",
+   "Ley 22/2011",
+   "Real Decreto 1054/2002"
+  ],
+  "justification": "El responsable técnico se define según el Real Decreto 830/2010.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 3.19, p. 5"
+ },
+ {
+  "id": "N13",
+  "block": 1,
+  "text": "¿Qué es la trofalaxia en las termitas?",
+  "correct": "El intercambio de alimento entre individuos, boca-boca y también ano-boca",
+  "wrong": [
+   "La muda del exoesqueleto",
+   "El vuelo nupcial de los alados",
+   "La construcción de túneles de barro"
+  ],
+  "justification": "La trofalaxia es el intercambio de alimento entre individuos; en termitas también ano-boca.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 3.21, p. 6"
+ },
+ {
+  "id": "N14",
+  "block": 4,
+  "text": "¿En cuántas fases se divide el plan de actuación de la norma?",
+  "correct": "Cuatro: activación, diagnóstico, tratamiento, y mantenimiento y vigilancia",
+  "wrong": [
+   "Dos: diagnóstico y tratamiento",
+   "Tres: inspección, tratamiento y garantía",
+   "Cinco: aviso, licitación, diagnóstico, tratamiento y cierre"
+  ],
+  "justification": "El plan tiene 4 fases (véase la tabla 1 de la norma).",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 4, p. 6"
+ },
+ {
+  "id": "N15",
+  "block": 2,
+  "text": "¿Quién es responsable de confirmar la información y activar el plan de actuación?",
+  "correct": "La administración pública local",
+  "wrong": [
+   "La empresa de control de plagas que detecta el foco",
+   "El propietario del inmueble afectado",
+   "El técnico de estructuras"
+  ],
+  "justification": "Cualquier persona puede comunicarlo, pero la administración local confirma y activa el plan.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 4.1, p. 6"
+ },
+ {
+  "id": "N16",
+  "block": 2,
+  "text": "¿Cuál de estos medios técnicos auxiliares cita la norma para la inspección de diagnóstico?",
+  "correct": "Xilohigrómetros y detectores acústicos o electromagnéticos",
+  "wrong": [
+   "Fumigación de prueba",
+   "Trampas de feromonas sexuales",
+   "Análisis de ADN obligatorio en cada edificio"
+  ],
+  "justification": "La norma cita detectores acústicos, electromagnéticos y xilohigrómetros, entre otros.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 4.2.1, p. 7"
+ },
+ {
+  "id": "N17",
+  "block": 2,
+  "text": "¿Qué documento debe elaborarse como resultado de la fase de diagnóstico de la plaga?",
+  "correct": "Un plano de situación de la plaga con su presencia y distribución",
+  "wrong": [
+   "El certificado de eliminación",
+   "El pliego de tratamiento adjudicado",
+   "Un presupuesto cerrado de obra"
+  ],
+  "justification": "El resultado es un plano de situación que establece el nivel de infestación y sirve de punto de partida para el tratamiento.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 4.2.1, p. 7"
+ },
+ {
+  "id": "N18",
+  "block": 2,
+  "text": "Si quien inspecciona observa indicios de pérdida de capacidad portante, ¿qué debe hacer?",
+  "correct": "Informar de inmediato a los técnicos competentes en estructuras",
+  "wrong": [
+   "Apuntalar él mismo los elementos afectados",
+   "Esperar al final del tratamiento para valorarlo",
+   "Comunicarlo solo al propietario"
+  ],
+  "justification": "La norma obliga a informar de inmediato a arquitectos, arquitectos técnicos o ingenieros competentes en estructura.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 4.2.2, p. 7"
+ },
+ {
+  "id": "N19",
+  "block": 2,
+  "text": "¿Cuál de los siguientes es uno de los indicios básicos de posible afectación estructural del apartado 4.2.2?",
+  "correct": "Empotramientos claramente descalzados o asentamientos por aplastamiento",
+  "wrong": [
+   "Presencia de alados en una ventana",
+   "Pintura descascarillada en fachada",
+   "Olor a humedad sin manchas visibles"
+  ],
+  "justification": "Entre los 9 indicios figuran empotramientos descalzados, vigas con fisuras perpendiculares a la fibra, fendas pasantes o flechas excesivas.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 4.2.2, p. 8"
+ },
+ {
+  "id": "N20",
+  "block": 2,
+  "text": "Según el apartado 4.2.2, ¿cómo se describe la rotura o inicio de rotura de una viga?",
+  "correct": "Fisuras y grietas perpendiculares a la fibra",
+  "wrong": [
+   "Fendas paralelas a la fibra por secado",
+   "Manchas oscuras en la testa",
+   "Pérdida de color de la superficie"
+  ],
+  "justification": "El indicio 4 habla de vigas con rotura o inicio de rotura: fisuras y grietas perpendiculares a la fibra.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 4.2.2, p. 8"
+ },
+ {
+  "id": "N21",
+  "block": 3,
+  "text": "¿Qué tratamiento ha resultado más eficiente, según la norma, en actuaciones globales en entornos urbanos?",
+  "correct": "El sistema de cebos",
+  "wrong": [
+   "La barrera química por inyección",
+   "La atmósfera controlada",
+   "Las microondas"
+  ],
+  "justification": "La norma señala el sistema de cebos como el más eficiente en actuaciones globales urbanas.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 4.3, p. 8"
+ },
+ {
+  "id": "N22",
+  "block": 4,
+  "text": "¿Por qué es imprescindible la monitorización tras el tratamiento aunque se haya eliminado la plaga en el ámbito de actuación?",
+  "correct": "Porque las colonias primarias o secundarias pueden estar a cierta distancia del edificio",
+  "wrong": [
+   "Porque los cebos pierden eficacia al mes",
+   "Porque lo exige el Reglamento de biocidas",
+   "Porque las termitas de madera seca colonizan el suelo"
+  ],
+  "justification": "Las subterráneas pueden tener colonias a distancia, por lo que hay que vigilar y mantener.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 4.3, p. 8"
+ },
+ {
+  "id": "N23",
+  "block": 4,
+  "text": "En una edificación tratada con cebos (caso 1), ¿cuál es la duración mínima de la fase de monitorización y vigilancia?",
+  "correct": "No inferior a 24 meses",
+  "wrong": [
+   "6 meses",
+   "12 meses",
+   "5 años obligatorios"
+  ],
+  "justification": "El caso 1 fija una duración no inferior a 24 meses.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 4.4, p. 9"
+ },
+ {
+  "id": "N24",
+  "block": 4,
+  "text": "Si el control se hizo con un método distinto de los cebos, ¿qué alternativa admite la norma a los 24 meses de detectores?",
+  "correct": "Un certificado de eliminación y un programa de mantenimiento o garantía de al menos 24 meses",
+  "wrong": [
+   "Una sola revisión anual durante 12 meses",
+   "Ninguna: solo se admite el sistema de cebos",
+   "Un informe fotográfico final"
+  ],
+  "justification": "La norma admite certificado de eliminación más mantenimiento o garantía de al menos 24 meses.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 4.4, p. 9"
+ },
+ {
+  "id": "N25",
+  "block": 4,
+  "text": "¿Qué característica de las termitas hace que su daño pase habitualmente desapercibido y justifique la vigilancia?",
+  "correct": "Que son lucífugas, es decir, huyen de la luz",
+  "wrong": [
+   "Que solo atacan madera de pino",
+   "Que solo están activas de noche en invierno",
+   "Que no producen ningún residuo"
+  ],
+  "justification": "La norma subraya que las termitas son lucífugas y el deterioro pasa desapercibido para los usuarios.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 4.4, p. 9"
+ },
+ {
+  "id": "N26",
+  "block": 4,
+  "text": "¿Cuánto debe durar la monitorización en edificios con elementos de madera considerados patrimonio protegido (caso 3)?",
+  "correct": "Debe ser continua mientras exista riesgo de ataque",
+  "wrong": [
+   "24 meses exactos",
+   "Un año tras el tratamiento",
+   "No requiere monitorización"
+  ],
+  "justification": "En los casos 2, 3 y 4 la vigilancia se mantiene mientras exista riesgo.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 4.4, p. 9"
+ },
+ {
+  "id": "N27",
+  "block": 4,
+  "text": "¿Con qué criterio se fija la periodicidad de las revisiones de las estaciones?",
+  "correct": "La necesaria para evitar el deterioro o consumo total de cebos o detectores, alterándolos lo mínimo",
+  "wrong": [
+   "Siempre semanal",
+   "Siempre trimestral",
+   "Una vez al año en primavera"
+  ],
+  "justification": "La periodicidad es la necesaria para no agotar los cebos, intentando no alterar la estación para evitar rechazos.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 4.4, p. 10"
+ },
+ {
+  "id": "N28",
+  "block": 4,
+  "text": "¿En qué registro deben estar inscritas las empresas que realicen la vigilancia y monitorización?",
+  "correct": "Registro Oficial de Establecimientos y Servicios Biocidas (ROESB)",
+  "wrong": [
+   "Registro Mercantil",
+   "Registro de la Propiedad",
+   "Registro de Productos Fitosanitarios"
+  ],
+  "justification": "La norma exige empresas registradas en el ROESB.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 4.4, p. 10"
+ },
+ {
+  "id": "N29",
+  "block": 2,
+  "text": "Según la tabla 1, ¿cuál es la duración orientativa de la fase de diagnóstico?",
+  "correct": "1 año (puede ser menor según la actividad y la estación)",
+  "wrong": [
+   "1 mes",
+   "5 años",
+   "24 meses"
+  ],
+  "justification": "La tabla 1 indica 1 año, que puede ser menor según la estación en la que se detecte el ataque.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. Tabla 1, p. 10"
+ },
+ {
+  "id": "N30",
+  "block": 2,
+  "text": "¿Por qué deben revisarse los edificios en rehabilitación aunque estén fuera del área tratada?",
+  "correct": "Porque el maderamen queda al descubierto y se accede a espacios antes inaccesibles",
+  "wrong": [
+   "Porque la obra siempre atrae termitas de madera seca",
+   "Porque lo exige el seguro decenal",
+   "Porque los cebos no funcionan en obra"
+  ],
+  "justification": "En rehabilitación la madera queda a la vista y pueden detectarse termitas en zonas antes inaccesibles.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 5.4, p. 11"
+ },
+ {
+  "id": "N31",
+  "block": 2,
+  "text": "¿Con qué herramientas se hace la inspección inicial, según el apartado 5.4.1.2?",
+  "correct": "Reconocimiento visual, martillo, punzón y xilohigrómetro de resistencia",
+  "wrong": [
+   "Georradar y termografía obligatoria",
+   "Solo resistógrafo",
+   "Muestreo destructivo de todas las vigas"
+  ],
+  "justification": "La inspección inicial es visual, con martillo, punzón y xilohigrómetro de resistencia.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 5.4.1.2, p. 12"
+ },
+ {
+  "id": "N32",
+  "block": 2,
+  "text": "¿Cuál de estos ensayos pertenece a la inspección detallada (5.4.2)?",
+  "correct": "Análisis resistográficos y por ultrasonidos",
+  "wrong": [
+   "Ensayo de deslavado UNE-EN 84",
+   "Prueba de carga hasta rotura",
+   "Fumigación con fosfina"
+  ],
+  "justification": "La inspección detallada incluye resistografía, ultrasonidos, sistemas acústicos e identificación de madera e insecto.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 5.4.2, p. 12"
+ },
+ {
+  "id": "N33",
+  "block": 4,
+  "text": "¿Cómo se gestiona la madera retirada que no vuelve a colocarse en la edificación?",
+  "correct": "Como residuo no peligroso según la Ley 22/2011, recogido por un gestor autorizado",
+  "wrong": [
+   "Se quema en el propio solar",
+   "Se almacena en el sótano del inmueble",
+   "Se reutiliza como leña"
+  ],
+  "justification": "La norma la clasifica como residuo no peligroso y exige un gestor autorizado.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 5.5.1, p. 13"
+ },
+ {
+  "id": "N34",
+  "block": 4,
+  "text": "Si se introduce madera nueva en un edificio donde se ha constatado la presencia de termitas, ¿qué nivel de protección exige la norma?",
+  "correct": "NP5 según UNE-EN 351-1 (tratamiento en profundidad)",
+  "wrong": [
+   "NP1",
+   "NP2 en todas las caras",
+   "Ninguno si la madera es nueva"
+  ],
+  "justification": "Sin ataques basta NP2 en todas las caras; con termitas u hongos se exige NP5.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 5.5.3, p. 14"
+ },
+ {
+  "id": "N35",
+  "block": 4,
+  "text": "En obras con ataques xilófagos constatados, ¿qué tipo de madera queda prohibido usar?",
+  "correct": "Maderas refractarias que no permiten la impregnación, como picea o abeto",
+  "wrong": [
+   "Cualquier madera de frondosa",
+   "Madera laminada encolada",
+   "Madera de pino tratada en autoclave"
+  ],
+  "justification": "La norma prohíbe maderas refractarias (picea, abeto, etc.) porque no se pueden impregnar.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 5.5.3, p. 14"
+ },
+ {
+  "id": "N36",
+  "block": 4,
+  "text": "¿Qué documento se considera base para las medidas de protección de las estructuras de madera frente a xilófagos?",
+  "correct": "El DB SE-M del Código Técnico de la Edificación",
+  "wrong": [
+   "La UNE 171210",
+   "El Reglamento (UE) 528/2012",
+   "La NF P03-200"
+  ],
+  "justification": "La norma toma como base el Documento Básico SE-M del CTE.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 5.6, p. 14"
+ },
+ {
+  "id": "N37",
+  "block": 2,
+  "text": "En obra nueva, ¿qué debe hacerse con los solares donde se proyecta construir?",
+  "correct": "Inspeccionarlos previamente para conocer la posible presencia de termitas",
+  "wrong": [
+   "Aplicar siempre una barrera química preventiva",
+   "Retirar toda la capa vegetal hasta 2 m",
+   "Nada, la norma solo aplica a edificios existentes"
+  ],
+  "justification": "La norma pide inspeccionar previamente los solares o terrenos.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. 5.6.1, p. 15"
+ },
+ {
+  "id": "N38",
+  "block": 1,
+  "text": "Según el anexo A, ¿qué territorio y población pueden alcanzar las colonias de termitas subterráneas?",
+  "correct": "Más de 2 000 m² y más de 5 millones de individuos",
+  "wrong": [
+   "Unos 10 m² y unos miles de individuos",
+   "Unos 100 m² y unos 50 000 individuos",
+   "Más de 1 km² y más de 500 millones"
+  ],
+  "justification": "El anexo A indica más de 2 000 m² y más de 5 millones de individuos.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. A.1, p. 16"
+ },
+ {
+  "id": "N39",
+  "block": 1,
+  "text": "¿Qué casta es la responsable de los daños en el entorno urbano?",
+  "correct": "Las obreras",
+  "wrong": [
+   "Los soldados",
+   "Los reproductores alados",
+   "Las ninfas"
+  ],
+  "justification": "Las obreras alimentan al resto de la colonia y son las responsables de los daños.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. A.1, p. 16"
+ },
+ {
+  "id": "N40",
+  "block": 1,
+  "text": "¿Cuántas especies de termitas subterráneas se han citado en Europa según el anexo A?",
+  "correct": "6",
+  "wrong": [
+   "2",
+   "12",
+   "Más de 50"
+  ],
+  "justification": "El anexo A cita 6 especies de termitas subterráneas en Europa.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. A.1, p. 16"
+ },
+ {
+  "id": "N41",
+  "block": 1,
+  "text": "¿En qué año y ciudad se confirmó la presencia de Cryptotermes brevis en España, según la norma?",
+  "correct": "En 2010, en Barcelona",
+  "wrong": [
+   "En 1995, en Sevilla",
+   "En 2015, en Valencia",
+   "En 2005, en Las Palmas"
+  ],
+  "justification": "El anexo A.2 indica que en 2010 se confirmó C. brevis en Barcelona (la norma es anterior a otras citas posteriores).",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. A.2, p. 16"
+ },
+ {
+  "id": "N42",
+  "block": 1,
+  "text": "¿Qué tamaño tienen como máximo las sociedades de termitas de madera seca?",
+  "correct": "Unos centenares de individuos",
+  "wrong": [
+   "Varios millones",
+   "Unas decenas de miles",
+   "Más de 100 000"
+  ],
+  "justification": "Sus colonias son poco numerosas: como máximo unos centenares de individuos.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. A.2, p. 16"
+ },
+ {
+  "id": "N43",
+  "block": 1,
+  "text": "¿Cuándo se produce la enjambrazón de Kalotermes flavicollis según la norma?",
+  "correct": "De septiembre a noviembre",
+  "wrong": [
+   "De marzo a mayo",
+   "Solo en julio",
+   "Durante todo el año"
+  ],
+  "justification": "Anualmente, de septiembre a noviembre, en numerosas salidas de pequeños grupos.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. A.2, p. 17"
+ },
+ {
+  "id": "N44",
+  "block": 1,
+  "text": "¿Cuál es un indicio característico de las termitas de madera seca?",
+  "correct": "Montoncitos de excrementos junto a las estructuras afectadas",
+  "wrong": [
+   "Tubos o chimeneas de barro en las paredes",
+   "Galerías rellenas de tierra húmeda",
+   "Manchas de micelio blanco"
+  ],
+  "justification": "Los tubos de barro son típicos de las subterráneas; en madera seca destacan los montoncitos de excrementos.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. A.2, p. 17"
+ },
+ {
+  "id": "N45",
+  "block": 1,
+  "text": "¿Por qué se considera a Cryptotermes brevis más insidiosa que K. flavicollis?",
+  "correct": "Porque afecta tanto a madera estructural como a mobiliario",
+  "wrong": [
+   "Porque forma colonias de millones de individuos",
+   "Porque vive en el suelo",
+   "Porque solo ataca árboles urbanos"
+  ],
+  "justification": "C. brevis tiene colonias pequeñas pero ataca madera estructural y muebles.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. A.2, p. 17"
+ },
+ {
+  "id": "N46",
+  "block": 3,
+  "text": "¿Cuáles son las etapas del tratamiento mediante cebos según el anexo B?",
+  "correct": "Colocar estaciones, introducir el biocida tras el contacto y eliminar paulatinamente la colonia",
+  "wrong": [
+   "Inyectar el suelo, colocar estaciones y retirar la madera",
+   "Fumigar, sellar y ventilar",
+   "Colocar estaciones con biocida desde el primer día y retirarlas al mes"
+  ],
+  "justification": "Primero estaciones de control; tras el contacto se introduce el biocida; después, eliminación paulatina.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. B.1.1, p. 18"
+ },
+ {
+  "id": "N47",
+  "block": 3,
+  "text": "¿En qué tipo de producto se encuadran los biocidas para cebos e inyección contra termitas subterráneas?",
+  "correct": "Grupo principal 3 (plaguicidas), TP 18 (insecticidas)",
+  "wrong": [
+   "Grupo principal 2, TP 8 (protectores de la madera)",
+   "Grupo principal 1, TP 2 (desinfectantes)",
+   "Grupo principal 4, TP 21 (antiincrustantes)"
+  ],
+  "justification": "Cebos e inyección: TP 18. Los protectores de madera son TP 8.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. B.1.1 y B.1.2, p. 18"
+ },
+ {
+  "id": "N48",
+  "block": 3,
+  "text": "¿Qué condición es imprescindible para la eficacia de una barrera química por inyección?",
+  "correct": "Que sea continua, sin resquicios por donde pasen las termitas",
+  "wrong": [
+   "Que se aplique solo en el exterior",
+   "Que se renueve cada semana",
+   "Que se combine con microondas"
+  ],
+  "justification": "La barrera ha de ser continua y homogénea; los movimientos de tierra pueden romperla.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. B.1.2, p. 18"
+ },
+ {
+  "id": "N49",
+  "block": 3,
+  "text": "¿En qué tipo de producto se encuadran los protectores de la madera?",
+  "correct": "Grupo principal 2 (conservantes), TP 8",
+  "wrong": [
+   "Grupo principal 3, TP 18",
+   "Grupo principal 3, TP 14",
+   "Grupo principal 1, TP 4"
+  ],
+  "justification": "Los tratamientos de la madera usan productos TP 8 (protectores para maderas).",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. B.1.3, p. 19"
+ },
+ {
+  "id": "N50",
+  "block": 3,
+  "text": "¿Qué limitación tiene el tratamiento químico de los elementos de madera?",
+  "correct": "Protege el elemento tratado pero no actúa directamente sobre la colonia",
+  "wrong": [
+   "Elimina la colonia en 24 horas",
+   "Solo sirve para termitas de madera seca",
+   "No requiere personal especializado"
+  ],
+  "justification": "Los protectores TP 8 no tienen acción directa sobre las colonias de termitas.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. B.1.3, p. 19"
+ },
+ {
+  "id": "N51",
+  "block": 3,
+  "text": "¿Qué significa el nivel de protección NP5?",
+  "correct": "Tratar todas las caras con penetración total de la albura",
+  "wrong": [
+   "Tratamiento superficial de una sola cara",
+   "Penetración de 3 mm en las caras laterales",
+   "Un barnizado decorativo"
+  ],
+  "justification": "NP5 implica tratamiento de todas las caras y penetración total de la albura.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. B.1.3, p. 19"
+ },
+ {
+  "id": "N52",
+  "block": 3,
+  "text": "¿Qué determina la norma UNE-EN 117?",
+  "correct": "El umbral de eficacia de un protector contra Reticulitermes (método de laboratorio)",
+  "wrong": [
+   "La prueba de envejecimiento por deslavado",
+   "Las clases de uso de la madera",
+   "Los requisitos de los servicios de gestión de plagas"
+  ],
+  "justification": "UNE-EN 117: umbral de eficacia; UNE-EN 118: eficacia preventiva; UNE-EN 84: deslavado; UNE-EN 73: evaporación.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. B.1.3, p. 19"
+ },
+ {
+  "id": "N53",
+  "block": 3,
+  "text": "¿Cuál de estos materiales se cita como barrera física contra termitas?",
+  "correct": "Malla de acero inoxidable",
+  "wrong": [
+   "Polietileno con película de insecticida",
+   "Gasolina",
+   "Cebo de celulosa"
+  ],
+  "justification": "Las barreras físicas usan malla de acero inoxidable, ofitas, gravas, granito o basalto; el polietileno con insecticida es fisicoquímica.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. B.1.4, p. 20"
+ },
+ {
+  "id": "N54",
+  "block": 3,
+  "text": "¿En qué caso son especialmente aconsejables las barreras perimetrales físicas o fisicoquímicas?",
+  "correct": "En obra nueva de edificaciones individuales o independientes",
+  "wrong": [
+   "En cascos históricos completos ya infestados",
+   "En muebles y retablos",
+   "En árboles urbanos con K. flavicollis"
+  ],
+  "justification": "Por su naturaleza, la norma las aconseja en obra nueva de edificaciones independientes.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. B.1.4, p. 20"
+ },
+ {
+  "id": "N55",
+  "block": 3,
+  "text": "¿En qué se diferencia el método vacío-vacío del vacío-presión en autoclave?",
+  "correct": "Tiene las mismas fases pero sin aplicar presión, y se usa con protectores oleosos",
+  "wrong": [
+   "Usa CO2 en vez de protector",
+   "Calienta la madera a 60 ºC",
+   "Se hace al aire libre sin cámara"
+  ],
+  "justification": "El vacío-vacío no aplica presión y se emplea para protectores oleosos.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. B.2.1, p. 20"
+ },
+ {
+  "id": "N56",
+  "block": 3,
+  "text": "¿Qué gas se usa principalmente en las cámaras de atmósfera modificada o controlada?",
+  "correct": "CO2",
+  "wrong": [
+   "Fosfina",
+   "Fluoruro de sulfurilo",
+   "Oxígeno puro"
+  ],
+  "justification": "La norma cita principalmente el CO2; el método no deja residuo ni protege frente a futuros ataques.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. B.2.2, p. 20"
+ },
+ {
+  "id": "N57",
+  "block": 3,
+  "text": "¿A qué temperatura mueren los xilófagos tratados con microondas, según la norma?",
+  "correct": "A temperaturas cercanas a los 60 ºC",
+  "wrong": [
+   "A unos 35 ºC",
+   "A más de 120 ºC",
+   "A 0 ºC"
+  ],
+  "justification": "Mueren cerca de 60 ºC sea cual sea su estado; el método no tiene efecto residual.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. B.2.3, p. 21"
+ },
+ {
+  "id": "N58",
+  "block": 4,
+  "text": "¿Qué cualificación mínima pide el modelo de pliego de diagnóstico para quien dirija el proyecto?",
+  "correct": "Nivel 3 de gestión de servicios para el control de organismos nocivos, o titulación universitaria en ciencias con experiencia",
+  "wrong": [
+   "Ninguna en concreto",
+   "Carné de aplicador de fitosanitarios básico",
+   "Título de arquitecto obligatorio"
+  ],
+  "justification": "El pliego C.1 exige como mínimo nivel 3 o titulación universitaria en ciencias con experiencia acreditada.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. C.1, punto 4, p. 23"
+ },
+ {
+  "id": "N59",
+  "block": 4,
+  "text": "¿Qué duración propone el modelo de pliego de tratamiento (C.2)?",
+  "correct": "5 años, prorrogable 2 años más",
+  "wrong": [
+   "1 año sin prórroga",
+   "24 meses prorrogables 6",
+   "10 años"
+  ],
+  "justification": "El contrato modelo dura 5 años y puede prorrogarse 2 más.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. C.2, punto 2, p. 24"
+ },
+ {
+  "id": "N60",
+  "block": 4,
+  "text": "En el modelo de pliego C.2, ¿cuánto dura la fase de control de la plaga?",
+  "correct": "Unos 2 años, justo después de la fase de instalación",
+  "wrong": [
+   "6 meses",
+   "10 años",
+   "Una semana"
+  ],
+  "justification": "Instalación e interceptación: 6 meses (hasta 1 año); control: 2 años; vigilancia: 2-3 años.",
+  "ref": "PNE 56418 (borrador UNE 56418:2016), apdo. C.2, punto 3, p. 25"
+ },
+ {
+  "id": "G01",
+  "block": 3,
+  "text": "¿Por qué no deben usarse remedios caseros como la gasolina sobre madera con termitas?",
+  "correct": "Porque dispersan la plaga y la gasolina no está permitida como biocida",
+  "wrong": [
+   "Porque son caros",
+   "Porque solo matan a los soldados",
+   "Porque dañan el barniz de la madera"
+  ],
+  "justification": "Al ser molestadas, las termitas buscan otro lugar donde alimentarse y la plaga se dispersa.",
+  "ref": "Guía «Termitas. Tratamiento y métodos de control», apdo. Pregunta 1, p. 7"
+ },
+ {
+  "id": "G02",
+  "block": 3,
+  "text": "¿Qué dos tipos de tratamiento contra termitas subterráneas describe la guía?",
+  "correct": "Barreras químicas por inyección y cebos con inhibidores del crecimiento",
+  "wrong": [
+   "Fumigación y microondas",
+   "Calor y frío",
+   "Atmósfera controlada y autoclave"
+  ],
+  "justification": "La guía distingue barreras químicas mediante inyección y cebos alimenticios con IGR.",
+  "ref": "Guía «Termitas. Tratamiento y métodos de control», apdo. Pregunta 3, p. 8"
+ },
+ {
+  "id": "G03",
+  "block": 3,
+  "text": "Según la guía, ¿cada cuánto se perforan suelo, paredes y madera en un tratamiento por inyección?",
+  "correct": "Cada 20 cm, con válvulas anti-retorno",
+  "wrong": [
+   "Cada metro, sin válvulas",
+   "Cada 5 cm, con brocha",
+   "Solo en las esquinas"
+  ],
+  "justification": "Se perfora cada 20 cm y se inyecta a presión con válvulas anti-retorno; además se hace una zanja perimetral.",
+  "ref": "Guía «Termitas. Tratamiento y métodos de control», apdo. Pregunta 5, p. 10"
+ },
+ {
+  "id": "G04",
+  "block": 3,
+  "text": "¿Cuál es la principal ventaja del tratamiento por inyección según la guía?",
+  "correct": "Una protección rápida con efecto residual temporal",
+  "wrong": [
+   "La eliminación de toda la colonia",
+   "Que no usa insecticida",
+   "Que no requiere perforaciones"
+  ],
+  "justification": "El insecticida mata por contacto y deja un efecto residual que protege temporalmente.",
+  "ref": "Guía «Termitas. Tratamiento y métodos de control», apdo. Pregunta 6, p. 11"
+ },
+ {
+  "id": "G05",
+  "block": 3,
+  "text": "¿Qué riesgo biológico implica una barrera química, según la guía?",
+  "correct": "Dividir la colonia y favorecer la creación de subcolonias",
+  "wrong": [
+   "Atraer termitas de madera seca",
+   "Aumentar la humedad de los muros",
+   "Provocar enjambrazones en invierno"
+  ],
+  "justification": "La barrera puede aislar individuos y favorecer nuevas subcolonias; además no elimina la colonia completa.",
+  "ref": "Guía «Termitas. Tratamiento y métodos de control», apdo. Pregunta 7, p. 11"
+ },
+ {
+  "id": "G06",
+  "block": 3,
+  "text": "¿Qué riesgo ambiental destaca la guía en los tratamientos de inyección?",
+  "correct": "La contaminación prolongada del subsuelo y de los acuíferos",
+  "wrong": [
+   "La emisión de CO2",
+   "El ruido",
+   "La radiación"
+  ],
+  "justification": "Un insecticida con alta residualidad en el subsuelo puede contaminar durante mucho tiempo, incluidos los acuíferos.",
+  "ref": "Guía «Termitas. Tratamiento y métodos de control», apdo. Pregunta 7, p. 11"
+ },
+ {
+  "id": "G07",
+  "block": 3,
+  "text": "¿Para qué sirven las estaciones que se colocan en el suelo perimetral en un tratamiento con cebos?",
+  "correct": "Para monitorizar la actividad y detectar reinfestaciones",
+  "wrong": [
+   "Para inyectar insecticida en el suelo",
+   "Para atraer termitas de madera seca",
+   "Para medir la humedad del terreno"
+  ],
+  "justification": "Las estaciones perimetrales monitorizan durante y después del tratamiento para detectar reinfestaciones.",
+  "ref": "Guía «Termitas. Tratamiento y métodos de control», apdo. Pregunta 8, p. 12"
+ },
+ {
+  "id": "G08",
+  "block": 1,
+  "text": "¿Qué es la quitina?",
+  "correct": "Un carbohidrato que forma parte del exoesqueleto de los artrópodos",
+  "wrong": [
+   "Una proteína de la saliva de las obreras",
+   "Una enzima que digiere la celulosa",
+   "Una feromona de rastro"
+  ],
+  "justification": "La quitina da resistencia y dureza al exoesqueleto.",
+  "ref": "Guía «Termitas. Tratamiento y métodos de control», apdo. Pregunta 9, p. 15"
+ },
+ {
+  "id": "G09",
+  "block": 3,
+  "text": "¿Cómo actúan los reguladores del crecimiento (IGR) usados en los cebos?",
+  "correct": "Impiden la producción de quitina e interfieren en la muda",
+  "wrong": [
+   "Paralizan el sistema nervioso al contacto",
+   "Deshidratan a la termita",
+   "Repelen a las obreras"
+  ],
+  "justification": "Los IGR inhiben la síntesis de quitina, por lo que la termita no puede completar la muda.",
+  "ref": "Guía «Termitas. Tratamiento y métodos de control», apdo. Pregunta 10, p. 16"
+ },
+ {
+  "id": "G10",
+  "block": 3,
+  "text": "¿Por qué los IGR tienen baja toxicidad para los vertebrados?",
+  "correct": "Porque afectan básicamente a artrópodos, que tienen exoesqueleto",
+  "wrong": [
+   "Porque se usan en dosis mínimas",
+   "Porque se degradan en una hora",
+   "Porque solo se aplican en el exterior"
+  ],
+  "justification": "Actúan sobre la formación del exoesqueleto, que no tienen los vertebrados.",
+  "ref": "Guía «Termitas. Tratamiento y métodos de control», apdo. Pregunta 10, p. 16"
+ },
+ {
+  "id": "G11",
+  "block": 1,
+  "text": "¿Mediante qué mecanismo se transmite el insecticida del cebo a toda la colonia?",
+  "correct": "La trofalaxia",
+  "wrong": [
+   "La enjambrazón",
+   "El acicalamiento con las alas",
+   "La respiración"
+  ],
+  "justification": "Las obreras pasan el alimento, y con él el insecticida, boca a boca o ano a boca.",
+  "ref": "Guía «Termitas. Tratamiento y métodos de control», apdo. Pregunta 11, p. 17"
+ },
+ {
+  "id": "G12",
+  "block": 1,
+  "text": "Según la guía, ¿qué indica la presencia masiva de ácaros en las termitas?",
+  "correct": "Que la colonia está en fase terminal",
+  "wrong": [
+   "Que la colonia está en plena expansión",
+   "Que es una termita de madera seca",
+   "Que el cebo ha sido rechazado"
+  ],
+  "justification": "La guía la presenta como síntoma de colonia en fase terminal.",
+  "ref": "Guía «Termitas. Tratamiento y métodos de control», apdo. Página 18, p. 18"
+ },
+ {
+  "id": "G13",
+  "block": 3,
+  "text": "Según la guía, ¿cuánto se tarda de media en eliminar una colonia con cebos?",
+  "correct": "Unos nueve meses de promedio",
+  "wrong": [
+   "Una semana",
+   "Dos días",
+   "Cinco años"
+  ],
+  "justification": "La guía da un promedio de nueve meses, más o menos según el caso.",
+  "ref": "Guía «Termitas. Tratamiento y métodos de control», apdo. Pregunta 13, p. 21"
+ },
+ {
+  "id": "G14",
+  "block": 3,
+  "text": "¿De qué dos factores depende el tiempo de eliminación con cebos?",
+  "correct": "De los puntos de contacto con la colonia y de su tamaño",
+  "wrong": [
+   "De la marca del cebo y del color de la estación",
+   "De la temperatura del agua y del tipo de suelo",
+   "Del número de técnicos y de la hora de la visita"
+  ],
+  "justification": "Cuantas más estaciones ocupadas, más termitas alcanza el cebo y mayor es la mortalidad.",
+  "ref": "Guía «Termitas. Tratamiento y métodos de control», apdo. Pregunta 13, p. 21"
+ },
+ {
+  "id": "G15",
+  "block": 3,
+  "text": "¿Cuál es la principal desventaja de los cebos según la guía?",
+  "correct": "Que la eliminación no es inmediata y hay que esperar algunos meses",
+  "wrong": [
+   "Que dividen la colonia",
+   "Que contaminan los acuíferos",
+   "Que hay que perforar cada 20 cm"
+  ],
+  "justification": "Los cebos eliminan la colonia, pero no de forma inmediata.",
+  "ref": "Guía «Termitas. Tratamiento y métodos de control», apdo. Pregunta 15, p. 23"
+ },
+ {
+  "id": "G16",
+  "block": 3,
+  "text": "¿Qué tratamiento recomienda la guía para las termitas de madera seca por ser más eficaz y menos contaminante?",
+  "correct": "Los tratamientos de choque térmico",
+  "wrong": [
+   "Los cebos en el suelo",
+   "Las barreras químicas perimetrales",
+   "Los remedios caseros"
+  ],
+  "justification": "Viven dentro de la madera; pueden tratarse con protector inyectado, pero se recomienda el choque térmico.",
+  "ref": "Guía «Termitas. Tratamiento y métodos de control», apdo. Pregunta 16, p. 24"
+ },
+ {
+  "id": "G17",
+  "block": 4,
+  "text": "Según la guía, ¿dónde deben estar registrados los productos para el control de termitas?",
+  "correct": "En la Dirección General de Salud Pública del Ministerio de Sanidad",
+  "wrong": [
+   "En el Registro Mercantil",
+   "En el Ministerio de Agricultura como fitosanitarios",
+   "En el Colegio de Arquitectos"
+  ],
+  "justification": "Además, las empresas deben estar en el Registro de Establecimientos y Servicios Biocidas.",
+  "ref": "Guía «Termitas. Tratamiento y métodos de control», apdo. Pregunta 17, p. 24"
+ }
+];
+
+    // Bloques y número de preguntas que entran en cada examen (total 30)
+    const blocks = [
+      { id: 1, title: "Bloque 1. Biología, especies e identificación", count: 7 },
+      { id: 2, title: "Bloque 2. Diagnóstico, inspección y riesgo estructural", count: 7 },
+      { id: 3, title: "Bloque 3. Métodos de tratamiento", count: 9 },
+      { id: 4, title: "Bloque 4. Plan de actuación, vigilancia y normativa", count: 7 }
+    ];
+
+    // Registro opcional de resultados en un formulario de Google.
+    // Déjalo vacío para no enviar nada. Si creas un formulario, pon aquí su URL .../formResponse
+    // y los "entry.XXXX" de cada campo en FORM_FIELDS.
+    const FORM_URL = "";
+    const FORM_FIELDS = { nombre: "", fecha: "", nota: "", aciertos: "", errores: "", blanco: "", tiempo: "", bloques: "" };
+
+    const TOTAL_SECONDS = 45 * 60;
+    const letters = ["A", "B", "C", "D"];
+    let questions = [];
+    let userAnswers = {};
+    let secondsLeft = TOTAL_SECONDS;
+    let timerInterval = null;
+    let timerStarted = false;
+    let examFinished = false;
+    let timeUp = false;
+    let resultadoEnviado = false;
+
+    function esc(s) {
+      return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // Genera un examen nuevo: preguntas al azar por bloque y opciones barajadas
+    function generateExam() {
+      questions = [];
+      let n = 1;
+      blocks.forEach((b) => {
+        const pool = shuffle(BANK.filter((q) => q.block === b.id)).slice(0, b.count);
+        b.count = pool.length;
+        pool.forEach((q) => {
+          const options = shuffle([q.correct, ...q.wrong]);
+          questions.push({
+            id: n++, bankId: q.id, block: b.id, text: q.text, options,
+            correct: options.indexOf(q.correct), justification: q.justification, ref: q.ref
+          });
+        });
+      });
+    }
+
+    function formatTime(totalSec) {
+      const m = String(Math.floor(totalSec / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function formatGrade(value) {
+      return value.toFixed(2).replace(".", ",");
+    }
+
+    function getQualification(grade10) {
+      if (grade10 >= 9) return { label: "SOBRESALIENTE · APTO", pass: true };
+      if (grade10 >= 7) return { label: "NOTABLE · APTO", pass: true };
+      if (grade10 >= 6) return { label: "BIEN · APTO", pass: true };
+      if (grade10 >= 5) return { label: "SUFICIENTE · APTO", pass: true };
+      return { label: "INSUFICIENTE · NO APTO", pass: false };
+    }
+
+    function prepareTimer() {
+      clearInterval(timerInterval);
+      timerStarted = false;
+      secondsLeft = TOTAL_SECONDS;
+      document.getElementById("timerDisplay").textContent = `⏱ ${formatTime(secondsLeft)}`;
+    }
+
+    function startTimer() {
+      if (timerStarted || examFinished) return;
+      timerStarted = true;
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (examFinished) {
+          clearInterval(timerInterval);
+          return;
+        }
+        if (secondsLeft > 0) {
+          secondsLeft--;
+          document.getElementById("timerDisplay").textContent = `⏱ ${formatTime(secondsLeft)}`;
+        } else {
+          clearInterval(timerInterval);
+          document.getElementById("timerDisplay").textContent = "⏱ Tiempo agotado";
+          timeUp = true;
+          finishExam(true);
+        }
+      }, 1000);
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = "";
+
+      blocks.forEach((b) => {
+        const blockHeader = document.createElement("div");
+        blockHeader.className = "block-title";
+        blockHeader.innerHTML = `${esc(b.title)} <span>${b.count} preguntas</span>`;
+        container.appendChild(blockHeader);
+
+        questions.filter((q) => q.block === b.id).forEach((q) => {
+          const card = document.createElement("article");
+          card.className = "card question-card";
+          card.id = `q-${q.id}`;
+          const optsHtml = q.options
+            .map(
+              (opt, idx) => `
+              <button class="option-btn" onclick="selectOption(${q.id}, ${idx})">
+                <span class="opt-letter">${letters[idx]}</span>
+                <span>${esc(opt)}</span>
+              </button>`
+            )
+            .join("");
+          card.innerHTML = `
+            <div class="q-header">
+              <div class="q-num">${q.id}</div>
+              <div class="q-text">${esc(q.text)}</div>
+            </div>
+            <div class="options">${optsHtml}</div>
+            <div class="feedback" id="fb-${q.id}"></div>
+          `;
+          container.appendChild(card);
+        });
+      });
+
+      updateProgress();
+    }
+
+    function feedbackHtml(q, header) {
+      return `
+        <strong>${header}</strong>
+        ${esc(q.justification)}
+        <span class="ref">Fuente: ${esc(q.ref)}</span>
+      `;
+    }
+
+    function selectOption(qId, selectedIdx) {
+      if (examFinished || timeUp || userAnswers[qId] !== undefined) return;
+      startTimer();
+
+      const q = questions.find((item) => item.id === qId);
+      userAnswers[qId] = selectedIdx;
+
+      const buttons = document.getElementById(`q-${qId}`).querySelectorAll(".option-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correct) btn.classList.add("correct");
+        else if (idx === selectedIdx) btn.classList.add("wrong");
+        else btn.classList.add("dimmed");
+      });
+
+      const fb = document.getElementById(`fb-${qId}`);
+      const isCorrect = selectedIdx === q.correct;
+      fb.className = `feedback show ${isCorrect ? "ok" : "ko"}`;
+      fb.innerHTML = feedbackHtml(q, isCorrect ? "✓ Respuesta correcta." : `✗ Incorrecto. La respuesta correcta es la ${letters[q.correct]}.`);
+
+      updateProgress();
+      if (Object.keys(userAnswers).length === questions.length) finishExam(true);
+    }
+
+    function updateProgress() {
+      const answeredTotal = Object.keys(userAnswers).length;
+      document.getElementById("answeredCount").textContent = `Respondidas: ${answeredTotal} / ${questions.length}`;
+      document.getElementById("progressBar").style.width = `${(answeredTotal / questions.length) * 100}%`;
+      const remaining = questions.length - answeredTotal;
+      document.getElementById("finishHint").textContent = remaining > 0
+        ? `Te faltan ${remaining} preguntas por responder. Puedes completarlas o finalizar ahora (las preguntas en blanco valen 0 puntos).`
+        : "Has respondido a todas las preguntas.";
+    }
+
+    function finishExam(autoTriggered) {
+      if (examFinished) return;
+
+      const nombreOperario = document.getElementById("operario").value.trim();
+      if (!nombreOperario) {
+        if (timeUp) {
+          document.getElementById("finishHint").textContent = "Tiempo agotado. Escribe tu nombre y apellidos arriba y pulsa el botón para finalizar el examen.";
+        }
+        alert("Es obligatorio escribir tu nombre y apellidos para finalizar el examen y ver la nota.");
+        document.getElementById("operario").focus();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const unanswered = questions.length - Object.keys(userAnswers).length;
+      if (!autoTriggered && unanswered > 0) {
+        if (!confirm(`Te quedan ${unanswered} preguntas sin responder (puntuarán 0 puntos). ¿Deseas finalizar el examen y calcular tu nota ahora?`)) return;
+      }
+
+      examFinished = true;
+      clearInterval(timerInterval);
+
+      let hits = 0, wrong = 0, blank = 0;
+      const blockHits = {};
+      blocks.forEach((b) => (blockHits[b.id] = 0));
+      const review = [];
+
+      questions.forEach((q) => {
+        const ans = userAnswers[q.id];
+        if (ans === undefined) {
+          blank++;
+          const buttons = document.getElementById(`q-${q.id}`).querySelectorAll(".option-btn");
+          buttons.forEach((btn, idx) => {
+            btn.disabled = true;
+            btn.classList.add(idx === q.correct ? "correct" : "dimmed");
+          });
+          const fb = document.getElementById(`fb-${q.id}`);
+          fb.className = "feedback show blank";
+          fb.innerHTML = feedbackHtml(q, `— Sin responder (0 puntos). La respuesta correcta es la ${letters[q.correct]}.`);
+          review.push({ q, ans });
+        } else if (ans === q.correct) {
+          hits++;
+          blockHits[q.block]++;
+        } else {
+          wrong++;
+          review.push({ q, ans });
+        }
+      });
+
+      const grade10 = (hits / questions.length) * 10;
+      const qual = getQualification(grade10);
+      const elapsedSec = TOTAL_SECONDS - secondsLeft;
+
+      const topPill = document.getElementById("topGradePill");
+      topPill.textContent = `Nota: ${formatGrade(grade10)} / 10`;
+      topPill.className = `pill grade-pill ${qual.pass ? "" : "fail"}`;
+      topPill.style.display = "inline-block";
+
+      document.getElementById("finishBox").style.display = "none";
+      document.getElementById("operarioSummary").textContent = `Operario: ${nombreOperario} · ${new Date().toLocaleString("es-ES")}`;
+
+      const badge = document.getElementById("gradeBadge");
+      badge.textContent = qual.label;
+      badge.className = `grade-badge ${qual.pass ? "pass" : "fail"}`;
+
+      const scoreEl = document.getElementById("finalGrade10");
+      scoreEl.textContent = `${formatGrade(grade10)} / 10`;
+      scoreEl.className = `big-score ${qual.pass ? "pass" : "fail"}`;
+
+      document.getElementById("statHits").textContent = `Aciertos: ${hits} / ${questions.length}`;
+      document.getElementById("statWrong").textContent = `Errores: ${wrong}`;
+      document.getElementById("statBlank").textContent = `En blanco: ${blank}`;
+      document.getElementById("statTime").textContent = `Tiempo: ${formatTime(elapsedSec)}`;
+
+      document.getElementById("blockScores").innerHTML = blocks
+        .map((b) => {
+          const bGrade = b.count ? (blockHits[b.id] / b.count) * 10 : 0;
+          return `
+            <div class="block-stat">
+              <strong>${esc(b.title.split(".")[0])}</strong>
+              ${esc(b.title.split(". ")[1])}
+              <div class="b-grade">${blockHits[b.id]} / ${b.count} aciertos (${formatGrade(bGrade)} / 10)</div>
+            </div>`;
+        })
+        .join("");
+
+      // Lista de preguntas falladas o en blanco, con la respuesta correcta y la fuente
+      const reviewDiv = document.getElementById("reviewList");
+      reviewDiv.innerHTML = review.length === 0
+        ? `<h3>¡Todo correcto! No hay preguntas que revisar.</h3>`
+        : `<h3>Preguntas falladas o en blanco (${review.length})</h3>` + review.map(({ q, ans }) => `
+            <div class="review-item ${ans === undefined ? "blank" : ""}">
+              <div class="ri-q">${q.id}. ${esc(q.text)}</div>
+              ${ans === undefined
+                ? `<div class="ri-bad">En blanco</div>`
+                : `<div class="ri-bad">✗ Tu respuesta: ${letters[ans]}) ${esc(q.options[ans])}</div>`}
+              <div class="ri-ok">✓ Correcta: ${letters[q.correct]}) ${esc(q.options[q.correct])}</div>
+              <div>${esc(q.justification)}</div>
+              <span class="ri-ref">Fuente: ${esc(q.ref)}</span>
+            </div>`).join("");
+
+      registrarResultado({ nombre: nombreOperario, grade10, hits, wrong, blank, elapsedSec, blockHits });
+
+      const summaryCard = document.getElementById("summaryCard");
+      summaryCard.classList.add("show");
+      summaryCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function registrarResultado(datos) {
+      const estado = document.getElementById("registroEstado");
+      if (!FORM_URL || resultadoEnviado) {
+        estado.textContent = "";
+        return;
+      }
+      resultadoEnviado = true;
+      estado.textContent = "Registrando tu resultado…";
+      const valores = {
+        nombre: datos.nombre,
+        fecha: new Date().toLocaleString("es-ES"),
+        nota: formatGrade(datos.grade10),
+        aciertos: String(datos.hits),
+        errores: String(datos.wrong),
+        blanco: String(datos.blank),
+        tiempo: formatTime(datos.elapsedSec),
+        bloques: blocks.map((b) => `${b.title}: ${datos.blockHits[b.id]}/${b.count}`).join("\n")
+      };
+      const params = new URLSearchParams();
+      Object.keys(FORM_FIELDS).forEach((k) => { if (FORM_FIELDS[k]) params.append(FORM_FIELDS[k], valores[k]); });
+      fetch(FORM_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: params.toString()
+      }).then(() => {
+        estado.textContent = "Resultado registrado correctamente.";
+      }).catch(() => {
+        resultadoEnviado = false;
+        estado.textContent = "No se ha podido registrar el resultado. Comprueba tu conexión.";
+      });
+    }
+
+    function resetQuiz() {
+      if (!examFinished && Object.keys(userAnswers).length > 0 &&
+          !confirm("¿Seguro que quieres empezar un examen nuevo y borrar todas las respuestas?")) {
+        return;
+      }
+      userAnswers = {};
+      examFinished = false;
+      timeUp = false;
+      resultadoEnviado = false;
+      document.getElementById("registroEstado").textContent = "";
+      document.getElementById("reviewList").innerHTML = "";
+      document.getElementById("topGradePill").style.display = "none";
+      document.getElementById("summaryCard").classList.remove("show");
+      document.getElementById("finishBox").style.display = "block";
+      generateExam();
+      renderQuiz();
+      prepareTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    generateExam();
+    renderQuiz();
+    prepareTimer();
+  </script>
+</body>
+</html>
