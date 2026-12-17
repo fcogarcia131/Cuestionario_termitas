@@ -1,0 +1,1247 @@
+{
+  "version": 1,
+  "documentos": {
+    "PNE56418": {
+      "titulo": "PNE 56418. Protocolo de actuación en cascos urbanos afectados por ataques de termitas subterráneas (borrador de la UNE 56418:2016)",
+      "archivo": "PNE_56418 norma une cascos urbano.pdf"
+    },
+    "GUIA": {
+      "titulo": "Termitas. Tratamiento y métodos de control (guía divulgativa)",
+      "archivo": "Termitas-tratamiento-y-métodos-de-control.pdf"
+    }
+  },
+  "preguntas": [
+    {
+      "id": "N01",
+      "pregunta": "¿Cuántas especies de termitas existen aproximadamente en el mundo según la norma?",
+      "respuesta_correcta": "Más de 2 600",
+      "distractores": [
+        "Unas 300",
+        "Más de 12 000",
+        "Menos de 500"
+      ],
+      "explicacion": "La norma indica más de 2 600 especies, sobre todo en climas tropicales y subtropicales, de las que apenas un centenar causan plagas.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "0 Introducción y A.1",
+        "pagina": 2
+      }
+    },
+    {
+      "id": "N02",
+      "pregunta": "Además de R. grassei y R. banyulensis, ¿qué termita subterránea se cita como posible tercera especie en España?",
+      "respuesta_correcta": "Reticulitermes flavipes",
+      "distractores": [
+        "Coptotermes formosanus",
+        "Kalotermes flavicollis",
+        "Cryptotermes brevis"
+      ],
+      "explicacion": "K. flavicollis y C. brevis son termitas de madera seca; la posible tercera subterránea es R. flavipes.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "0 Introducción",
+        "pagina": 2
+      }
+    },
+    {
+      "id": "N03",
+      "pregunta": "¿Qué dos especies de termitas de madera seca cita la norma en España?",
+      "respuesta_correcta": "Kalotermes flavicollis y Cryptotermes brevis",
+      "distractores": [
+        "Reticulitermes grassei y R. banyulensis",
+        "Coptotermes gestroi y Heterotermes indicola",
+        "Kalotermes flavicollis y Reticulitermes flavipes"
+      ],
+      "explicacion": "Las Reticulitermes son subterráneas; las de madera seca citadas son K. flavicollis y C. brevis.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "0 Introducción",
+        "pagina": 2
+      }
+    },
+    {
+      "id": "N04",
+      "pregunta": "¿Qué porcentaje de los cascos históricos españoles se estima que están afectados en mayor o menor medida por termitas?",
+      "respuesta_correcta": "Más del 80 %",
+      "distractores": [
+        "Alrededor del 25 %",
+        "Cerca del 50 %",
+        "Menos del 10 %"
+      ],
+      "explicacion": "A falta de datos oficiales, la norma estima que más del 80 % de los cascos históricos están afectados.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "0 Introducción",
+        "pagina": 3
+      }
+    },
+    {
+      "id": "N05",
+      "pregunta": "¿Qué normas estandarizan los servicios de control de organismos nocivos, según la introducción?",
+      "respuesta_correcta": "UNE 171210 y EN 16636",
+      "distractores": [
+        "UNE-EN 335 y UNE-EN 351-1",
+        "UNE-EN 117 y UNE-EN 118",
+        "EN 1995-1-1 y DB SE-M"
+      ],
+      "explicacion": "La norma cita UNE 171210 (buenas prácticas DDD) y EN 16636 (servicios de gestión de plagas).",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "0 Introducción",
+        "pagina": 3
+      }
+    },
+    {
+      "id": "N06",
+      "pregunta": "¿Por qué, según la norma, las administraciones no están obligadas a controlar las termitas?",
+      "respuesta_correcta": "Porque no están consideradas plaga de interés sanitario",
+      "distractores": [
+        "Porque solo afectan a madera privada",
+        "Porque existe una ley estatal que lo delega en los propietarios",
+        "Porque su control corresponde a las aseguradoras"
+      ],
+      "explicacion": "La norma señala que las termitas no están consideradas plaga de interés sanitario y por tanto de obligado control.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "0 Introducción",
+        "pagina": 3
+      }
+    },
+    {
+      "id": "N07",
+      "pregunta": "Según las definiciones, ¿qué es una barrera fisicoquímica?",
+      "respuesta_correcta": "Un material que impide o dificulta el paso de las termitas e incorpora un producto químico o biocida",
+      "distractores": [
+        "Los materiales del edificio impregnados con biocidas",
+        "Una zanja perimetral rellena de grava",
+        "Una malla metálica sin ningún tratamiento"
+      ],
+      "explicacion": "La barrera química es el material del edificio impregnado; la fisicoquímica es un material barrera que además lleva biocida.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "3.3",
+        "pagina": 4
+      }
+    },
+    {
+      "id": "N08",
+      "pregunta": "¿Cuándo se considera controlada una plaga de termitas según la definición 3.10?",
+      "respuesta_correcta": "Cuando no se detecta su presencia ni nuevos síntomas durante al menos una temporada de máxima actividad",
+      "distractores": [
+        "Cuando se han colocado todas las estaciones de cebo",
+        "Cuando han pasado 3 meses sin capturas",
+        "Cuando el técnico firma el certificado de aplicación"
+      ],
+      "explicacion": "El criterio es la ausencia de presencia o nuevos síntomas durante al menos una temporada de máxima actividad termítica.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "3.10",
+        "pagina": 5
+      }
+    },
+    {
+      "id": "N09",
+      "pregunta": "En la Península Ibérica, ¿con qué épocas suele coincidir la máxima actividad termítica?",
+      "respuesta_correcta": "Primavera y otoño",
+      "distractores": [
+        "Verano e invierno",
+        "Solo verano",
+        "Solo invierno"
+      ],
+      "explicacion": "La definición de control de la plaga indica que la máxima actividad suele coincidir con primavera y otoño.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "3.10",
+        "pagina": 5
+      }
+    },
+    {
+      "id": "N10",
+      "pregunta": "¿Qué es la durabilidad natural de la madera?",
+      "respuesta_correcta": "Su resistencia intrínseca a los organismos destructores",
+      "distractores": [
+        "La resistencia que se consigue aplicando un tratamiento",
+        "El contenido de humedad de equilibrio",
+        "La clase de uso según UNE-EN 335"
+      ],
+      "explicacion": "La durabilidad natural es intrínseca; la conferida es la que se consigue con un tratamiento.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "3.12",
+        "pagina": 5
+      }
+    },
+    {
+      "id": "N11",
+      "pregunta": "¿Qué son los inhibidores metabólicos?",
+      "respuesta_correcta": "Biocidas que interfieren en procesos fisiológicos celulares, como la respiración mitocondrial o la neurotransmisión",
+      "distractores": [
+        "Biocidas que impiden la síntesis de quitina",
+        "Sustratos de celulosa sin materia activa",
+        "Repelentes que forman una barrera física"
+      ],
+      "explicacion": "Los RCI afectan al crecimiento; los inhibidores metabólicos alteran procesos celulares como la respiración mitocondrial.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "3.13",
+        "pagina": 5
+      }
+    },
+    {
+      "id": "N12",
+      "pregunta": "¿Qué norma define la figura del responsable técnico citada en la PNE 56418?",
+      "respuesta_correcta": "Real Decreto 830/2010",
+      "distractores": [
+        "Reglamento (UE) 528/2012",
+        "Ley 22/2011",
+        "Real Decreto 1054/2002"
+      ],
+      "explicacion": "El responsable técnico se define según el Real Decreto 830/2010.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "3.19",
+        "pagina": 5
+      }
+    },
+    {
+      "id": "N13",
+      "pregunta": "¿Qué es la trofalaxia en las termitas?",
+      "respuesta_correcta": "El intercambio de alimento entre individuos, boca-boca y también ano-boca",
+      "distractores": [
+        "La muda del exoesqueleto",
+        "El vuelo nupcial de los alados",
+        "La construcción de túneles de barro"
+      ],
+      "explicacion": "La trofalaxia es el intercambio de alimento entre individuos; en termitas también ano-boca.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "3.21",
+        "pagina": 6
+      }
+    },
+    {
+      "id": "N14",
+      "pregunta": "¿En cuántas fases se divide el plan de actuación de la norma?",
+      "respuesta_correcta": "Cuatro: activación, diagnóstico, tratamiento, y mantenimiento y vigilancia",
+      "distractores": [
+        "Dos: diagnóstico y tratamiento",
+        "Tres: inspección, tratamiento y garantía",
+        "Cinco: aviso, licitación, diagnóstico, tratamiento y cierre"
+      ],
+      "explicacion": "El plan tiene 4 fases (véase la tabla 1 de la norma).",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "4",
+        "pagina": 6
+      }
+    },
+    {
+      "id": "N15",
+      "pregunta": "¿Quién es responsable de confirmar la información y activar el plan de actuación?",
+      "respuesta_correcta": "La administración pública local",
+      "distractores": [
+        "La empresa de control de plagas que detecta el foco",
+        "El propietario del inmueble afectado",
+        "El técnico de estructuras"
+      ],
+      "explicacion": "Cualquier persona puede comunicarlo, pero la administración local confirma y activa el plan.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "4.1",
+        "pagina": 6
+      }
+    },
+    {
+      "id": "N16",
+      "pregunta": "¿Cuál de estos medios técnicos auxiliares cita la norma para la inspección de diagnóstico?",
+      "respuesta_correcta": "Xilohigrómetros y detectores acústicos o electromagnéticos",
+      "distractores": [
+        "Fumigación de prueba",
+        "Trampas de feromonas sexuales",
+        "Análisis de ADN obligatorio en cada edificio"
+      ],
+      "explicacion": "La norma cita detectores acústicos, electromagnéticos y xilohigrómetros, entre otros.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "4.2.1",
+        "pagina": 7
+      }
+    },
+    {
+      "id": "N17",
+      "pregunta": "¿Qué documento debe elaborarse como resultado de la fase de diagnóstico de la plaga?",
+      "respuesta_correcta": "Un plano de situación de la plaga con su presencia y distribución",
+      "distractores": [
+        "El certificado de eliminación",
+        "El pliego de tratamiento adjudicado",
+        "Un presupuesto cerrado de obra"
+      ],
+      "explicacion": "El resultado es un plano de situación que establece el nivel de infestación y sirve de punto de partida para el tratamiento.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "4.2.1",
+        "pagina": 7
+      }
+    },
+    {
+      "id": "N18",
+      "pregunta": "Si quien inspecciona observa indicios de pérdida de capacidad portante, ¿qué debe hacer?",
+      "respuesta_correcta": "Informar de inmediato a los técnicos competentes en estructuras",
+      "distractores": [
+        "Apuntalar él mismo los elementos afectados",
+        "Esperar al final del tratamiento para valorarlo",
+        "Comunicarlo solo al propietario"
+      ],
+      "explicacion": "La norma obliga a informar de inmediato a arquitectos, arquitectos técnicos o ingenieros competentes en estructura.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "4.2.2",
+        "pagina": 7
+      }
+    },
+    {
+      "id": "N19",
+      "pregunta": "¿Cuál de los siguientes es uno de los indicios básicos de posible afectación estructural del apartado 4.2.2?",
+      "respuesta_correcta": "Empotramientos claramente descalzados o asentamientos por aplastamiento",
+      "distractores": [
+        "Presencia de alados en una ventana",
+        "Pintura descascarillada en fachada",
+        "Olor a humedad sin manchas visibles"
+      ],
+      "explicacion": "Entre los 9 indicios figuran empotramientos descalzados, vigas con fisuras perpendiculares a la fibra, fendas pasantes o flechas excesivas.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "4.2.2",
+        "pagina": 8
+      }
+    },
+    {
+      "id": "N20",
+      "pregunta": "Según el apartado 4.2.2, ¿cómo se describe la rotura o inicio de rotura de una viga?",
+      "respuesta_correcta": "Fisuras y grietas perpendiculares a la fibra",
+      "distractores": [
+        "Fendas paralelas a la fibra por secado",
+        "Manchas oscuras en la testa",
+        "Pérdida de color de la superficie"
+      ],
+      "explicacion": "El indicio 4 habla de vigas con rotura o inicio de rotura: fisuras y grietas perpendiculares a la fibra.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "4.2.2",
+        "pagina": 8
+      }
+    },
+    {
+      "id": "N21",
+      "pregunta": "¿Qué tratamiento ha resultado más eficiente, según la norma, en actuaciones globales en entornos urbanos?",
+      "respuesta_correcta": "El sistema de cebos",
+      "distractores": [
+        "La barrera química por inyección",
+        "La atmósfera controlada",
+        "Las microondas"
+      ],
+      "explicacion": "La norma señala el sistema de cebos como el más eficiente en actuaciones globales urbanas.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "4.3",
+        "pagina": 8
+      }
+    },
+    {
+      "id": "N22",
+      "pregunta": "¿Por qué es imprescindible la monitorización tras el tratamiento aunque se haya eliminado la plaga en el ámbito de actuación?",
+      "respuesta_correcta": "Porque las colonias primarias o secundarias pueden estar a cierta distancia del edificio",
+      "distractores": [
+        "Porque los cebos pierden eficacia al mes",
+        "Porque lo exige el Reglamento de biocidas",
+        "Porque las termitas de madera seca colonizan el suelo"
+      ],
+      "explicacion": "Las subterráneas pueden tener colonias a distancia, por lo que hay que vigilar y mantener.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "4.3",
+        "pagina": 8
+      }
+    },
+    {
+      "id": "N23",
+      "pregunta": "En una edificación tratada con cebos (caso 1), ¿cuál es la duración mínima de la fase de monitorización y vigilancia?",
+      "respuesta_correcta": "No inferior a 24 meses",
+      "distractores": [
+        "6 meses",
+        "12 meses",
+        "5 años obligatorios"
+      ],
+      "explicacion": "El caso 1 fija una duración no inferior a 24 meses.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "4.4",
+        "pagina": 9
+      }
+    },
+    {
+      "id": "N24",
+      "pregunta": "Si el control se hizo con un método distinto de los cebos, ¿qué alternativa admite la norma a los 24 meses de detectores?",
+      "respuesta_correcta": "Un certificado de eliminación y un programa de mantenimiento o garantía de al menos 24 meses",
+      "distractores": [
+        "Una sola revisión anual durante 12 meses",
+        "Ninguna: solo se admite el sistema de cebos",
+        "Un informe fotográfico final"
+      ],
+      "explicacion": "La norma admite certificado de eliminación más mantenimiento o garantía de al menos 24 meses.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "4.4",
+        "pagina": 9
+      }
+    },
+    {
+      "id": "N25",
+      "pregunta": "¿Qué característica de las termitas hace que su daño pase habitualmente desapercibido y justifique la vigilancia?",
+      "respuesta_correcta": "Que son lucífugas, es decir, huyen de la luz",
+      "distractores": [
+        "Que solo atacan madera de pino",
+        "Que solo están activas de noche en invierno",
+        "Que no producen ningún residuo"
+      ],
+      "explicacion": "La norma subraya que las termitas son lucífugas y el deterioro pasa desapercibido para los usuarios.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "4.4",
+        "pagina": 9
+      }
+    },
+    {
+      "id": "N26",
+      "pregunta": "¿Cuánto debe durar la monitorización en edificios con elementos de madera considerados patrimonio protegido (caso 3)?",
+      "respuesta_correcta": "Debe ser continua mientras exista riesgo de ataque",
+      "distractores": [
+        "24 meses exactos",
+        "Un año tras el tratamiento",
+        "No requiere monitorización"
+      ],
+      "explicacion": "En los casos 2, 3 y 4 la vigilancia se mantiene mientras exista riesgo.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "4.4",
+        "pagina": 9
+      }
+    },
+    {
+      "id": "N27",
+      "pregunta": "¿Con qué criterio se fija la periodicidad de las revisiones de las estaciones?",
+      "respuesta_correcta": "La necesaria para evitar el deterioro o consumo total de cebos o detectores, alterándolos lo mínimo",
+      "distractores": [
+        "Siempre semanal",
+        "Siempre trimestral",
+        "Una vez al año en primavera"
+      ],
+      "explicacion": "La periodicidad es la necesaria para no agotar los cebos, intentando no alterar la estación para evitar rechazos.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "4.4",
+        "pagina": 10
+      }
+    },
+    {
+      "id": "N28",
+      "pregunta": "¿En qué registro deben estar inscritas las empresas que realicen la vigilancia y monitorización?",
+      "respuesta_correcta": "Registro Oficial de Establecimientos y Servicios Biocidas (ROESB)",
+      "distractores": [
+        "Registro Mercantil",
+        "Registro de la Propiedad",
+        "Registro de Productos Fitosanitarios"
+      ],
+      "explicacion": "La norma exige empresas registradas en el ROESB.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "4.4",
+        "pagina": 10
+      }
+    },
+    {
+      "id": "N29",
+      "pregunta": "Según la tabla 1, ¿cuál es la duración orientativa de la fase de diagnóstico?",
+      "respuesta_correcta": "1 año (puede ser menor según la actividad y la estación)",
+      "distractores": [
+        "1 mes",
+        "5 años",
+        "24 meses"
+      ],
+      "explicacion": "La tabla 1 indica 1 año, que puede ser menor según la estación en la que se detecte el ataque.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "Tabla 1",
+        "pagina": 10
+      }
+    },
+    {
+      "id": "N30",
+      "pregunta": "¿Por qué deben revisarse los edificios en rehabilitación aunque estén fuera del área tratada?",
+      "respuesta_correcta": "Porque el maderamen queda al descubierto y se accede a espacios antes inaccesibles",
+      "distractores": [
+        "Porque la obra siempre atrae termitas de madera seca",
+        "Porque lo exige el seguro decenal",
+        "Porque los cebos no funcionan en obra"
+      ],
+      "explicacion": "En rehabilitación la madera queda a la vista y pueden detectarse termitas en zonas antes inaccesibles.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "5.4",
+        "pagina": 11
+      }
+    },
+    {
+      "id": "N31",
+      "pregunta": "¿Con qué herramientas se hace la inspección inicial, según el apartado 5.4.1.2?",
+      "respuesta_correcta": "Reconocimiento visual, martillo, punzón y xilohigrómetro de resistencia",
+      "distractores": [
+        "Georradar y termografía obligatoria",
+        "Solo resistógrafo",
+        "Muestreo destructivo de todas las vigas"
+      ],
+      "explicacion": "La inspección inicial es visual, con martillo, punzón y xilohigrómetro de resistencia.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "5.4.1.2",
+        "pagina": 12
+      }
+    },
+    {
+      "id": "N32",
+      "pregunta": "¿Cuál de estos ensayos pertenece a la inspección detallada (5.4.2)?",
+      "respuesta_correcta": "Análisis resistográficos y por ultrasonidos",
+      "distractores": [
+        "Ensayo de deslavado UNE-EN 84",
+        "Prueba de carga hasta rotura",
+        "Fumigación con fosfina"
+      ],
+      "explicacion": "La inspección detallada incluye resistografía, ultrasonidos, sistemas acústicos e identificación de madera e insecto.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "5.4.2",
+        "pagina": 12
+      }
+    },
+    {
+      "id": "N33",
+      "pregunta": "¿Cómo se gestiona la madera retirada que no vuelve a colocarse en la edificación?",
+      "respuesta_correcta": "Como residuo no peligroso según la Ley 22/2011, recogido por un gestor autorizado",
+      "distractores": [
+        "Se quema en el propio solar",
+        "Se almacena en el sótano del inmueble",
+        "Se reutiliza como leña"
+      ],
+      "explicacion": "La norma la clasifica como residuo no peligroso y exige un gestor autorizado.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "5.5.1",
+        "pagina": 13
+      }
+    },
+    {
+      "id": "N34",
+      "pregunta": "Si se introduce madera nueva en un edificio donde se ha constatado la presencia de termitas, ¿qué nivel de protección exige la norma?",
+      "respuesta_correcta": "NP5 según UNE-EN 351-1 (tratamiento en profundidad)",
+      "distractores": [
+        "NP1",
+        "NP2 en todas las caras",
+        "Ninguno si la madera es nueva"
+      ],
+      "explicacion": "Sin ataques basta NP2 en todas las caras; con termitas u hongos se exige NP5.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "5.5.3",
+        "pagina": 14
+      }
+    },
+    {
+      "id": "N35",
+      "pregunta": "En obras con ataques xilófagos constatados, ¿qué tipo de madera queda prohibido usar?",
+      "respuesta_correcta": "Maderas refractarias que no permiten la impregnación, como picea o abeto",
+      "distractores": [
+        "Cualquier madera de frondosa",
+        "Madera laminada encolada",
+        "Madera de pino tratada en autoclave"
+      ],
+      "explicacion": "La norma prohíbe maderas refractarias (picea, abeto, etc.) porque no se pueden impregnar.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "5.5.3",
+        "pagina": 14
+      }
+    },
+    {
+      "id": "N36",
+      "pregunta": "¿Qué documento se considera base para las medidas de protección de las estructuras de madera frente a xilófagos?",
+      "respuesta_correcta": "El DB SE-M del Código Técnico de la Edificación",
+      "distractores": [
+        "La UNE 171210",
+        "El Reglamento (UE) 528/2012",
+        "La NF P03-200"
+      ],
+      "explicacion": "La norma toma como base el Documento Básico SE-M del CTE.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "5.6",
+        "pagina": 14
+      }
+    },
+    {
+      "id": "N37",
+      "pregunta": "En obra nueva, ¿qué debe hacerse con los solares donde se proyecta construir?",
+      "respuesta_correcta": "Inspeccionarlos previamente para conocer la posible presencia de termitas",
+      "distractores": [
+        "Aplicar siempre una barrera química preventiva",
+        "Retirar toda la capa vegetal hasta 2 m",
+        "Nada, la norma solo aplica a edificios existentes"
+      ],
+      "explicacion": "La norma pide inspeccionar previamente los solares o terrenos.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "5.6.1",
+        "pagina": 15
+      }
+    },
+    {
+      "id": "N38",
+      "pregunta": "Según el anexo A, ¿qué territorio y población pueden alcanzar las colonias de termitas subterráneas?",
+      "respuesta_correcta": "Más de 2 000 m² y más de 5 millones de individuos",
+      "distractores": [
+        "Unos 10 m² y unos miles de individuos",
+        "Unos 100 m² y unos 50 000 individuos",
+        "Más de 1 km² y más de 500 millones"
+      ],
+      "explicacion": "El anexo A indica más de 2 000 m² y más de 5 millones de individuos.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "A.1",
+        "pagina": 16
+      }
+    },
+    {
+      "id": "N39",
+      "pregunta": "¿Qué casta es la responsable de los daños en el entorno urbano?",
+      "respuesta_correcta": "Las obreras",
+      "distractores": [
+        "Los soldados",
+        "Los reproductores alados",
+        "Las ninfas"
+      ],
+      "explicacion": "Las obreras alimentan al resto de la colonia y son las responsables de los daños.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "A.1",
+        "pagina": 16
+      }
+    },
+    {
+      "id": "N40",
+      "pregunta": "¿Cuántas especies de termitas subterráneas se han citado en Europa según el anexo A?",
+      "respuesta_correcta": "6",
+      "distractores": [
+        "2",
+        "12",
+        "Más de 50"
+      ],
+      "explicacion": "El anexo A cita 6 especies de termitas subterráneas en Europa.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "A.1",
+        "pagina": 16
+      }
+    },
+    {
+      "id": "N41",
+      "pregunta": "¿En qué año y ciudad se confirmó la presencia de Cryptotermes brevis en España, según la norma?",
+      "respuesta_correcta": "En 2010, en Barcelona",
+      "distractores": [
+        "En 1995, en Sevilla",
+        "En 2015, en Valencia",
+        "En 2005, en Las Palmas"
+      ],
+      "explicacion": "El anexo A.2 indica que en 2010 se confirmó C. brevis en Barcelona (la norma es anterior a otras citas posteriores).",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "A.2",
+        "pagina": 16
+      }
+    },
+    {
+      "id": "N42",
+      "pregunta": "¿Qué tamaño tienen como máximo las sociedades de termitas de madera seca?",
+      "respuesta_correcta": "Unos centenares de individuos",
+      "distractores": [
+        "Varios millones",
+        "Unas decenas de miles",
+        "Más de 100 000"
+      ],
+      "explicacion": "Sus colonias son poco numerosas: como máximo unos centenares de individuos.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "A.2",
+        "pagina": 16
+      }
+    },
+    {
+      "id": "N43",
+      "pregunta": "¿Cuándo se produce la enjambrazón de Kalotermes flavicollis según la norma?",
+      "respuesta_correcta": "De septiembre a noviembre",
+      "distractores": [
+        "De marzo a mayo",
+        "Solo en julio",
+        "Durante todo el año"
+      ],
+      "explicacion": "Anualmente, de septiembre a noviembre, en numerosas salidas de pequeños grupos.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "A.2",
+        "pagina": 17
+      }
+    },
+    {
+      "id": "N44",
+      "pregunta": "¿Cuál es un indicio característico de las termitas de madera seca?",
+      "respuesta_correcta": "Montoncitos de excrementos junto a las estructuras afectadas",
+      "distractores": [
+        "Tubos o chimeneas de barro en las paredes",
+        "Galerías rellenas de tierra húmeda",
+        "Manchas de micelio blanco"
+      ],
+      "explicacion": "Los tubos de barro son típicos de las subterráneas; en madera seca destacan los montoncitos de excrementos.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "A.2",
+        "pagina": 17
+      }
+    },
+    {
+      "id": "N45",
+      "pregunta": "¿Por qué se considera a Cryptotermes brevis más insidiosa que K. flavicollis?",
+      "respuesta_correcta": "Porque afecta tanto a madera estructural como a mobiliario",
+      "distractores": [
+        "Porque forma colonias de millones de individuos",
+        "Porque vive en el suelo",
+        "Porque solo ataca árboles urbanos"
+      ],
+      "explicacion": "C. brevis tiene colonias pequeñas pero ataca madera estructural y muebles.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "A.2",
+        "pagina": 17
+      }
+    },
+    {
+      "id": "N46",
+      "pregunta": "¿Cuáles son las etapas del tratamiento mediante cebos según el anexo B?",
+      "respuesta_correcta": "Colocar estaciones, introducir el biocida tras el contacto y eliminar paulatinamente la colonia",
+      "distractores": [
+        "Inyectar el suelo, colocar estaciones y retirar la madera",
+        "Fumigar, sellar y ventilar",
+        "Colocar estaciones con biocida desde el primer día y retirarlas al mes"
+      ],
+      "explicacion": "Primero estaciones de control; tras el contacto se introduce el biocida; después, eliminación paulatina.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "B.1.1",
+        "pagina": 18
+      }
+    },
+    {
+      "id": "N47",
+      "pregunta": "¿En qué tipo de producto se encuadran los biocidas para cebos e inyección contra termitas subterráneas?",
+      "respuesta_correcta": "Grupo principal 3 (plaguicidas), TP 18 (insecticidas)",
+      "distractores": [
+        "Grupo principal 2, TP 8 (protectores de la madera)",
+        "Grupo principal 1, TP 2 (desinfectantes)",
+        "Grupo principal 4, TP 21 (antiincrustantes)"
+      ],
+      "explicacion": "Cebos e inyección: TP 18. Los protectores de madera son TP 8.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "B.1.1 y B.1.2",
+        "pagina": 18
+      }
+    },
+    {
+      "id": "N48",
+      "pregunta": "¿Qué condición es imprescindible para la eficacia de una barrera química por inyección?",
+      "respuesta_correcta": "Que sea continua, sin resquicios por donde pasen las termitas",
+      "distractores": [
+        "Que se aplique solo en el exterior",
+        "Que se renueve cada semana",
+        "Que se combine con microondas"
+      ],
+      "explicacion": "La barrera ha de ser continua y homogénea; los movimientos de tierra pueden romperla.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "B.1.2",
+        "pagina": 18
+      }
+    },
+    {
+      "id": "N49",
+      "pregunta": "¿En qué tipo de producto se encuadran los protectores de la madera?",
+      "respuesta_correcta": "Grupo principal 2 (conservantes), TP 8",
+      "distractores": [
+        "Grupo principal 3, TP 18",
+        "Grupo principal 3, TP 14",
+        "Grupo principal 1, TP 4"
+      ],
+      "explicacion": "Los tratamientos de la madera usan productos TP 8 (protectores para maderas).",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "B.1.3",
+        "pagina": 19
+      }
+    },
+    {
+      "id": "N50",
+      "pregunta": "¿Qué limitación tiene el tratamiento químico de los elementos de madera?",
+      "respuesta_correcta": "Protege el elemento tratado pero no actúa directamente sobre la colonia",
+      "distractores": [
+        "Elimina la colonia en 24 horas",
+        "Solo sirve para termitas de madera seca",
+        "No requiere personal especializado"
+      ],
+      "explicacion": "Los protectores TP 8 no tienen acción directa sobre las colonias de termitas.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "B.1.3",
+        "pagina": 19
+      }
+    },
+    {
+      "id": "N51",
+      "pregunta": "¿Qué significa el nivel de protección NP5?",
+      "respuesta_correcta": "Tratar todas las caras con penetración total de la albura",
+      "distractores": [
+        "Tratamiento superficial de una sola cara",
+        "Penetración de 3 mm en las caras laterales",
+        "Un barnizado decorativo"
+      ],
+      "explicacion": "NP5 implica tratamiento de todas las caras y penetración total de la albura.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "B.1.3",
+        "pagina": 19
+      }
+    },
+    {
+      "id": "N52",
+      "pregunta": "¿Qué determina la norma UNE-EN 117?",
+      "respuesta_correcta": "El umbral de eficacia de un protector contra Reticulitermes (método de laboratorio)",
+      "distractores": [
+        "La prueba de envejecimiento por deslavado",
+        "Las clases de uso de la madera",
+        "Los requisitos de los servicios de gestión de plagas"
+      ],
+      "explicacion": "UNE-EN 117: umbral de eficacia; UNE-EN 118: eficacia preventiva; UNE-EN 84: deslavado; UNE-EN 73: evaporación.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "B.1.3",
+        "pagina": 19
+      }
+    },
+    {
+      "id": "N53",
+      "pregunta": "¿Cuál de estos materiales se cita como barrera física contra termitas?",
+      "respuesta_correcta": "Malla de acero inoxidable",
+      "distractores": [
+        "Polietileno con película de insecticida",
+        "Gasolina",
+        "Cebo de celulosa"
+      ],
+      "explicacion": "Las barreras físicas usan malla de acero inoxidable, ofitas, gravas, granito o basalto; el polietileno con insecticida es fisicoquímica.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "B.1.4",
+        "pagina": 20
+      }
+    },
+    {
+      "id": "N54",
+      "pregunta": "¿En qué caso son especialmente aconsejables las barreras perimetrales físicas o fisicoquímicas?",
+      "respuesta_correcta": "En obra nueva de edificaciones individuales o independientes",
+      "distractores": [
+        "En cascos históricos completos ya infestados",
+        "En muebles y retablos",
+        "En árboles urbanos con K. flavicollis"
+      ],
+      "explicacion": "Por su naturaleza, la norma las aconseja en obra nueva de edificaciones independientes.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "B.1.4",
+        "pagina": 20
+      }
+    },
+    {
+      "id": "N55",
+      "pregunta": "¿En qué se diferencia el método vacío-vacío del vacío-presión en autoclave?",
+      "respuesta_correcta": "Tiene las mismas fases pero sin aplicar presión, y se usa con protectores oleosos",
+      "distractores": [
+        "Usa CO2 en vez de protector",
+        "Calienta la madera a 60 ºC",
+        "Se hace al aire libre sin cámara"
+      ],
+      "explicacion": "El vacío-vacío no aplica presión y se emplea para protectores oleosos.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "B.2.1",
+        "pagina": 20
+      }
+    },
+    {
+      "id": "N56",
+      "pregunta": "¿Qué gas se usa principalmente en las cámaras de atmósfera modificada o controlada?",
+      "respuesta_correcta": "CO2",
+      "distractores": [
+        "Fosfina",
+        "Fluoruro de sulfurilo",
+        "Oxígeno puro"
+      ],
+      "explicacion": "La norma cita principalmente el CO2; el método no deja residuo ni protege frente a futuros ataques.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "B.2.2",
+        "pagina": 20
+      }
+    },
+    {
+      "id": "N57",
+      "pregunta": "¿A qué temperatura mueren los xilófagos tratados con microondas, según la norma?",
+      "respuesta_correcta": "A temperaturas cercanas a los 60 ºC",
+      "distractores": [
+        "A unos 35 ºC",
+        "A más de 120 ºC",
+        "A 0 ºC"
+      ],
+      "explicacion": "Mueren cerca de 60 ºC sea cual sea su estado; el método no tiene efecto residual.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "B.2.3",
+        "pagina": 21
+      }
+    },
+    {
+      "id": "N58",
+      "pregunta": "¿Qué cualificación mínima pide el modelo de pliego de diagnóstico para quien dirija el proyecto?",
+      "respuesta_correcta": "Nivel 3 de gestión de servicios para el control de organismos nocivos, o titulación universitaria en ciencias con experiencia",
+      "distractores": [
+        "Ninguna en concreto",
+        "Carné de aplicador de fitosanitarios básico",
+        "Título de arquitecto obligatorio"
+      ],
+      "explicacion": "El pliego C.1 exige como mínimo nivel 3 o titulación universitaria en ciencias con experiencia acreditada.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "C.1, punto 4",
+        "pagina": 23
+      }
+    },
+    {
+      "id": "N59",
+      "pregunta": "¿Qué duración propone el modelo de pliego de tratamiento (C.2)?",
+      "respuesta_correcta": "5 años, prorrogable 2 años más",
+      "distractores": [
+        "1 año sin prórroga",
+        "24 meses prorrogables 6",
+        "10 años"
+      ],
+      "explicacion": "El contrato modelo dura 5 años y puede prorrogarse 2 más.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "C.2, punto 2",
+        "pagina": 24
+      }
+    },
+    {
+      "id": "N60",
+      "pregunta": "En el modelo de pliego C.2, ¿cuánto dura la fase de control de la plaga?",
+      "respuesta_correcta": "Unos 2 años, justo después de la fase de instalación",
+      "distractores": [
+        "6 meses",
+        "10 años",
+        "Una semana"
+      ],
+      "explicacion": "Instalación e interceptación: 6 meses (hasta 1 año); control: 2 años; vigilancia: 2-3 años.",
+      "fuente": {
+        "documento": "PNE56418",
+        "apartado": "C.2, punto 3",
+        "pagina": 25
+      }
+    },
+    {
+      "id": "G01",
+      "pregunta": "¿Por qué no deben usarse remedios caseros como la gasolina sobre madera con termitas?",
+      "respuesta_correcta": "Porque dispersan la plaga y la gasolina no está permitida como biocida",
+      "distractores": [
+        "Porque son caros",
+        "Porque solo matan a los soldados",
+        "Porque dañan el barniz de la madera"
+      ],
+      "explicacion": "Al ser molestadas, las termitas buscan otro lugar donde alimentarse y la plaga se dispersa.",
+      "fuente": {
+        "documento": "GUIA",
+        "apartado": "Pregunta 1",
+        "pagina": 7
+      }
+    },
+    {
+      "id": "G02",
+      "pregunta": "¿Qué dos tipos de tratamiento contra termitas subterráneas describe la guía?",
+      "respuesta_correcta": "Barreras químicas por inyección y cebos con inhibidores del crecimiento",
+      "distractores": [
+        "Fumigación y microondas",
+        "Calor y frío",
+        "Atmósfera controlada y autoclave"
+      ],
+      "explicacion": "La guía distingue barreras químicas mediante inyección y cebos alimenticios con IGR.",
+      "fuente": {
+        "documento": "GUIA",
+        "apartado": "Pregunta 3",
+        "pagina": 8
+      }
+    },
+    {
+      "id": "G03",
+      "pregunta": "Según la guía, ¿cada cuánto se perforan suelo, paredes y madera en un tratamiento por inyección?",
+      "respuesta_correcta": "Cada 20 cm, con válvulas anti-retorno",
+      "distractores": [
+        "Cada metro, sin válvulas",
+        "Cada 5 cm, con brocha",
+        "Solo en las esquinas"
+      ],
+      "explicacion": "Se perfora cada 20 cm y se inyecta a presión con válvulas anti-retorno; además se hace una zanja perimetral.",
+      "fuente": {
+        "documento": "GUIA",
+        "apartado": "Pregunta 5",
+        "pagina": 10
+      }
+    },
+    {
+      "id": "G04",
+      "pregunta": "¿Cuál es la principal ventaja del tratamiento por inyección según la guía?",
+      "respuesta_correcta": "Una protección rápida con efecto residual temporal",
+      "distractores": [
+        "La eliminación de toda la colonia",
+        "Que no usa insecticida",
+        "Que no requiere perforaciones"
+      ],
+      "explicacion": "El insecticida mata por contacto y deja un efecto residual que protege temporalmente.",
+      "fuente": {
+        "documento": "GUIA",
+        "apartado": "Pregunta 6",
+        "pagina": 11
+      }
+    },
+    {
+      "id": "G05",
+      "pregunta": "¿Qué riesgo biológico implica una barrera química, según la guía?",
+      "respuesta_correcta": "Dividir la colonia y favorecer la creación de subcolonias",
+      "distractores": [
+        "Atraer termitas de madera seca",
+        "Aumentar la humedad de los muros",
+        "Provocar enjambrazones en invierno"
+      ],
+      "explicacion": "La barrera puede aislar individuos y favorecer nuevas subcolonias; además no elimina la colonia completa.",
+      "fuente": {
+        "documento": "GUIA",
+        "apartado": "Pregunta 7",
+        "pagina": 11
+      }
+    },
+    {
+      "id": "G06",
+      "pregunta": "¿Qué riesgo ambiental destaca la guía en los tratamientos de inyección?",
+      "respuesta_correcta": "La contaminación prolongada del subsuelo y de los acuíferos",
+      "distractores": [
+        "La emisión de CO2",
+        "El ruido",
+        "La radiación"
+      ],
+      "explicacion": "Un insecticida con alta residualidad en el subsuelo puede contaminar durante mucho tiempo, incluidos los acuíferos.",
+      "fuente": {
+        "documento": "GUIA",
+        "apartado": "Pregunta 7",
+        "pagina": 11
+      }
+    },
+    {
+      "id": "G07",
+      "pregunta": "¿Para qué sirven las estaciones que se colocan en el suelo perimetral en un tratamiento con cebos?",
+      "respuesta_correcta": "Para monitorizar la actividad y detectar reinfestaciones",
+      "distractores": [
+        "Para inyectar insecticida en el suelo",
+        "Para atraer termitas de madera seca",
+        "Para medir la humedad del terreno"
+      ],
+      "explicacion": "Las estaciones perimetrales monitorizan durante y después del tratamiento para detectar reinfestaciones.",
+      "fuente": {
+        "documento": "GUIA",
+        "apartado": "Pregunta 8",
+        "pagina": 12
+      }
+    },
+    {
+      "id": "G08",
+      "pregunta": "¿Qué es la quitina?",
+      "respuesta_correcta": "Un carbohidrato que forma parte del exoesqueleto de los artrópodos",
+      "distractores": [
+        "Una proteína de la saliva de las obreras",
+        "Una enzima que digiere la celulosa",
+        "Una feromona de rastro"
+      ],
+      "explicacion": "La quitina da resistencia y dureza al exoesqueleto.",
+      "fuente": {
+        "documento": "GUIA",
+        "apartado": "Pregunta 9",
+        "pagina": 15
+      }
+    },
+    {
+      "id": "G09",
+      "pregunta": "¿Cómo actúan los reguladores del crecimiento (IGR) usados en los cebos?",
+      "respuesta_correcta": "Impiden la producción de quitina e interfieren en la muda",
+      "distractores": [
+        "Paralizan el sistema nervioso al contacto",
+        "Deshidratan a la termita",
+        "Repelen a las obreras"
+      ],
+      "explicacion": "Los IGR inhiben la síntesis de quitina, por lo que la termita no puede completar la muda.",
+      "fuente": {
+        "documento": "GUIA",
+        "apartado": "Pregunta 10",
+        "pagina": 16
+      }
+    },
+    {
+      "id": "G10",
+      "pregunta": "¿Por qué los IGR tienen baja toxicidad para los vertebrados?",
+      "respuesta_correcta": "Porque afectan básicamente a artrópodos, que tienen exoesqueleto",
+      "distractores": [
+        "Porque se usan en dosis mínimas",
+        "Porque se degradan en una hora",
+        "Porque solo se aplican en el exterior"
+      ],
+      "explicacion": "Actúan sobre la formación del exoesqueleto, que no tienen los vertebrados.",
+      "fuente": {
+        "documento": "GUIA",
+        "apartado": "Pregunta 10",
+        "pagina": 16
+      }
+    },
+    {
+      "id": "G11",
+      "pregunta": "¿Mediante qué mecanismo se transmite el insecticida del cebo a toda la colonia?",
+      "respuesta_correcta": "La trofalaxia",
+      "distractores": [
+        "La enjambrazón",
+        "El acicalamiento con las alas",
+        "La respiración"
+      ],
+      "explicacion": "Las obreras pasan el alimento, y con él el insecticida, boca a boca o ano a boca.",
+      "fuente": {
+        "documento": "GUIA",
+        "apartado": "Pregunta 11",
+        "pagina": 17
+      }
+    },
+    {
+      "id": "G12",
+      "pregunta": "Según la guía, ¿qué indica la presencia masiva de ácaros en las termitas?",
+      "respuesta_correcta": "Que la colonia está en fase terminal",
+      "distractores": [
+        "Que la colonia está en plena expansión",
+        "Que es una termita de madera seca",
+        "Que el cebo ha sido rechazado"
+      ],
+      "explicacion": "La guía la presenta como síntoma de colonia en fase terminal.",
+      "fuente": {
+        "documento": "GUIA",
+        "apartado": "Página 18",
+        "pagina": 18
+      }
+    },
+    {
+      "id": "G13",
+      "pregunta": "Según la guía, ¿cuánto se tarda de media en eliminar una colonia con cebos?",
+      "respuesta_correcta": "Unos nueve meses de promedio",
+      "distractores": [
+        "Una semana",
+        "Dos días",
+        "Cinco años"
+      ],
+      "explicacion": "La guía da un promedio de nueve meses, más o menos según el caso.",
+      "fuente": {
+        "documento": "GUIA",
+        "apartado": "Pregunta 13",
+        "pagina": 21
+      }
+    },
+    {
+      "id": "G14",
+      "pregunta": "¿De qué dos factores depende el tiempo de eliminación con cebos?",
+      "respuesta_correcta": "De los puntos de contacto con la colonia y de su tamaño",
+      "distractores": [
+        "De la marca del cebo y del color de la estación",
+        "De la temperatura del agua y del tipo de suelo",
+        "Del número de técnicos y de la hora de la visita"
+      ],
+      "explicacion": "Cuantas más estaciones ocupadas, más termitas alcanza el cebo y mayor es la mortalidad.",
+      "fuente": {
+        "documento": "GUIA",
+        "apartado": "Pregunta 13",
+        "pagina": 21
+      }
+    },
+    {
+      "id": "G15",
+      "pregunta": "¿Cuál es la principal desventaja de los cebos según la guía?",
+      "respuesta_correcta": "Que la eliminación no es inmediata y hay que esperar algunos meses",
+      "distractores": [
+        "Que dividen la colonia",
+        "Que contaminan los acuíferos",
+        "Que hay que perforar cada 20 cm"
+      ],
+      "explicacion": "Los cebos eliminan la colonia, pero no de forma inmediata.",
+      "fuente": {
+        "documento": "GUIA",
+        "apartado": "Pregunta 15",
+        "pagina": 23
+      }
+    },
+    {
+      "id": "G16",
+      "pregunta": "¿Qué tratamiento recomienda la guía para las termitas de madera seca por ser más eficaz y menos contaminante?",
+      "respuesta_correcta": "Los tratamientos de choque térmico",
+      "distractores": [
+        "Los cebos en el suelo",
+        "Las barreras químicas perimetrales",
+        "Los remedios caseros"
+      ],
+      "explicacion": "Viven dentro de la madera; pueden tratarse con protector inyectado, pero se recomienda el choque térmico.",
+      "fuente": {
+        "documento": "GUIA",
+        "apartado": "Pregunta 16",
+        "pagina": 24
+      }
+    },
+    {
+      "id": "G17",
+      "pregunta": "Según la guía, ¿dónde deben estar registrados los productos para el control de termitas?",
+      "respuesta_correcta": "En la Dirección General de Salud Pública del Ministerio de Sanidad",
+      "distractores": [
+        "En el Registro Mercantil",
+        "En el Ministerio de Agricultura como fitosanitarios",
+        "En el Colegio de Arquitectos"
+      ],
+      "explicacion": "Además, las empresas deben estar en el Registro de Establecimientos y Servicios Biocidas.",
+      "fuente": {
+        "documento": "GUIA",
+        "apartado": "Pregunta 17",
+        "pagina": 24
+      }
+    }
+  ]
+}
