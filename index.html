@@ -214,6 +214,12 @@
       justify-content: center;
     }
 
+    .q-figure { margin: 4px 0 14px; text-align: center; }
+    .q-figure img { max-width: 100%; max-height: 340px; border-radius: 10px; border: 1px solid var(--border); }
+    .q-figure.small img { max-height: 160px; }
+    .q-figure figcaption { font-size: .75rem; color: #6b7785; margin-top: 4px; }
+    @media print { .q-figure img { max-height: 200px; } }
+
     .q-text {
       font-weight: 600;
       font-size: 1rem;
@@ -558,7 +564,7 @@
         <span class="hero-kicker">Evaluación técnica · Termitas</span>
         <h1>Examen Interno de Control de <em>Termitas</em></h1>
         <p class="hero-sub">PNE 56418 (protocolo en cascos urbanos) y guía «Termitas. Tratamiento y métodos de control»</p>
-        <div class="hero-chips"><span>30 preguntas al azar</span><span>4 bloques</span><span>Sin límite de tiempo</span><span>Banco de 77 preguntas</span></div>
+        <div class="hero-chips"><span>30 preguntas al azar</span><span>5 bloques</span><span>Sin límite de tiempo</span><span>Banco de 147 preguntas</span><span>Preguntas con fotos</span></div>
       </div>
     </header>
     <section class="card header-card">
@@ -566,13 +572,14 @@
       <div class="instructions">
         <strong>Instrucciones:</strong>
         <ul>
-          <li>Cada vez que abres o reinicias la página se genera un examen distinto de <strong>30 preguntas</strong> elegidas al azar de un banco de 77, en 4 bloques. No hay límite de tiempo.</li>
-          <li>Los <strong>4 bloques</strong> son:
+          <li>Cada vez que abres o reinicias la página se genera un examen distinto de <strong>30 preguntas</strong> elegidas al azar de un banco de 147, en 5 bloques. No hay límite de tiempo.</li>
+          <li>Los <strong>5 bloques</strong> son:
             <ol style="margin: 4px 0 0 18px;">
               <li>Biología, especies e identificación (7 preguntas).</li>
-              <li>Diagnóstico, inspección y riesgo estructural (7 preguntas).</li>
-              <li>Métodos de tratamiento (9 preguntas).</li>
-              <li>Plan de actuación, vigilancia y normativa (7 preguntas).</li>
+              <li>Diagnóstico, inspección y riesgo estructural (6 preguntas).</li>
+              <li>Métodos de tratamiento (7 preguntas).</li>
+              <li>Plan de actuación, vigilancia y normativa (5 preguntas).</li>
+              <li>Identificación con fotos: soldados, obreras, alados e indicios (5 preguntas).</li>
             </ol>
           </li>
           <li>Al pulsar una opción, la <strong>respuesta correcta se marcará en verde</strong> y verás la explicación y la <strong>fuente</strong> (documento, apartado y página).</li>
@@ -614,8 +621,9 @@
   </main>
 
   <script>
-    // ===== Banco de preguntas (77). Fuentes: PNE 56418 y guía «Termitas. Tratamiento y métodos de control».
-    // Para añadir preguntas: copia un objeto, pon un id nuevo, el bloque (1-4), la respuesta correcta y 3 distractores.
+    // ===== Banco de preguntas (147). Fuentes: PNE 56418, guía «Termitas. Tratamiento y métodos de control», curso de cebos de F. García (NC Plagas), libro de D. Mora (solo texto), Texas A&M y artículos científicos.
+    // Las preguntas con foto llevan "img" (ruta en la carpeta img/) y "credit". Solo se usan fotos del curso de F. García.
+    // Para añadir preguntas: copia un objeto, pon un id nuevo, el bloque (1-5), la respuesta correcta y 3 distractores.
     const BANK = [
  {
   "id": "N01",
@@ -1617,15 +1625,952 @@
   ],
   "justification": "Pregunta 17 de la guía: los productos deben estar registrados para uso ambiental en la Dirección General de Salud Pública del Ministerio de Sanidad, y las empresas deben estar inscritas en el Registro de Establecimientos y Servicios Biocidas.",
   "ref": "Guía «Termitas. Tratamiento y métodos de control», apdo. Pregunta 17, p. 24"
+ },
+ {
+  "id": "C01",
+  "block": 1,
+  "text": "Según el curso, ¿qué tamaño puede alcanzar una colonia importante de termitas subterráneas?",
+  "correct": "Hasta algunos millones de individuos por cada 1 000 m²",
+  "wrong": [
+   "Unos pocos cientos de individuos en total",
+   "Entre 1 000 y 5 000 individuos por colonia",
+   "Unas 30-70 termitas por metro cuadrado"
+  ],
+  "justification": "El curso describe las termitas como insectos sociales organizados en castas y señala que una colonia subterránea importante puede llegar a algunos millones de individuos por cada 1 000 m². Por eso una colonia puede afectar a varias viviendas a la vez.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 4"
+ },
+ {
+  "id": "C02",
+  "block": 1,
+  "text": "¿Por qué las termitas se comen la exuvia (la piel vieja) después de mudar?",
+  "correct": "Para recuperar los protozoos y bacterias del intestino que pierden al mudar",
+  "wrong": [
+   "Para eliminar el olor que atrae a las hormigas",
+   "Porque la exuvia contiene la hormona real",
+   "Para fabricar con ella los conductos de progresión"
+  ],
+  "justification": "Al crecer, la termita renueva el exoesqueleto y con la muda pierde la flora del intestino. El curso explica que se comen la exuvia para recuperar los protozoos y bacterias intestinales que necesitan para digerir la celulosa.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 6"
+ },
+ {
+  "id": "C03",
+  "block": 1,
+  "text": "¿Cuánto tarda una obrera en completar sus 7-8 fases de desarrollo, según el curso?",
+  "correct": "Entre 1,5 y 2 años",
+  "wrong": [
+   "Unas 4 semanas",
+   "Entre 3 y 4 meses",
+   "Entre 7 y 10 años"
+  ],
+  "justification": "El curso indica que el tiempo de desarrollo de una obrera hasta completar sus 7-8 fases es de 1,5 a 2 años de vida. Además, el primer año de la colonia solo nacen obreras y soldados.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 9"
+ },
+ {
+  "id": "C04",
+  "block": 1,
+  "text": "¿Qué proporción aproximada de la colonia son obreras y qué hacen?",
+  "correct": "Alrededor del 90 %: buscan comida, alimentan a las demás castas, construyen el nido y cuidan las larvas",
+  "wrong": [
+   "Alrededor del 10 %: solo defienden la colonia",
+   "Alrededor del 50 %: solo cuidan de la reina",
+   "Alrededor del 1-5 %: solo construyen los conductos"
+  ],
+  "justification": "Según el curso, las obreras son aproximadamente el 90 % de la colonia. Hacen la prospección permanente de comida, alimentan a las otras castas, construyen el nido, cuidan las larvas, limpian a la reina, mudan toda su vida y pueden evolucionar a otras castas.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 11"
+ },
+ {
+  "id": "C05",
+  "block": 1,
+  "text": "¿Qué afirmación sobre los soldados es correcta según el curso?",
+  "correct": "Son el 1-5 % de la colonia, no mudan, los alimentan las obreras y tienen una fontanela con sustancia defensiva",
+  "wrong": [
+   "Son el 50 % de la colonia y buscan la comida",
+   "Se alimentan solos de madera y mudan toda su vida",
+   "Tienen alas y salen en la enjambrazón"
+  ],
+  "justification": "El curso describe a los soldados así: aproximadamente el 1-5 % de la colonia, cabeza oscura («pan quemado») con largas mandíbulas, defienden la colonia, son alimentados por las obreras, no mudan y quedan soldados toda su vida. Tienen una fontanela con una sustancia pegajosa de defensa en la parte frontal de la cabeza.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 18"
+ },
+ {
+  "id": "C06",
+  "block": 1,
+  "text": "¿Cómo son los reproductores primarios (alados) según el curso?",
+  "correct": "De color negro y con dos pares de alas de igual tamaño (isópteros)",
+  "wrong": [
+   "Blanquecinos y sin alas",
+   "Amarillos con un solo par de alas",
+   "Rojizos con alas delanteras más largas que las traseras"
+  ],
+  "justification": "El curso los describe de color negro, una pigmentación que les permite resistir las condiciones del exterior, y con un doble par de alas de igual tamaño, de ahí el nombre isópteros. Aparecen en primavera, vuelan poco y mal, y forman nuevas colonias por enjambrazón con poco éxito.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 19"
+ },
+ {
+  "id": "C08",
+  "block": 1,
+  "text": "¿Cómo se reconocen los reproductores secundarios (neoténicos) y cuándo aparecen?",
+  "correct": "Tienen el abdomen más largo que las obreras y color blanquecino; aparecen cuando un grupo queda separado de la pareja real",
+  "wrong": [
+   "Son negros con alas completas y salen en primavera",
+   "Son soldados que han perdido las mandíbulas",
+   "Son obreras que solo aparecen tras un tratamiento con cebos"
+  ],
+  "justification": "Según el curso, los neoténicos tienen el abdomen más largo que el de las obreras, color blanquecino y cabeza y tórax algo más oscuros. Se desarrollan cuando un grupo se aleja de la pareja real, porque pierde la hormona real y se activa su aparato reproductor, por ejemplo al trasladar materiales o por una barrera repulsiva.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 23"
+ },
+ {
+  "id": "C09",
+  "block": 1,
+  "text": "¿A qué profundidad buscan alimento habitualmente las termitas subterráneas?",
+  "correct": "En la capa superior del suelo, unos 20 cm",
+  "wrong": [
+   "A más de 2 metros de profundidad",
+   "Solo en superficie, sin entrar en el suelo",
+   "Entre 1 y 1,5 metros"
+  ],
+  "justification": "El curso indica que la prospección es permanente, depende de la temperatura, va en todas las direcciones y se hace generalmente en el nivel superior del suelo, unos 20 cm. Esto explica por qué las estaciones de cebo se entierran a poca profundidad.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 25"
+ },
+ {
+  "id": "C10",
+  "block": 1,
+  "text": "¿Qué casta busca el alimento y puede digerir la celulosa?",
+  "correct": "Solo las obreras; a reproductores y soldados los alimentan ellas por trofalaxia",
+  "wrong": [
+   "Los soldados",
+   "Los reproductores primarios",
+   "Todas las castas por igual"
+  ],
+  "justification": "El curso lo resume así: solo las obreras (90 % de los individuos) buscan alimento y pueden digerir la celulosa. Los reproductores primarios y secundarios y los soldados son alimentados por las obreras por trofalaxia. Solo los alados y los neoténicos pueden dar lugar a nuevos individuos lejos del núcleo principal.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 27"
+ },
+ {
+  "id": "C11",
+  "block": 1,
+  "text": "Según el curso, ¿cuántas especies de termitas hay en el mundo y cuántas causan problemas?",
+  "correct": "Unas 2 800 especies, de las que solo un 4 % aproximadamente molestan al ser humano",
+  "wrong": [
+   "Unas 280 especies, todas plagas",
+   "Unas 28 000 especies, la mitad plagas",
+   "Unas 2 800 especies, de las que el 40 % son plagas"
+  ],
+  "justification": "El curso habla de unas 2 800 especies distintas en el mundo, de las que solo un 4 % aproximadamente causan molestias al ser humano. Cada una pertenece a una de las 7 familias del orden isóptera.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 29"
+ },
+ {
+  "id": "C12",
+  "block": 1,
+  "text": "¿Qué familia reúne la mayor parte de las especies de termitas?",
+  "correct": "Termitidae, con el 75 % de las especies",
+  "wrong": [
+   "Rhinotermitidae, con el 75 %",
+   "Kalotermitidae, con el 50 %",
+   "Mastotermitidae, con el 40 %"
+  ],
+  "justification": "Según el curso, el 75 % de las especies pertenecen a la familia Termitidae y el 25 % restante se reparte entre las otras 6 familias. Serritermitidae y Mastotermitidae tienen una sola especie cada una (Serritermes serrifer en Brasil y Mastotermes darwiniensis en el norte de Australia).",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 44 y 48"
+ },
+ {
+  "id": "C13",
+  "block": 1,
+  "text": "¿Cuándo salen los primeros alados de una colonia nueva de termitas subterráneas, según el curso?",
+  "correct": "A partir del segundo año; el primer año solo nacen obreras y soldados",
+  "wrong": [
+   "A los 3 meses de fundarse",
+   "El mismo año de su fundación",
+   "Solo después de 10 años"
+  ],
+  "justification": "El curso indica que el primer año solo nacen obreras y soldados. En septiembre del año siguiente aparecen ninfas que en mayo del segundo año se convertirán en aladas. Tras cada enjambrazón, la reina forma ninfas nuevas para la primavera siguiente.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 9 y 20"
+ },
+ {
+  "id": "L01",
+  "block": 1,
+  "text": "Según el libro de D. Mora, ¿qué dos géneros causan el 80 % de los daños por termitas en el mundo?",
+  "correct": "Coptotermes y Reticulitermes",
+  "wrong": [
+   "Kalotermes y Cryptotermes",
+   "Nasutitermes y Macrotermes",
+   "Mastotermes y Zootermopsis"
+  ],
+  "justification": "El libro indica que Reticulitermes reúne unas 140 especies y que, junto con Coptotermes, son responsables del 80 % del daño atribuido a las termitas en el mundo. Ambos géneros son termitas subterráneas de la familia Rhinotermitidae.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 86"
+ },
+ {
+  "id": "L03",
+  "block": 1,
+  "text": "¿Cómo se distingue a simple vista un soldado de Coptotermes?",
+  "correct": "Por su cabeza ovoide de color anaranjado, con una fontanela prominente y mandíbulas puntiagudas",
+  "wrong": [
+   "Por su cabeza negra y truncada en forma de tapón",
+   "Por tener una nariz cónica (naso) sin mandíbulas",
+   "Por su cabeza rectangular y alas blancas"
+  ],
+  "justification": "El libro describe que Coptotermes se distingue por sus obreras y soldados blanquecinos, con la cabeza ovoide anaranjada, la fontanela prominente, las mandíbulas puntiagudas y el cuerpo pálido. Se conocen 69 especies; C. formosanus es la más conocida en Norteamérica y Asia oriental.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 12"
+ },
+ {
+  "id": "L04",
+  "block": 1,
+  "text": "¿En qué se diferencia Heterotermes de Reticulitermes?",
+  "correct": "Suele ser más pequeña, con mandíbulas más finas y largas, y sus conductos son más claros y estrechos",
+  "wrong": [
+   "Es mucho más grande y vive en madera seca",
+   "Sus soldados tienen nariz cónica",
+   "No construye conductos de progresión"
+  ],
+  "justification": "Según el libro, Heterotermes se parece mucho a Reticulitermes, pero suele ser más pequeña y tiene las mandíbulas más finas y largas. Se adapta mejor a ambientes áridos, sus conductos son más claros y estrechos, deja manchas fecales beige o crema y en espacios húmedos forma largas estalactitas.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 62"
+ },
+ {
+  "id": "L05",
+  "block": 1,
+  "text": "En Reticulitermes, ¿qué proporción de la colonia son soldados y cómo se forman?",
+  "correct": "Del 1 al 3 %, y se forman en dos mudas pasando por un «soldado blanco»",
+  "wrong": [
+   "Alrededor del 15 %, directamente del huevo",
+   "Alrededor del 50 %, a partir de ninfas aladas",
+   "Menos del 0,1 %, solo en colonias viejas"
+  ],
+  "justification": "El libro indica que los soldados suponen normalmente del 1 al 3 % en las colonias de Reticulitermes. Se forman en dos pasos: tras la primera muda son un soldado blanco (presoldado) y tras la segunda un soldado. Son ciegos y dependen de las obreras para comer.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 91"
+ },
+ {
+  "id": "L06",
+  "block": 1,
+  "text": "¿Cuántos huevos pone una reina joven de Reticulitermes en sus primeros años?",
+  "correct": "Unos 5 o 6 el primer año y de 25 a 30 el segundo",
+  "wrong": [
+   "Unos 1 000 al día desde el primer año",
+   "Unos 48 000 el primer año",
+   "Ninguno hasta el quinto año"
+  ],
+  "justification": "El libro explica que las reproductoras primarias jóvenes ponen 5 o 6 huevos el primer año y de 25 a 30 el segundo, con 30 a 70 individuos el primer año. En colonias maduras los huevos aparecen en grupos de 500 a 1 000 y la media es de 48 000 al año.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 90"
+ },
+ {
+  "id": "L07",
+  "block": 1,
+  "text": "¿Cuánto tardan en desarrollarse los neoténicos cuando un grupo de termitas queda separado de la colonia?",
+  "correct": "Entre 4 semanas y 4 meses",
+  "wrong": [
+   "Entre 2 y 3 días",
+   "Entre 2 y 4 años",
+   "Nunca: solo los alados pueden reproducirse"
+  ],
+  "justification": "Según el libro, los neoténicos se desarrollan entre 4 semanas y 4 meses después de que un grupo de termitas se separe del resto de la colonia, y la puesta empieza unas 4-8 semanas después. Ponen menos huevos que la reina primaria, pero suelen ser muchos y forman comunidades mayores.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 92"
+ },
+ {
+  "id": "L08",
+  "block": 1,
+  "text": "¿Cuánto viven los reproductores primarios de Reticulitermes?",
+  "correct": "Normalmente 7-10 años, hasta 18 en la naturaleza y 25 en colonias de laboratorio",
+  "wrong": [
+   "Solo unas semanas tras la enjambrazón",
+   "Exactamente 1 año",
+   "Más de 100 años"
+  ],
+  "justification": "El libro indica que las reproductoras primarias viven normalmente de siete a diez años, y llegan hasta 18 años en medio natural y hasta 25 en colonias artificiales.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 93"
+ },
+ {
+  "id": "L09",
+  "block": 1,
+  "text": "¿Cuándo vuelan los alados de R. grassei y R. banyulensis en la península, y los de R. flavipes en Tenerife?",
+  "correct": "R. grassei y R. banyulensis entre marzo y junio; R. flavipes en Tenerife entre noviembre y enero",
+  "wrong": [
+   "Todas en agosto",
+   "R. grassei en invierno y R. flavipes en verano",
+   "Todas entre septiembre y noviembre"
+  ],
+  "justification": "El libro indica que en la península ibérica R. grassei y R. banyulensis vuelan entre marzo y junio, mientras que R. flavipes en Tenerife (Islas Canarias) vuela entre noviembre y enero. Tras aterrizar pierden las alas por una sutura.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 92"
+ },
+ {
+  "id": "L10",
+  "block": 1,
+  "text": "¿Para qué usan los soldados de Cryptotermes brevis su cabeza oscura y truncada (fragmótica)?",
+  "correct": "Como tapón para bloquear los agujeros del nido e impedir la entrada de intrusos",
+  "wrong": [
+   "Para excavar los conductos de barro",
+   "Para segregar una sustancia pegajosa por la fontanela",
+   "Para alimentar a la reina"
+  ],
+  "justification": "El libro describe que la cabeza de los soldados de C. brevis es muy esclerotizada, castaño oscura y con una marcada fragmosis. Esta forma les sirve para tapar agujeros y frenar a los intrusos. No tienen fontanela y sus mandíbulas son fuertes y cortas, con dientes marginales evidentes.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 217"
+ },
+ {
+  "id": "L11",
+  "block": 1,
+  "text": "¿Qué diferencia a las termitas «inferiores» de las «superiores» (Termitidae)?",
+  "correct": "Las inferiores tienen simbiontes flagelados en el intestino; las superiores no los tienen",
+  "wrong": [
+   "Las inferiores no tienen soldados",
+   "Las superiores solo comen madera seca",
+   "Las inferiores viven solo en los árboles"
+  ],
+  "justification": "El libro explica que las termitas inferiores (Mastotermitidae, Hodotermitidae, Termopsidae, Kalotermitidae, Serritermitidae y Rhinotermitidae) tienen simbiontes flagelados en el intestino y comen sobre todo madera. Las superiores (Termitidae) no los tienen y su dieta es más amplia: madera, hojarasca, humus y suelo.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 244"
+ },
+ {
+  "id": "L12",
+  "block": 1,
+  "text": "¿Qué proporción de soldados tiene Nasutitermes comparada con Kalotermitidae?",
+  "correct": "Alrededor del 15 %, frente al 1 % en Kalotermitidae",
+  "wrong": [
+   "Alrededor del 1 %, frente al 15 % en Kalotermitidae",
+   "Las dos tienen un 50 %",
+   "Nasutitermes no tiene soldados"
+  ],
+  "justification": "El libro destaca la alta proporción de soldados de Nasutitermes (alrededor del 15 %) frente al 1 % de la familia Kalotermitidae. Nasutitermes tiene más de 244 especies y hace nidos de cartón, de madera masticada mezclada con excremento.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 244"
+ },
+ {
+  "id": "T01",
+  "block": 1,
+  "text": "¿Cuánto tarda en madurar una colonia de termitas subterráneas hasta producir alados?",
+  "correct": "Entre 2 y 4 años",
+  "wrong": [
+   "Unas 6 semanas",
+   "Exactamente 1 año",
+   "Más de 15 años"
+  ],
+  "justification": "La página de Texas A&M indica que tras 2 a 4 años una colonia de termitas subterráneas es madura y produce alados (reproductores primarios), que salen en gran número en primavera y principios de verano. El documento resumen del proyecto da también 2-4 años.",
+  "ref": "Texas A&M, Urban and Structural Entomology Program, «Native Subterranean Termites Reticulitermes sp.»"
+ },
+ {
+  "id": "T02",
+  "block": 1,
+  "text": "¿Cómo vuelan los alados de las termitas subterráneas?",
+  "correct": "Mal y a poca distancia; dependen de las corrientes de viento y pocos sobreviven",
+  "wrong": [
+   "Recorren varios kilómetros en vuelo dirigido",
+   "No vuelan: caminan hasta la nueva colonia",
+   "Vuelan solo de noche y en solitario"
+  ],
+  "justification": "Según Texas A&M, machos y hembras salen de la colonia y recorren distancias cortas. Son malos voladores y dependen de las corrientes de viento para llegar a nuevos hábitats; solo un pequeño porcentaje sobrevive. El curso también dice que «vuelan poco y mal».",
+  "ref": "Texas A&M, Urban and Structural Entomology Program, «Native Subterranean Termites Reticulitermes sp.»"
+ },
+ {
+  "id": "T03",
+  "block": 1,
+  "text": "¿Qué es el «budding» o desgajamiento de una colonia?",
+  "correct": "La formación de subcolonias cuando un grupo queda separado y produce reproductores secundarios",
+  "wrong": [
+   "La salida de alados en primavera",
+   "La muda de obrera a soldado",
+   "La unión de dos colonias vecinas"
+  ],
+  "justification": "Texas A&M explica que una parte de la colonia puede separarse y formar subcolonias con reproductores secundarios, lo que se llama «colony splitting» o «budding». Esas subcolonias pueden vivir de forma independiente o seguir en contacto con la principal.",
+  "ref": "Texas A&M, Urban and Structural Entomology Program, «Native Subterranean Termites Reticulitermes sp.»"
+ },
+ {
+  "id": "T04",
+  "block": 1,
+  "text": "¿Por qué atraen a las termitas subterráneas los hongos de pudrición de la madera?",
+  "correct": "Porque sus olores las atraen, la madera es más fácil de penetrar y a veces les aportan nitrógeno",
+  "wrong": [
+   "Porque los hongos matan a sus depredadores",
+   "Porque los hongos sustituyen a la celulosa",
+   "No las atraen: las repelen"
+  ],
+  "justification": "Texas A&M indica que las termitas se sienten atraídas por ciertos olores de los hongos de pudrición, que hacen la madera más apetecible y fácil de penetrar, y que en algunos casos los hongos les dan nitrógeno. Para digerir la celulosa dependen de protozoos y bacterias de su intestino posterior.",
+  "ref": "Texas A&M, Urban and Structural Entomology Program, «Native Subterranean Termites Reticulitermes sp.»"
+ },
+ {
+  "id": "LW1",
+  "block": 1,
+  "text": "Según Lainé y Wright (2003), ¿qué ocurre con el ciclo de vida de Reticulitermes?",
+  "correct": "Es complejo y flexible, y no hay consenso sobre el número de estadios ni sobre llamar a las obreras «obreras» o «pseudergates»",
+  "wrong": [
+   "Es simple y está totalmente descrito",
+   "Es idéntico en todas las especies de termitas",
+   "No tiene obreras, solo soldados y reproductores"
+  ],
+  "justification": "El resumen del artículo de Lainé y Wright explica que el ciclo de vida de Reticulitermes es complejo y plástico, que no hay acuerdo sobre el número de estadios ni sobre la terminología de obrera o pseudergate, y que hace falta una terminología estándar.",
+  "ref": "Lainé y Wright (2003), Bull. Entomol. Res. 93:267-278, resumen"
+ },
+ {
+  "id": "CA1",
+  "block": 1,
+  "text": "En el estudio con Reticulitermes grassei de Cárdenas et al. (2018), ¿qué madera prefirieron las termitas?",
+  "correct": "La madera blanda de pino, aunque todos los Quercus fueron alimento adecuado",
+  "wrong": [
+   "El corcho, por encima de cualquier madera",
+   "Solo la encina, rechazando el pino",
+   "Ninguna: no consumieron madera en 45 días"
+  ],
+  "justification": "El estudio probó madera de Quercus suber, Q. ilex, Q. faginea, corcho y Pinus pinea durante 15, 30 y 45 días. R. grassei se mostró generalista, con clara preferencia por la madera blanda (pino); la supervivencia en pino fue superior al 70 %, y todos los Quercus resultaron alimento adecuado.",
+  "ref": "Cárdenas, Gallardo y Toledo (2018), Bull. Entomol. Res. 108(4):532-539, resumen"
+ },
+ {
+  "id": "OB1",
+  "block": 1,
+  "text": "Según Oberst et al. (2018), ¿qué madera prefieren las termitas Coptotermes acinaciformis?",
+  "correct": "La más densa, con mucha madera temprana, húmeda y con alta amortiguación de vibraciones",
+  "wrong": [
+   "La más ligera y seca",
+   "La que tiene más madera tardía",
+   "La pintada o barnizada"
+  ],
+  "justification": "El estudio redujo 17 propiedades de la madera de Pinus radiata a 5 clave: densidad, absorción de humedad, contenido de madera temprana, primera frecuencia de resonancia y amortiguamiento. Las termitas prefirieron la madera más densa, con mucha madera temprana, húmeda y muy amortiguada, y usan las vibraciones para evaluar el alimento. La madera tardía casi no se consumió.",
+  "ref": "Oberst, Lai y Evans (2018), J. R. Soc. Interface 15:20180505, resumen"
+ },
+ {
+  "id": "DX1",
+  "block": 1,
+  "text": "Según el documento resumen del proyecto, ¿qué material se degrada más rápido por termitas subterráneas?",
+  "correct": "El pino, más rápido que los Quercus, y el corcho es el más lento",
+  "wrong": [
+   "El corcho, más rápido que el pino",
+   "Todos se degradan igual",
+   "La encina, el doble de rápido que el pino"
+  ],
+  "justification": "El documento resumen indica que el pino se degrada aproximadamente el doble de rápido que los Quercus y varias veces más que el corcho. Es coherente con la preferencia por la madera blanda del estudio de Cárdenas et al. Las cifras de pérdida de masa del documento son estimaciones, no medidas del estudio.",
+  "ref": "Documento resumen «Velocidad de degradación y tiempo de desarrollo de colonias» (fuentes del proyecto)"
+ },
+ {
+  "id": "C14",
+  "block": 2,
+  "text": "¿Cuál de estos equipos forma parte del equipo de inspección del curso?",
+  "correct": "Detector de sonido para la madera, endoscopio, higrómetro y resistómetro",
+  "wrong": [
+   "Pulverizador de barrera química",
+   "Cámara de fumigación",
+   "Estaciones de cebo con IGR"
+  ],
+  "justification": "El curso lista el equipo para la inspección: linterna, cámara de fotos, punzón, detector de sonido para la madera, videocámara de inspección o endoscopio, cinta métrica, material para abrir registros en techos, higrómetro, escalímetro y resistómetro.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 53-54"
+ },
+ {
+  "id": "C15",
+  "block": 2,
+  "text": "¿Por qué hay que revisar los muros húmedos durante la inspección?",
+  "correct": "Porque la humedad sube por capilaridad desde el subsuelo y las termitas prefieren los muros húmedos para subir",
+  "wrong": [
+   "Porque las termitas evitan la humedad",
+   "Porque la humedad solo indica carcoma",
+   "Porque los muros húmedos impiden el paso de termitas"
+  ],
+  "justification": "El curso explica que la humedad suele subir por capilaridad a través de los muros desde el subsuelo y deja sales en la superficie. Las termitas prefieren los muros húmedos para subir, así que hay que comprobar la madera en contacto con ellos.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 61"
+ },
+ {
+  "id": "C16",
+  "block": 2,
+  "text": "¿Por qué la mampostería antigua es un riesgo en la inspección?",
+  "correct": "Porque es una «autopista» para las termitas, que avanzan por dentro sin dejar canales de progresión visibles",
+  "wrong": [
+   "Porque las termitas no pueden atravesarla",
+   "Porque solo la atacan termitas de madera seca",
+   "Porque siempre muestra conductos muy visibles"
+  ],
+  "justification": "El curso pide comprobar la composición y el grosor de los muros: la mampostería antigua suele ser una «autopista» para las termitas, que la recorren sin que se vean los canales de progresión.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 62"
+ },
+ {
+  "id": "C17",
+  "block": 2,
+  "text": "¿Por qué es crítica la parte baja de los marcos de puertas?",
+  "correct": "Porque es lo primero que encuentran las termitas a su paso",
+  "wrong": [
+   "Porque allí nunca hay humedad",
+   "Porque solo la atacan las carcomas",
+   "Porque es donde se colocan los cebos"
+  ],
+  "justification": "Entre los lugares críticos que enumera el curso está la parte baja de los marcos de puertas, porque es lo primero que se encuentran las termitas a su paso. Otros puntos son los sótanos, los desniveles del terreno, los muros húmedos y las roturas de tejado o cañerías.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 59"
+ },
+ {
+  "id": "C18",
+  "block": 2,
+  "text": "¿Qué indicio da la madera atacada por termitas que aún no se han manifestado?",
+  "correct": "Una decoloración de la capa superficial de la pieza",
+  "wrong": [
+   "Agujeros redondos de salida",
+   "Serrín fino en el suelo",
+   "Un olor a vinagre"
+  ],
+  "justification": "El curso explica que las termitas que han deteriorado la madera pero aún no se han manifestado producen una decoloración de la capa superficial de la pieza. En zócalos de aglomerado, la coloración negra se debe a hongos cromógenos que transportan las propias termitas.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 57 y 75"
+ },
+ {
+  "id": "C19",
+  "block": 2,
+  "text": "¿Qué ocurre con la madera estructural pintada atacada por termitas?",
+  "correct": "Puede tardar más en mostrar síntomas, hasta que la capa de pintura se arruga",
+  "wrong": [
+   "La pintura impide siempre el ataque",
+   "Muestra enseguida agujeros de salida",
+   "Se vuelve de color negro brillante"
+  ],
+  "justification": "El curso advierte que la madera estructural pintada puede permanecer más tiempo sin síntomas de deterioro, hasta que la capa de pintura se arruga. También pide ojo con la madera oculta tras los falsos techos.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 78-79"
+ },
+ {
+  "id": "C21",
+  "block": 2,
+  "text": "Con un detector de sonido, ¿cómo se distingue la actividad de termitas de la de carcomas?",
+  "correct": "Las termitas dan un sonido continuado; las carcomas, un sonido espaciado",
+  "wrong": [
+   "Las termitas son silenciosas y las carcomas continuas",
+   "Las dos suenan igual",
+   "Las termitas solo suenan de noche"
+  ],
+  "justification": "El curso compara los indicios acústicos: en las termitas subterráneas el sonido en la madera es continuado, mientras que en las carcomas (pequeñas y grandes) es espaciado.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 91"
+ },
+ {
+  "id": "C22",
+  "block": 2,
+  "text": "Al examinar pellets fecales de termita de madera seca, ¿cómo se orienta el género?",
+  "correct": "Si caben 6 o más heces en el agujero de una moneda es Cryptotermes; si caben menos, Kalotermes",
+  "wrong": [
+   "Si los pellets son blancos es Reticulitermes",
+   "Si son líquidos es Cryptotermes",
+   "El tamaño de los pellets no da información"
+  ],
+  "justification": "El curso usa el agujero de una moneda como referencia: 6 o más heces indican Cryptotermes (pellets más pequeños) y menos de 6 indican Kalotermes. El libro de D. Mora confirma que el tamaño de los gránulos ayuda a orientar la especie cuando C. brevis comparte territorio con Kalotermitidae mayores.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 69; Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 348"
+ },
+ {
+  "id": "C23",
+  "block": 2,
+  "text": "¿En qué condiciones se desarrollan los hongos de pudrición en la madera, según el curso?",
+  "correct": "Entre 5 y 40 °C (óptimo 20-25 °C) y con humedad de la madera por encima del 18-20 % (óptimo 30 %)",
+  "wrong": [
+   "Solo por debajo de 0 °C",
+   "Con humedad de la madera inferior al 5 %",
+   "Solo a más de 50 °C"
+  ],
+  "justification": "El curso indica que los hongos de pudrición crecen entre 5 y 40 °C, con un óptimo de 20-25 °C, y con humedad de la madera entre el 18-20 % y la saturación, con un óptimo del 30 %. Por eso controlar la humedad es clave en la inspección.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 110"
+ },
+ {
+  "id": "C24",
+  "block": 2,
+  "text": "¿Qué rasgos distinguen una termita alada de una hormiga alada?",
+  "correct": "La termita tiene antenas rectas, cuerpo sin «cintura», dos pares de alas iguales y cercos al final del abdomen",
+  "wrong": [
+   "La termita tiene antenas acodadas y cintura de avispa",
+   "La termita tiene alas desiguales y no tiene cercos",
+   "No hay diferencias visibles"
+  ],
+  "justification": "El curso compara: la hormiga tiene antenas dobladas en ángulo, cuerpo tipo avispa, dos pares de alas desiguales y no tiene cercos. La termita tiene antenas rectas, cuerpo recto sin cintura, dos pares de alas iguales y cercos al final del abdomen.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 104"
+ },
+ {
+  "id": "L13",
+  "block": 2,
+  "text": "¿Qué equipos permiten detectar termitas activas sin romper la madera, según el libro?",
+  "correct": "Detectores acústicos (por ejemplo Audiotermes) y electromagnéticos de movimiento (por ejemplo Termatrac)",
+  "wrong": [
+   "Solo un punzón",
+   "Un detector de metales",
+   "Un termómetro de ambiente"
+  ],
+  "justification": "El libro explica que un buen especialista no necesita romper la madera para saber si hay actividad. Hay detectores acústicos, como Audiotermes, y electromagnéticos que detectan el movimiento, como Termatrac. El sonido de las termitas al romper las fibras se parece al crepitar de una hoguera.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 346"
+ },
+ {
+  "id": "L14",
+  "block": 2,
+  "text": "¿Para qué sirven las alas atrapadas en las telarañas durante una inspección?",
+  "correct": "Para identificar el género o incluso la especie de termita",
+  "wrong": [
+   "Para saber la edad de la colonia",
+   "No sirven: son de otros insectos",
+   "Para medir la humedad del lugar"
+  ],
+  "justification": "El libro indica que las alas que se encuentran en las telarañas, que las termitas pierden para aparearse, ayudan a identificar el género o incluso la especie. Texas A&M también menciona alas en alféizares y telarañas como señal de infestación.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 348"
+ },
+ {
+  "id": "L15",
+  "block": 2,
+  "text": "¿Cómo son los excrementos de las termitas subterráneas?",
+  "correct": "Líquidos y por lo general blancos; solo se ven en la superficie interior de la madera dañada",
+  "wrong": [
+   "Pellets secos que caen en montoncitos",
+   "Serrín fino de color amarillo",
+   "Bolitas negras sobre el suelo"
+  ],
+  "justification": "El libro explica que las defecaciones de las termitas subterráneas son líquidas, por lo general blancas, y solo se aprecian mirando la superficie interior de la madera dañada. Los pellets secos son propios de las termitas de madera seca.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 348"
+ },
+ {
+  "id": "T05",
+  "block": 2,
+  "text": "¿Cómo es el daño típico de las termitas subterráneas en la madera?",
+  "correct": "Se concentra en la madera de primavera, más blanda, y las galerías siguen la veta",
+  "wrong": [
+   "Atraviesa la madera en agujeros redondos",
+   "Solo afecta a la madera tardía",
+   "Deja la superficie llena de serrín"
+  ],
+  "justification": "Texas A&M y el curso coinciden: las termitas consumen ante todo la madera de primavera, más tierna, y las galerías siguen la veta, con aspecto hojeado y restos de tierra. Otra señal es que la madera suena sorda o hueca al golpearla.",
+  "ref": "Texas A&M, Urban and Structural Entomology Program, «Native Subterranean Termites Reticulitermes sp.»; Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 16"
+ },
+ {
+  "id": "C25",
+  "block": 3,
+  "text": "¿Cómo se reparte la materia activa del cebo dentro de la colonia?",
+  "correct": "Por trofalaxia: las obreras que comen el cebo lo pasan a las demás",
+  "wrong": [
+   "Por contacto con el suelo tratado",
+   "Por el aire, como un gas",
+   "No se reparte: solo muere quien lo come"
+  ],
+  "justification": "El curso explica que la trofalaxia es el mecanismo de transmisión de la materia activa: las obreras la difunden por la colonia. Los IGR bloquean la síntesis de la quitina y tienen un efecto retrasado, porque actúan sobre todo cuando la termita muda.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 117"
+ },
+ {
+  "id": "C26",
+  "block": 3,
+  "text": "¿Cuáles de estas materias activas son reguladores de crecimiento (IGR) usados en cebos, según el curso?",
+  "correct": "Diflubenzurón, flufenoxurón, hexaflumurón y clorfluazurón",
+  "wrong": [
+   "Permetrina y cipermetrina",
+   "Fosfina y fluoruro de sulfurilo",
+   "Ácido bórico y sal común"
+  ],
+  "justification": "El curso enumera las materias activas embebidas en una base de celulosa: diflubenzurón, flufenoxurón, hexaflumurón y clorfluazurón. Todas son IGR (Insect Growth Regulator) que bloquean la síntesis de la quitina.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 117"
+ },
+ {
+  "id": "C27",
+  "block": 3,
+  "text": "¿Qué atrayente alimenticio contiene el cebo para que lo consuma la colonia?",
+  "correct": "Alfa-celulosa",
+  "wrong": [
+   "Azúcar",
+   "Feromona sexual",
+   "Proteína animal"
+  ],
+  "justification": "Según el curso, el sistema alimenta a las colonias con un atrayente alimenticio de alfa-celulosa que contiene la materia activa. Las obreras reparten el producto por toda la colonia, que se elimina en una zona determinada.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 119"
+ },
+ {
+  "id": "C28",
+  "block": 3,
+  "text": "¿Qué indicios muestran que el cebo está actuando sobre la colonia?",
+  "correct": "Muchos soldados en la estación, ninfas en junio-julio y restos de soldados (posible canibalismo)",
+  "wrong": [
+   "Más obreras que nunca en la estación",
+   "Aparición de alados en invierno",
+   "Ausencia de consumo de cebo"
+  ],
+  "justification": "El curso enumera estos indicios: proporción elevada de soldados dentro del cebo; ninfas en junio-julio, que no llegan a aladas por el efecto del IGR y que las obreras, al ser pocas, no eliminan; y restos de soldados en el portacebo, por posible canibalismo al menguar la población.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 141"
+ },
+ {
+  "id": "L16",
+  "block": 3,
+  "text": "En el estudio de 100 tratamientos con cebos en el sur de España (Mora y Durany, 2011), ¿qué materia activa se usó?",
+  "correct": "Hexaflumurón al 0,5 % en matriz de celulosa",
+  "wrong": [
+   "Permetrina al 10 %",
+   "Fipronil en barrera",
+   "Bromuro de metilo"
+  ],
+  "justification": "La ponencia del VI Congreso de Protección de la Madera (San Sebastián, 2011), recogida en el libro, presenta 100 tratamientos de 2004 a 2010 contra R. grassei y R. banyulensis con hexaflumurón al 0,5 % en matriz de celulosa, con 3 016 estaciones instaladas y 1 826 revisiones.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 352-353"
+ },
+ {
+  "id": "L17",
+  "block": 3,
+  "text": "En ese estudio, ¿cuánto se tardó de media en eliminar cada colonia?",
+  "correct": "Unos nueve meses de tratamiento continuado",
+  "wrong": [
+   "Una semana",
+   "Tres años",
+   "Diez años"
+  ],
+  "justification": "El libro indica que, para las 119 colonias de termitas subterráneas detectadas en los 100 clientes, el promedio estimado fue de nueve meses de tratamiento continuado. En el 78 % de los tratamientos no hubo repuntes.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 357"
+ },
+ {
+  "id": "C29",
+  "block": 4,
+  "text": "En la fase de instalación de un sistema de cebos, ¿cada cuánto se visita y cuánto puede tardar la interceptación?",
+  "correct": "Visitas cada 30-45 días; interceptación en 6 meses como máximo fuera del periodo primaveral",
+  "wrong": [
+   "Visitas cada año; interceptación en 5 años",
+   "Visitas diarias; interceptación en 1 semana",
+   "Una sola visita; la interceptación es inmediata"
+  ],
+  "justification": "El curso divide el sistema en 3 fases: instalación (visitas cada 30-45 días hasta interceptar las termitas, con un máximo de 6 meses fuera de primavera), control de las colonias (visitas cada 30-45 días hasta constatar la eliminación) y seguimiento o vigilancia.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 122"
+ },
+ {
+  "id": "C30",
+  "block": 4,
+  "text": "En la fase de seguimiento o vigilancia, ¿cada cuánto se revisan las estaciones y hasta cuándo?",
+  "correct": "Cada 6 meses, hasta 5 años después de la instalación",
+  "wrong": [
+   "Cada semana durante 1 mes",
+   "Cada 10 años",
+   "No hay seguimiento tras la eliminación"
+  ],
+  "justification": "Según el curso, tras constatar la eliminación empieza la fase de seguimiento, con visitas cada 6 meses hasta 5 años después de la instalación.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 122"
+ },
+ {
+  "id": "C31",
+  "block": 4,
+  "text": "¿Qué distancia máxima puede haber entre dos líneas de estaciones de suelo sin estaciones intermedias?",
+  "correct": "15 metros",
+  "wrong": [
+   "50 metros",
+   "1 metro",
+   "100 metros"
+  ],
+  "justification": "El curso fija un máximo de 15 m entre dos líneas de suelo sin estaciones intermedias, y lo aplica en los ejemplos de edificio individual y de construcciones con pared medianera.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 126-127"
+ },
+ {
+  "id": "L18",
+  "block": 4,
+  "text": "¿Cómo se clasificaba el nivel de actividad en las estaciones del estudio de Mora y Durany?",
+  "correct": "Nivel 1: menos de 100 termitas; nivel 2: de 100 a 1 000; nivel 3: más de 1 000; −1: desaparece la actividad; 0: nunca activa",
+  "wrong": [
+   "Solo «sí» o «no»",
+   "Por el peso del cebo consumido en gramos",
+   "Por el número de alados vistos"
+  ],
+  "justification": "El libro recoge la escala visual que usaron los técnicos: nivel 1 (menos de 100 termitas), nivel 2 (100-1 000), nivel 3 (más de 1 000), nivel −1 (desaparece la actividad o hay indicios sin termitas) y nivel 0 (nunca hubo actividad).",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 354"
+ },
+ {
+  "id": "L19",
+  "block": 4,
+  "text": "¿Qué criterio se usó en el estudio para dar por eliminada una colonia?",
+  "correct": "Ausencia total de actividad tras consumir cebo durante 6-9 meses; en el estudio se exigieron 9 meses",
+  "wrong": [
+   "Que no se vean alados durante una semana",
+   "Que se haya consumido todo el cebo",
+   "Que el cliente no vea termitas en un mes"
+  ],
+  "justification": "Según el libro, se considera eliminada una colonia cuando, tras cierto consumo de cebo, no hay actividad en las estaciones ni en los elementos atacados durante al menos 6 meses, o 9 si no coinciden con la primavera. Para los resultados del estudio se exigieron 9 meses de ausencia en todos los casos.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 354"
+ },
+ {
+  "id": "L20",
+  "block": 4,
+  "text": "En el estudio de 100 tratamientos, ¿cuántas visitas necesitaron la mayoría de las obras durante el contrato de 5 años?",
+  "correct": "El 82 % necesitó entre 14 y 21 visitas, incluidas la inspección y la instalación",
+  "wrong": [
+   "Una sola visita",
+   "Más de 100 visitas cada una",
+   "Entre 2 y 3 visitas"
+  ],
+  "justification": "El libro indica que el 82 % de las obras necesitaron entre 14 y 21 visitas a lo largo de los cinco años de eliminación y vigilancia, incluyendo la propia inspección e instalación.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 355"
+ },
+ {
+  "id": "IMG01",
+  "block": 5,
+  "text": "Observa la cabeza y las mandíbulas de este soldado. ¿A qué grupo pertenece?",
+  "correct": "Termita subterránea (Reticulitermes): mandíbulas lisas, sin dientes marginales",
+  "wrong": [
+   "Termita de madera seca (Kalotermes): mandíbulas serradas",
+   "Hormiga soldado",
+   "Larva de carcoma"
+  ],
+  "justification": "El curso enseña a distinguir los soldados por las mandíbulas: en las termitas subterráneas (Reticulitermes banyulensis / grassei) son lisas, sin dientes marginales; en las de madera seca (Kalotermes flavicollis, Cryptotermes brevis) son serradas, con más de un diente marginal. Este soldado tiene la cabeza alargada anaranjada y las mandíbulas lisas.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 97",
+  "img": "img/soldado_subterranea.jpg",
+  "credit": "Foto: curso de F. García (NC Plagas)"
+ },
+ {
+  "id": "IMG02",
+  "block": 5,
+  "text": "Fíjate en el borde interno de las mandíbulas de este soldado. ¿Qué tipo de termita es?",
+  "correct": "Termita de madera seca (Kalotermitidae): mandíbulas serradas, con varios dientes marginales",
+  "wrong": [
+   "Termita subterránea (Reticulitermes): mandíbulas lisas",
+   "Coptotermes: cabeza ovoide con fontanela",
+   "Nasutitermes: soldado con nariz cónica"
+  ],
+  "justification": "Según el curso, los soldados de las termitas de madera seca (Kalotermes flavicollis, Cryptotermes brevis) tienen las mandíbulas serradas, con más de un diente marginal, mientras que los de Reticulitermes las tienen lisas. En la foto se ven claramente los dientes del borde interno.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 97",
+  "img": "img/soldado_madera_seca.jpg",
+  "credit": "Foto: curso de F. García (NC Plagas)"
+ },
+ {
+  "id": "IMG03",
+  "block": 5,
+  "text": "Este soldado tiene la cabeza oscura, corta y truncada. ¿A qué corresponde?",
+  "correct": "Termita de madera seca: cabeza fragmótica que usa como tapón, típica de Cryptotermes",
+  "wrong": [
+   "Termita subterránea Reticulitermes",
+   "Obrera de Coptotermes",
+   "Reproductor neoténico"
+  ],
+  "justification": "El curso sitúa esta foto en la columna de termitas de madera seca. El libro de D. Mora describe a los soldados de Cryptotermes brevis con la cabeza muy esclerotizada, castaño oscura y truncada (fragmótica), sin fontanela y con mandíbulas cortas con dientes marginales; usan la cabeza para tapar los agujeros del nido. La confirmación de especie requiere examen en laboratorio.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 97; Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 217",
+  "img": "img/soldado_cabeza_oscura.jpg",
+  "credit": "Foto: curso de F. García (NC Plagas)"
+ },
+ {
+  "id": "IMG04",
+  "block": 5,
+  "text": "Este reproductor ya ha perdido las alas. Mirando el color del pronoto (la placa detrás de la cabeza), ¿qué es?",
+  "correct": "Reproductor de termita subterránea (Reticulitermes): pronoto negro",
+  "wrong": [
+   "Reproductor de termita de madera seca: pronoto ocre",
+   "Hormiga reina",
+   "Soldado de Coptotermes"
+  ],
+  "justification": "El curso enseña que los alados de las termitas subterráneas (Reticulitermes banyulensis / grassei) tienen el pronoto negro, mientras que los de madera seca (Kalotermes, Cryptotermes) lo tienen ocre. Este ejemplar es un rey de Reticulitermes grassei: cuerpo negro y brillante y pronoto negro.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 102",
+  "img": "img/alado_pronoto_negro.jpg",
+  "credit": "Foto: curso de F. García (NC Plagas)"
+ },
+ {
+  "id": "IMG05",
+  "block": 5,
+  "text": "Observa este alado al microscopio: cuerpo y pronoto de color ocre-anaranjado. ¿Qué tipo de termita es?",
+  "correct": "Termita de madera seca (Kalotermes o Cryptotermes): pronoto ocre",
+  "wrong": [
+   "Termita subterránea (Reticulitermes): pronoto negro",
+   "Hormiga alada",
+   "Obrera de Reticulitermes"
+  ],
+  "justification": "Según el curso, los alados de las termitas de madera seca (Kalotermes flavicollis, Cryptotermes brevis) tienen el pronoto ocre y los de Reticulitermes lo tienen negro. Además, los de madera seca enjambran en otoño y los subterráneos en primavera.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 102-103",
+  "img": "img/alado_pronoto_ocre.jpg",
+  "credit": "Foto: curso de F. García (NC Plagas)"
+ },
+ {
+  "id": "IMG06",
+  "block": 5,
+  "text": "Este enjambre de alados negros es de Reticulitermes. ¿En qué época del año es normal verlo en la península?",
+  "correct": "En primavera (R. grassei y R. banyulensis vuelan de marzo a junio)",
+  "wrong": [
+   "En otoño, de septiembre a noviembre",
+   "En pleno invierno, en enero",
+   "Todo el año por igual"
+  ],
+  "justification": "El curso indica que las termitas subterráneas enjambran en primavera y las de madera seca en otoño (Kalotermes de septiembre a noviembre). El libro de D. Mora precisa que R. grassei y R. banyulensis vuelan entre marzo y junio en la península.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 103; Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 92",
+  "img": "img/enjambre_reticulitermes.jpg",
+  "credit": "Foto: curso de F. García (NC Plagas)"
+ },
+ {
+  "id": "IMG07",
+  "block": 5,
+  "text": "¿Qué insecto aparece en la foto?",
+  "correct": "Una hormiga alada: antenas acodadas, cintura estrecha y alas de distinto tamaño",
+  "wrong": [
+   "Una termita alada de Reticulitermes",
+   "Una termita de madera seca",
+   "Un adulto de carcoma"
+  ],
+  "justification": "El curso da las claves: la hormiga tiene antenas dobladas en ángulo, cuerpo tipo avispa con cintura y dos pares de alas desiguales. La termita tiene antenas rectas, cuerpo recto sin cintura y dos pares de alas iguales. En la foto se ven la cintura estrecha y las antenas acodadas.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 104",
+  "img": "img/hormiga_alada.jpg",
+  "credit": "Foto: curso de F. García (NC Plagas)"
+ },
+ {
+  "id": "IMG08",
+  "block": 5,
+  "text": "¿Qué insecto aparece en la foto?",
+  "correct": "Una termita alada: antenas rectas, cuerpo sin cintura y alas largas iguales",
+  "wrong": [
+   "Una hormiga alada",
+   "Una avispa",
+   "Un adulto de carcoma"
+  ],
+  "justification": "Según el curso, la termita alada tiene antenas rectas sin angulación, cuerpo recto sin «cintura» y dos pares de alas iguales, que sobrepasan el abdomen. La hormiga tiene antenas acodadas, cintura de avispa y alas desiguales.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 104",
+  "img": "img/termita_alada.jpg",
+  "credit": "Foto: curso de F. García (NC Plagas)"
+ },
+ {
+  "id": "IMG09",
+  "block": 5,
+  "text": "¿Qué indicio muestra la foto y qué tipo de termita lo produce?",
+  "correct": "Un conducto o canal de progresión de tierra: termita subterránea",
+  "wrong": [
+   "Pellets fecales: termita de madera seca",
+   "Serrín de carcoma",
+   "Una telaraña con alas"
+  ],
+  "justification": "El curso muestra los canales o conductos de progresión como el indicio típico de las termitas subterráneas (Reticulitermes banyulensis / grassei). Texas A&M explica que están hechos de partículas de suelo y madera con secreciones salivales y fecales. Las termitas de madera seca dejan en cambio pellets.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 69; Texas A&M, Urban and Structural Entomology Program, «Native Subterranean Termites Reticulitermes sp.»",
+  "img": "img/conducto_progresion.jpg",
+  "credit": "Foto: curso de F. García (NC Plagas)"
+ },
+ {
+  "id": "IMG10",
+  "block": 5,
+  "text": "¿Qué son estos gránulos y qué termita los produce?",
+  "correct": "Heces en forma de pellets: termita de madera seca",
+  "wrong": [
+   "Huevos de termita subterránea",
+   "Restos de cebo",
+   "Excrementos líquidos de Reticulitermes"
+  ],
+  "justification": "El curso distingue los indicios: las termitas subterráneas dejan conductos de progresión y las de madera seca (Kalotermes flavicollis, Cryptotermes brevis) heces en forma de pellets o gránulos. Por el tamaño se orienta el género: 6 o más en el agujero de una moneda indica Cryptotermes y menos de 6, Kalotermes.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 69",
+  "img": "img/pellets.jpg",
+  "credit": "Foto: curso de F. García (NC Plagas)"
+ },
+ {
+  "id": "IMG11",
+  "block": 5,
+  "text": "En la foto, ¿qué casta es el individuo de cabeza alargada y mandíbulas oscuras, y por qué lo atiende el otro?",
+  "correct": "Es un soldado; no puede alimentarse solo y lo alimenta una obrera",
+  "wrong": [
+   "Es una reina; pone huevos en la boca de la obrera",
+   "Es una obrera; está limpiando a un alado",
+   "Es una ninfa; se está convirtiendo en alado"
+  ],
+  "justification": "La foto del curso muestra una obrera alimentando a un soldado. El curso explica que los soldados son alimentados por las obreras por trofalaxia, y Texas A&M y el libro de D. Mora coinciden en que los soldados dependen por completo de las obreras para comer.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 18 y 91; Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 91",
+  "img": "img/obrera_alimenta_soldado.jpg",
+  "credit": "Foto: curso de F. García (NC Plagas)"
+ },
+ {
+  "id": "IMG12",
+  "block": 5,
+  "text": "Individuo blanquecino, sin alas, sin ojos visibles y con mandíbulas cortas. ¿Qué casta es?",
+  "correct": "Una obrera, la casta más numerosa (alrededor del 90 % de la colonia)",
+  "wrong": [
+   "Un soldado",
+   "Un reproductor primario",
+   "Una ninfa con esbozos alares"
+  ],
+  "justification": "El curso indica que las obreras son alrededor del 90 % de la colonia. Texas A&M las describe blancas o blanco cremosas, sin alas, de unos 6-9 mm, y son las que causan el daño. El libro de D. Mora añade que no tienen ojos compuestos.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 11; Texas A&M, Urban and Structural Entomology Program, «Native Subterranean Termites Reticulitermes sp.»",
+  "img": "img/obrera.jpg",
+  "credit": "Foto: curso de F. García (NC Plagas)"
+ },
+ {
+  "id": "IMG13",
+  "block": 5,
+  "text": "¿Es esta larva una termita?",
+  "correct": "No: es una larva de carcoma (coleóptero xilófago), no una termita",
+  "wrong": [
+   "Sí, es una obrera de Reticulitermes",
+   "Sí, es una reina de termita",
+   "Sí, es un soldado blanco"
+  ],
+  "justification": "En el curso esta foto aparece en el grupo de carcomas, no en el de termitas. Es una larva curvada de coleóptero que vive dentro de la madera. Además, el curso explica que con el detector la carcoma da un sonido espaciado y la termita, continuado.",
+  "ref": "Curso «Control de termitas subterráneas mediante sistema de cebos» (F. García, NC Plagas), diap. 91",
+  "img": "img/larva_carcoma.jpg",
+  "credit": "Foto: curso de F. García (NC Plagas)"
  }
 ];
 
     // Bloques y número de preguntas que entran en cada examen (total 30)
     const blocks = [
       { id: 1, title: "Bloque 1. Biología, especies e identificación", count: 7 },
-      { id: 2, title: "Bloque 2. Diagnóstico, inspección y riesgo estructural", count: 7 },
-      { id: 3, title: "Bloque 3. Métodos de tratamiento", count: 9 },
-      { id: 4, title: "Bloque 4. Plan de actuación, vigilancia y normativa", count: 7 }
+      { id: 2, title: "Bloque 2. Diagnóstico, inspección y riesgo estructural", count: 6 },
+      { id: 3, title: "Bloque 3. Métodos de tratamiento", count: 7 },
+      { id: 4, title: "Bloque 4. Plan de actuación, vigilancia y normativa", count: 5 },
+      { id: 5, title: "Bloque 5. Identificación con fotos", count: 5 }
     ];
 
     // Registro opcional de resultados en un formulario de Google.
@@ -1664,7 +2609,8 @@
           const options = shuffle([q.correct, ...q.wrong]);
           questions.push({
             id: n++, bankId: q.id, block: b.id, text: q.text, options,
-            correct: options.indexOf(q.correct), justification: q.justification, ref: q.ref
+            correct: options.indexOf(q.correct), justification: q.justification, ref: q.ref,
+            img: q.img || "", credit: q.credit || ""
           });
         });
       });
@@ -1716,6 +2662,7 @@
               <div class="q-num">${q.id}</div>
               <div class="q-text">${esc(q.text)}</div>
             </div>
+            ${imgHtml(q)}
             <div class="options">${optsHtml}</div>
             <div class="feedback" id="fb-${q.id}"></div>
           `;
@@ -1724,6 +2671,11 @@
       });
 
       updateProgress();
+    }
+
+    function imgHtml(q, small) {
+      if (!q.img) return "";
+      return `<figure class="q-figure${small ? " small" : ""}"><img src="${esc(q.img)}" alt="Foto para identificar" loading="lazy"><figcaption>${esc(q.credit)}</figcaption></figure>`;
     }
 
     function feedbackHtml(q, header) {
@@ -1846,6 +2798,7 @@
         : `<h3>Preguntas falladas o en blanco (${review.length})</h3>` + review.map(({ q, ans }) => `
             <div class="review-item ${ans === undefined ? "blank" : ""}">
               <div class="ri-q">${q.id}. ${esc(q.text)}</div>
+              ${imgHtml(q, true)}
               ${ans === undefined
                 ? `<div class="ri-bad">En blanco</div>`
                 : `<div class="ri-bad">✗ Tu respuesta: ${letters[ans]}) ${esc(q.options[ans])}</div>`}
