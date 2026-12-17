@@ -555,21 +555,13 @@
     <header class="exam-hero">
       <div class="hero-logo"><img src="logo-nc-plagas.png" alt="NC Plagas" width="190" height="82"></div>
       <div class="hero-text">
-        <span class="hero-kicker">Evaluación técnica · Operarios</span>
+        <span class="hero-kicker">Evaluación técnica · Termitas</span>
         <h1>Examen Interno de Control de <em>Termitas</em></h1>
         <p class="hero-sub">PNE 56418 (protocolo en cascos urbanos) y guía «Termitas. Tratamiento y métodos de control»</p>
         <div class="hero-chips"><span>30 preguntas al azar</span><span>4 bloques</span><span>Sin límite de tiempo</span><span>Banco de 77 preguntas</span></div>
       </div>
     </header>
     <section class="card header-card">
-
-      <div class="meta-grid">
-        <div class="field">
-          <label for="operario">Nombre y apellidos del operario (opcional)</label>
-          <input type="text" id="operario" placeholder="Escribe tu nombre completo..." />
-          <p style="color: var(--muted); font-size: 0.85rem; margin: 6px 0 0;">Si lo escribes, aparecerá en el resultado impreso.</p>
-        </div>
-      </div>
 
       <div class="instructions">
         <strong>Instrucciones:</strong>
@@ -600,7 +592,7 @@
     <!-- Panel de calificación final (solo visible al terminar) -->
     <section class="card summary-card" id="summaryCard">
       <h2>Resultado Final del Examen</h2>
-      <div id="operarioSummary" style="color: var(--muted); font-size: 0.95rem; margin-bottom: 10px;"></div>
+      <div id="examDate" style="color: var(--muted); font-size: 0.95rem; margin-bottom: 10px;"></div>
       <div class="grade-badge" id="gradeBadge"></div>
       <div class="big-score" id="finalGrade10">0,00 / 10</div>
 
@@ -1640,7 +1632,7 @@
     // Déjalo vacío para no enviar nada. Si creas un formulario, pon aquí su URL .../formResponse
     // y los "entry.XXXX" de cada campo en FORM_FIELDS.
     const FORM_URL = "";
-    const FORM_FIELDS = { nombre: "", fecha: "", nota: "", aciertos: "", errores: "", blanco: "", bloques: "" };
+    const FORM_FIELDS = { fecha: "", nota: "", aciertos: "", errores: "", blanco: "", bloques: "" };
 
     const letters = ["A", "B", "C", "D"];
     let questions = [];
@@ -1778,7 +1770,6 @@
     function finishExam(autoTriggered) {
       if (examFinished) return;
 
-      const nombreOperario = document.getElementById("operario").value.trim();
       const unanswered = questions.length - Object.keys(userAnswers).length;
       if (!autoTriggered && unanswered > 0) {
         if (!confirm(`Te quedan ${unanswered} preguntas sin responder (contarán como no acertadas). ¿Deseas finalizar el examen y calcular tu nota ahora?`)) return;
@@ -1822,7 +1813,7 @@
       topPill.style.display = "inline-block";
 
       document.getElementById("finishBox").style.display = "none";
-      document.getElementById("operarioSummary").textContent = (nombreOperario ? `Operario: ${nombreOperario} · ` : "") + new Date().toLocaleString("es-ES");
+      document.getElementById("examDate").textContent = `Fecha: ${new Date().toLocaleString("es-ES")}`;
 
       const badge = document.getElementById("gradeBadge");
       badge.textContent = qual.label;
@@ -1863,7 +1854,7 @@
               <span class="ri-ref">Fuente: ${esc(q.ref)}</span>
             </div>`).join("");
 
-      registrarResultado({ nombre: nombreOperario, grade10, hits, wrong, blank, blockHits });
+      registrarResultado({ grade10, hits, wrong, blank, blockHits });
 
       const summaryCard = document.getElementById("summaryCard");
       summaryCard.classList.add("show");
@@ -1879,7 +1870,6 @@
       resultadoEnviado = true;
       estado.textContent = "Registrando tu resultado…";
       const valores = {
-        nombre: datos.nombre,
         fecha: new Date().toLocaleString("es-ES"),
         nota: formatGrade(datos.grade10),
         aciertos: String(datos.hits),
