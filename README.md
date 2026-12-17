@@ -1,6 +1,6 @@
 # Examen interno de control de termitas
 
-Examen tipo test en una sola página HTML. Cada vez que se abre o se pulsa «Nuevo examen» genera 30 preguntas al azar (4 bloques) a partir de un banco de 77, con 45 minutos de tiempo.
+Examen tipo test en una sola página HTML. Cada vez que se abre o se pulsa «Nuevo examen» genera 30 preguntas al azar (4 bloques) a partir de un banco de 77, sin límite de tiempo.
 
 - Al responder, marca en verde la correcta y muestra la explicación y la fuente (documento, apartado y página).
 - Al finalizar, da la nota de 0 a 10, la calificación, el resultado por bloques y la lista de preguntas falladas o en blanco con la respuesta correcta y la fuente.
