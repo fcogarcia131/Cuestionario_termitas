@@ -1,5 +1,9 @@
 # Examen interno de control de termitas
 
+Dos páginas:
+- `index.html`: examen teórico (30 preguntas, 5 bloques).
+- `identificacion.html`: examen solo de identificación por fotos (30 preguntas de un banco de 48, en 4 bloques: soldados, castas, alados e indicios).
+
 Examen tipo test en una sola página HTML. Cada vez que se abre o se pulsa «Nuevo examen» genera 30 preguntas al azar (4 bloques) a partir de un banco de 115, sin límite de tiempo. El bloque 5 tiene preguntas con fotos para identificar soldados, obreras, alados y pellets.
 
 - Al responder, marca en verde la correcta y muestra la explicación y la fuente (documento, apartado y página).
@@ -8,7 +12,7 @@ Examen tipo test en una sola página HTML. Cada vez que se abre o se pulsa «Nue
 
 **Fuentes:** PNE 56418 *Protocolo de actuación en cascos urbanos afectados por ataques de termitas subterráneas* (borrador; versión publicada UNE 56418:2016), la guía *Termitas. Tratamiento y métodos de control*, el libro *660 fotografías sobre las termitas y su control* de D. Mora (solo datos en texto, citados), la ficha de Texas A&M sobre *Reticulitermes* y los artículos de Lainé y Wright (2003), Cárdenas et al. (2018) y Oberst et al. (2018).
 
-**Fotos:** las de la carpeta `img/` son © David Mora, del libro *660 fotografías sobre las termitas y su control*, y se publican con su permiso. Los PDF no se incluyen por derechos de autor. Algunos datos reflejan la fecha de cada documento y pueden haber cambiado.
+**Fotos:** las de la carpeta `img/` (y `img/id/`) son © David Mora, del libro *660 fotografías sobre las termitas y su control*, y se publican con su permiso. Los PDF no se incluyen por derechos de autor. Algunos datos reflejan la fecha de cada documento y pueden haber cambiado.
 
 **Añadir preguntas:** edita el array `BANK` de `index.html`. Para una pregunta con foto, añade `img` (ruta en `img/`) y `credit`.
 

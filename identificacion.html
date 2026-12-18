@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen de Identificación de Termitas — NC Plagas</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-light: #e8f1f8;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dce3ec;
+      --green-bg: #dcfce7;
+      --green-border: #16a34a;
+      --green-text: #14532d;
+      --red-bg: #fee2e2;
+      --red-border: #dc2626;
+      --red-text: #7f1d1d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 60px;
+    }
+
+    /* Barra superior fija */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+    }
+
+    .stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .pill.grade-pill {
+      background: #16a34a;
+      display: none;
+    }
+
+    .pill.grade-pill.fail {
+      background: #dc2626;
+    }
+
+    .progress-track {
+      max-width: 920px;
+      margin: 8px auto 0;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #4ade80;
+      transition: width 0.3s ease;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-card h1 {
+      font-size: 1.55rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .field input:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+
+    .instructions {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .instructions ul {
+      margin-left: 18px;
+      margin-top: 4px;
+    }
+
+    .block-title {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      margin: 30px 0 16px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .block-title span {
+      font-size: 0.85rem;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    .question-card {
+      padding: 20px;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .q-num {
+      flex-shrink: 0;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .q-figure { margin: 4px 0 14px; text-align: center; }
+    .q-figure img { max-width: 100%; max-height: 340px; border-radius: 10px; border: 1px solid var(--border); }
+    .q-figure.small img { max-height: 160px; }
+    .q-figure figcaption { font-size: .75rem; color: #6b7785; margin-top: 4px; }
+    @media print { .q-figure img { max-height: 200px; } }
+
+    .q-text {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #eef2f6;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    /* Estados tras responder */
+    .option-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+      font-weight: 600;
+    }
+
+    .option-btn.correct .opt-letter {
+      background: var(--green-border);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    .option-btn.wrong .opt-letter {
+      background: var(--red-border);
+      color: #fff;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.6;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: var(--green-bg);
+      border-left: 4px solid var(--green-border);
+      color: var(--green-text);
+    }
+
+    .feedback.ko {
+      background: #fff7ed;
+      border-left: 4px solid var(--red-border);
+      color: #7c2d12;
+    }
+
+    .feedback.blank {
+      background: #f1f5f9;
+      border-left: 4px solid var(--muted);
+      color: var(--text);
+    }
+
+    .feedback .ref {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Caja de finalización */
+    .finish-box {
+      text-align: center;
+      padding: 28px 24px;
+    }
+
+    .finish-box p {
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    /* Panel final de resultados (oculto hasta finalizar) */
+    .summary-card {
+      display: none;
+      border: 2px solid var(--primary);
+      text-align: center;
+    }
+
+    .summary-card.show {
+      display: block;
+    }
+
+    .summary-card h2 {
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .grade-badge.pass {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid var(--green-border);
+    }
+
+    .grade-badge.fail {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border: 1px solid var(--red-border);
+    }
+
+    .big-score {
+      font-size: 3.1rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    .big-score.pass {
+      color: var(--green-border);
+    }
+
+    .big-score.fail {
+      color: var(--red-border);
+    }
+
+    .score-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin: 14px 0 20px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .score-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .block-scores {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+      text-align: left;
+    }
+
+    .block-stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.88rem;
+    }
+
+    .block-stat strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .block-stat .b-grade {
+      margin-top: 4px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 12px 22px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--green-border);
+      color: #fff;
+      font-size: 1.02rem;
+      padding: 13px 28px;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    @media (max-width: 640px) {
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats {
+        gap: 8px;
+        font-size: 0.82rem;
+      }
+      .big-score {
+        font-size: 2.5rem;
+      }
+    }
+
+    @media print {
+      .topbar, .actions, .finish-box {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+
+.exam-hero{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:26px;background:#fff;border:1px solid #d9e0e7;border-radius:16px;padding:26px 28px 24px;margin:16px 0;box-shadow:0 6px 24px rgba(15,40,70,.08);overflow:hidden}
+.exam-hero::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,#0f4c81,#14a3a3)}
+.exam-hero .hero-logo{padding-right:26px;border-right:1px solid #e3e8ee}
+.exam-hero .hero-logo img{display:block;width:190px;height:auto}
+.exam-hero .hero-kicker{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0f4c81;margin-bottom:6px}
+.exam-hero h1{font-size:1.65rem;line-height:1.2;margin:0 0 8px;color:#0f2238;font-weight:800}
+.exam-hero h1 em{color:#0f4c81;font-style:italic}
+.exam-hero .hero-sub{color:#5b6b7c;font-size:.93rem;margin:0 0 14px;line-height:1.45}
+.exam-hero .hero-chips{display:flex;flex-wrap:wrap;gap:8px}
+.exam-hero .hero-chips span{font-size:.82rem;font-weight:600;color:#0f4c81;background:#eaf2fb;border:1px solid #d3e3f5;border-radius:999px;padding:4px 12px}
+@media (max-width:640px){.exam-hero{grid-template-columns:1fr;text-align:center;gap:16px;padding:24px 18px 20px}.exam-hero .hero-logo{border-right:0;padding:0 0 16px;border-bottom:1px solid #e3e8ee}.exam-hero .hero-logo img{margin:0 auto;width:170px}.exam-hero .hero-chips{justify-content:center}.exam-hero h1{font-size:1.4rem}}
+@media print{.exam-hero{box-shadow:none}}
+
+  
+.review-list{margin-top:18px;text-align:left}
+.review-list h3{font-size:1.05rem;color:var(--primary);margin:6px 0 10px}
+.review-item{border:1px solid var(--border);border-left:4px solid var(--red-border);border-radius:8px;padding:10px 14px;margin-bottom:10px;font-size:.92rem;background:#fff}
+.review-item.blank{border-left-color:#94a3b8}
+.review-item .ri-q{font-weight:600;margin-bottom:4px}
+.review-item .ri-bad{color:var(--red-text)}
+.review-item .ri-ok{color:var(--green-text);font-weight:600}
+.review-item .ri-ref{display:block;color:var(--muted);font-size:.84rem;margin-top:4px}
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">NC Plagas · Control de Termitas</div>
+      <div class="stats">
+        <span class="pill" id="answeredCount">Respondidas: 0 / 30</span>
+        <span class="pill grade-pill" id="topGradePill">Nota: 0,00 / 10</span>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+  </div>
+
+  <main class="container">
+    <header class="exam-hero">
+      <div class="hero-logo"><img src="logo-nc-plagas.png" alt="NC Plagas" width="190" height="82"></div>
+      <div class="hero-text">
+        <span class="hero-kicker">Identificación por imagen · Termitas</span>
+        <h1>Examen de Identificación de <em>Termitas</em></h1>
+        <p class="hero-sub">Fotos del libro «660 fotografías sobre las termitas y su control» de David Mora, con permiso del autor</p>
+        <div class="hero-chips"><span>30 preguntas con foto</span><span>4 bloques</span><span>Sin límite de tiempo</span><span>Banco de 48 fotos</span></div>
+      </div>
+    </header>
+    <section class="card header-card">
+
+      <div class="instructions">
+        <strong>Instrucciones:</strong>
+        <ul>
+          <li>Cada vez que abres o reinicias la página se genera un examen distinto de <strong>30 preguntas con foto</strong> elegidas al azar de un banco de 48. No hay límite de tiempo.</li>
+          <li>Los <strong>4 bloques</strong> son:
+            <ol style="margin: 4px 0 0 18px;">
+              <li>Soldados: identificar el género o la especie (10 preguntas).</li>
+              <li>Obreras, reproductores y otras castas (8 preguntas).</li>
+              <li>Alados (5 preguntas).</li>
+              <li>Indicios, daños y nidos (7 preguntas).</li>
+            </ol>
+          </li>
+          <li>Al pulsar una opción, la <strong>respuesta correcta se marcará en verde</strong> y verás la explicación y la <strong>fuente</strong> (página y número de foto del libro).</li>
+          <li>Al finalizar verás la <strong>nota de 0 a 10</strong> y la lista de preguntas falladas o en blanco, con su foto, la respuesta correcta y la fuente.</li>
+          <li>La identificación por foto es orientativa: en un caso real, la especie se confirma en campo o en laboratorio.</li>
+          <li>¿Quieres el examen teórico? <a href="./">Examen de control de termitas</a>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div id="quizContainer"></div>
+
+    <!-- Botón para finalizar examen -->
+    <section class="card finish-box" id="finishBox">
+      <p id="finishHint">Cuando hayas respondido todas las preguntas, pulsa el botón para finalizar el examen y obtener tu nota sobre 10.</p>
+      <button class="btn btn-success" onclick="finishExam(false)">Finalizar examen y calcular nota</button>
+    </section>
+
+    <!-- Panel de calificación final (solo visible al terminar) -->
+    <section class="card summary-card" id="summaryCard">
+      <h2>Resultado Final del Examen</h2>
+      <div id="examDate" style="color: var(--muted); font-size: 0.95rem; margin-bottom: 10px;"></div>
+      <div class="grade-badge" id="gradeBadge"></div>
+      <div class="big-score" id="finalGrade10">0,00 / 10</div>
+
+      <div class="score-breakdown">
+        <span class="score-chip" id="statHits">Aciertos: 0 / 30</span>
+        <span class="score-chip" id="statWrong">Errores: 0</span>
+        <span class="score-chip" id="statBlank">En blanco: 0</span>
+      </div>
+
+      <div class="block-scores" id="blockScores"></div>
+      <div class="review-list" id="reviewList"></div>
+      <p id="registroEstado" style="color: var(--muted); font-size: 0.95rem; margin-top: 12px;"></p>
+
+      <div class="actions">
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / Guardar PDF</button>
+        <button class="btn btn-secondary" onclick="resetQuiz()">Nuevo examen</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ===== Banco de preguntas de identificación. Fotos y datos: libro de David Mora (con permiso).
+    // Para añadir preguntas: copia un objeto, pon un id nuevo, el bloque (1-5), la respuesta correcta y 3 distractores.
+    const BANK = [
+ {
+  "id": "S01",
+  "block": 1,
+  "text": "Soldado de cabeza ovoide anaranjada, cuerpo pálido y mandíbulas finas y puntiagudas. ¿A qué género pertenece?",
+  "correct": "Coptotermes",
+  "wrong": [
+   "Reticulitermes",
+   "Heterotermes",
+   "Cryptotermes"
+  ],
+  "justification": "Es un soldado de Coptotermes gestroi en posición defensiva. El libro describe a Coptotermes por sus soldados de cabeza ovoide anaranjada, con una fontanela prominente y mandíbulas puntiagudas. Sus mandíbulas finas se bañan en una secreción muy tóxica que sale por la fontanela.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 12 y 15 (foto P6)",
+  "img": "img/id/s01.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "S02",
+  "block": 1,
+  "text": "En este soldado de Coptotermes, ¿para qué sirve la fontanela de la parte frontal de la cabeza?",
+  "correct": "Para expulsar una secreción defensiva tóxica producida por la glándula frontal",
+  "wrong": [
+   "Para respirar dentro de los conductos de barro",
+   "Para ver: es su ojo compuesto",
+   "Para alimentar a las larvas"
+  ],
+  "justification": "El libro explica que los soldados de Coptotermes gestroi expulsan por la fontanela una secreción muy tóxica producida por la glándula frontal, con la que bañan sus mandíbulas finas y flexibles. La fontanela prominente es uno de los rasgos que identifican al género.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 12 y 29 (fotos P6 y P32)",
+  "img": "img/id/s02.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "S03",
+  "block": 1,
+  "text": "Los soldados anaranjados son de Coptotermes gestroi. ¿Qué es el insecto de cabeza oscura que están atacando?",
+  "correct": "Un soldado de Nasutitermes",
+  "wrong": [
+   "Una reina de Reticulitermes",
+   "Una hormiga obrera",
+   "Una larva de carcoma"
+  ],
+  "justification": "Según el pie de foto del libro, son soldados de C. gestroi atacando a un soldado de Nasutitermes hubbardi. El soldado de Coptotermes atrapa al enemigo con las mandíbulas y a la vez lo contamina con su secreción defensiva.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 30 (fotos P33-P35)",
+  "img": "img/id/s03.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "S04",
+  "block": 1,
+  "text": "Soldado de cabeza rectangular amarillo pálido, de lados paralelos, con mandíbulas finas y alargadas. ¿Qué género es?",
+  "correct": "Heterotermes",
+  "wrong": [
+   "Coptotermes",
+   "Reticulitermes",
+   "Nasutitermes"
+  ],
+  "justification": "Es un soldado de Heterotermes sp. El libro describe su cápsula cefálica rectangular, de lados paralelos y color amarillo pálido, con una fontanela pequeña y mandíbulas finas y alargadas. Se parece a Reticulitermes, pero suele ser más pequeño y con mandíbulas más finas.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 62-63 y 70 (foto P105)",
+  "img": "img/id/s04.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "S05",
+  "block": 1,
+  "text": "Vista dorsal de un soldado de un género subterráneo adaptado a ambientes áridos, más pequeño que Reticulitermes. ¿Cuál es?",
+  "correct": "Heterotermes",
+  "wrong": [
+   "Coptotermes",
+   "Cryptotermes",
+   "Kalotermes"
+  ],
+  "justification": "Es un soldado de Heterotermes sp. El libro indica que Heterotermes se parece a Reticulitermes, pero es más pequeño, con mandíbulas más finas y largas, y se adapta mejor a ambientes áridos y secos, llevando humedad a sus fuentes de alimento.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 62 y 83 (foto P130)",
+  "img": "img/id/s05.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "S06",
+  "block": 1,
+  "text": "Este soldado de Heterotermes tiene mandíbulas con un ángulo de movimiento amplio. ¿Cómo las usa, según el libro?",
+  "correct": "Como cuchillos que atacan muy rápido, a menudo acompañados de secreciones tóxicas",
+  "wrong": [
+   "Para cavar el nido",
+   "Para tapar los agujeros de la galería con la cabeza",
+   "Para lanzar sustancias pegajosas por una nariz cónica"
+  ],
+  "justification": "El pie de foto del libro explica que las mandíbulas del soldado de Heterotermes tenuis, con un ángulo de movimiento amplio, se parecen a cuchillos que atacan velozmente y suelen ir acompañadas de secreciones tóxicas. A menudo vigilan desde las galerías de forrajeo para atrapar a los enemigos.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 65 y 79 (fotos P100 y P122)",
+  "img": "img/id/s06.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "S07",
+  "block": 1,
+  "text": "Soldado de cabeza rectangular marrón claro, más larga que ancha, con mandíbulas robustas casi negras. Es la termita subterránea de España. ¿Qué género es?",
+  "correct": "Reticulitermes",
+  "wrong": [
+   "Coptotermes",
+   "Heterotermes",
+   "Nasutitermes"
+  ],
+  "justification": "Es un soldado de Reticulitermes sp. Según el libro, sus soldados tienen la cabeza rectangular de color marrón claro, más larga que ancha, y unas mandíbulas robustas, casi negras, de unos 7 mm de media. En España están, entre otras, R. grassei y R. banyulensis.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 87 y 125 (fotos P186-193)",
+  "img": "img/id/s07.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "S08",
+  "block": 1,
+  "text": "¿Cuál es la función principal de este individuo de Reticulitermes?",
+  "correct": "Defender la colonia con sus mandíbulas: es un soldado",
+  "wrong": [
+   "Poner huevos: es una reina",
+   "Buscar alimento: es una obrera",
+   "Fundar una colonia nueva: es un alado"
+  ],
+  "justification": "Es un soldado de Reticulitermes sp. El libro indica que su objetivo principal es defender la colonia con sus mandíbulas modificadas. La casta soldado es un estado final que ya no vuelve a mudar, y por sus mandíbulas no puede alimentarse solo: lo alimentan las obreras por trofalaxia.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 91 y 136 (fotos P213-217)",
+  "img": "img/id/s08.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "S09",
+  "block": 1,
+  "text": "Estos soldados de Reticulitermes tienen la cabeza blanquecina y blanda. ¿Qué son?",
+  "correct": "Soldados inmaduros (soldado blanco o presoldado), aún sin esclerotizar",
+  "wrong": [
+   "Soldados muertos por el cebo",
+   "Neoténicos",
+   "Soldados de otra especie"
+  ],
+  "justification": "El libro explica que los soldados se forman en dos mudas: tras la primera son un soldado blanco (presoldado), inmaduro y sin funciones de defensa, y tras la segunda un soldado esclerotizado. El pie de foto señala además el dimorfismo de los soldados.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 89, 91 y 134 (foto P209)",
+  "img": "img/id/s09.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "S10",
+  "block": 1,
+  "text": "¿Qué son los puntos que lleva este soldado de Reticulitermes y qué suelen indicar?",
+  "correct": "Ácaros; es frecuente cuando la colonia tiene problemas, por ejemplo tras aplicar un plaguicida",
+  "wrong": [
+   "Huevos de la reina",
+   "Gotas de la secreción defensiva",
+   "Esporas que indican una colonia sana"
+  ],
+  "justification": "El pie de foto del libro indica que es un soldado de Reticulitermes sp. infectado por ácaros, algo frecuente cuando la colonia sufre algún problema, como la aplicación de un plaguicida.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 86 (foto P134)",
+  "img": "img/id/s10.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "S11",
+  "block": 1,
+  "text": "Este soldado tiene la cabeza oscura y truncada, como un tapón. ¿Qué especie es?",
+  "correct": "Cryptotermes brevis (termita de madera seca)",
+  "wrong": [
+   "Reticulitermes grassei",
+   "Coptotermes gestroi",
+   "Nasutitermes sp."
+  ],
+  "justification": "Es un soldado de Cryptotermes brevis. El libro describe su cabeza muy esclerotizada, castaño oscura y con una marcada fragmosis, que usa para taponar los agujeros del nido. No tiene fontanela y sus mandíbulas son cortas y fuertes, con dientes marginales. Mide de 4 a 5 mm.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 216-217 (fotos P435-439)",
+  "img": "img/id/s11.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "S12",
+  "block": 1,
+  "text": "Soldado con la cabeza en forma de pera terminada en una nariz cónica. ¿Qué género es?",
+  "correct": "Nasutitermes",
+  "wrong": [
+   "Coptotermes",
+   "Cryptotermes",
+   "Reticulitermes"
+  ],
+  "justification": "Es un soldado de Nasutitermes. El libro explica que estos soldados han sacrificado las defensas mecánicas por defensas químicas eficaces: tienen las mandíbulas vestigiales y un naso cónico con el que lanzan sustancias. El género tiene más de 244 especies.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 244 (fotos P466-467)",
+  "img": "img/id/s12.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "S13",
+  "block": 1,
+  "text": "Vista frontal de un soldado de Nasutitermes nigriceps. ¿Dónde están sus mandíbulas?",
+  "correct": "Son pequeñas y vestigiales, bajo el naso",
+  "wrong": [
+   "Son enormes y cruzadas",
+   "No tiene cabeza: es una obrera",
+   "Son serradas con muchos dientes"
+  ],
+  "justification": "El pie de foto del libro pide notar la presencia del nasuto y las pequeñas mandíbulas vestigiales bajo este. Su defensa es química, no mecánica.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 248 (fotos P470-474)",
+  "img": "img/id/s13.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "S14",
+  "block": 1,
+  "text": "En esta foto hay muchos soldados de cabeza negra con naso. ¿Qué proporción de soldados tiene este género?",
+  "correct": "Alrededor del 15 %, mucho más que en Kalotermitidae (1 %)",
+  "wrong": [
+   "Menos del 1 %",
+   "Exactamente el 50 %",
+   "No tiene soldados"
+  ],
+  "justification": "Son soldados de Nasutitermes nigriceps. El libro destaca la alta proporción de soldados de Nasutitermes, alrededor del 15 %, frente al 1 % de la familia Kalotermitidae. En este género es frecuente encontrar soldados pequeños pero muy numerosos.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 244 y 304 (foto P554)",
+  "img": "img/id/s14.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "S15",
+  "block": 1,
+  "text": "Soldado de cabeza alargada y grandes mandíbulas mordedoras de un género de madera seca del Caribe. ¿A qué familia pertenece?",
+  "correct": "Kalotermitidae (es un soldado de Neotermes)",
+  "wrong": [
+   "Rhinotermitidae",
+   "Termitidae",
+   "Mastotermitidae"
+  ],
+  "justification": "El pie de foto del libro indica que es un soldado de Neotermes sp., de la familia Kalotermitidae, y pide observar su cabeza alargada y sus mandíbulas mordedoras.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 314 (fotos P567-569)",
+  "img": "img/id/s15.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "S17",
+  "block": 1,
+  "text": "Soldado con mandíbulas muy largas y simétricas que producen un chasquido rápido. ¿Qué especie es?",
+  "correct": "Termes hispaniolae",
+  "wrong": [
+   "Reticulitermes grassei",
+   "Cryptotermes brevis",
+   "Coptotermes gestroi"
+  ],
+  "justification": "El libro explica que las mandíbulas largas y simétricas de los soldados de Termes hispaniolae producen un movimiento rápido de chasquido que daña y con frecuencia mata al enemigo.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 319 (foto P574)",
+  "img": "img/id/s17.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "S18",
+  "block": 1,
+  "text": "Vista frontal de un soldado de una termita de madera seca presente en la península ibérica. ¿Qué especie es?",
+  "correct": "Kalotermes flavicollis",
+  "wrong": [
+   "Reticulitermes banyulensis",
+   "Coptotermes gestroi",
+   "Nasutitermes nigriceps"
+  ],
+  "justification": "Es la vista frontal de un soldado de Kalotermes flavicollis, la termita de madera seca de la península (familia Kalotermitidae). El libro recoge fotos de su colonia: alados, soldados, pseudobreras y huevos.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 333-334 (fotos P596 y P598-602)",
+  "img": "img/id/s18.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "R01",
+  "block": 2,
+  "text": "Individuo de Reticulitermes blanquecino, de cuerpo blando, sin alas y sin ojos compuestos. ¿Qué casta es?",
+  "correct": "Obrera",
+  "wrong": [
+   "Soldado",
+   "Alado",
+   "Reina"
+  ],
+  "justification": "Es una obrera de Reticulitermes sp. El libro indica que las obreras son de cuerpo blando, blanco-grisáceo, de poco menos de 6 mm, con antenas de 14-17 artejos, sin ojos compuestos y con el pronoto trapezoidal. Cuidan de las larvas, construyen el nido y buscan alimento.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 87, 90 y 109 (fotos P160-166)",
+  "img": "img/id/r01.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "R02",
+  "block": 2,
+  "text": "¿Qué casta es la única capaz de buscar y procesar el alimento en la colonia?",
+  "correct": "Las obreras, como las de la foto",
+  "wrong": [
+   "Los soldados",
+   "Los reyes",
+   "Las ninfas"
+  ],
+  "justification": "El pie de foto del libro indica que las obreras son la única casta capaz de alimentarse por sí misma y de forrajear. Alimentan a soldados, reproductores y larvas por trofalaxia.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 114 y 117 (fotos P170-177)",
+  "img": "img/id/r02.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "R03",
+  "block": 2,
+  "text": "El abdomen de esta obrera es translúcido y tiene color. ¿Qué información da?",
+  "correct": "Permite suponer su dieta: oscuro = tierra, blanco = madera, rosa = cebo",
+  "wrong": [
+   "Indica su edad exacta",
+   "Indica si es macho o hembra",
+   "Indica que está enferma"
+  ],
+  "justification": "El libro explica que el cuerpo translúcido de la obrera de Reticulitermes permite suponer su dieta: oscuro si ha comido tierra, blanco si ha comido madera y rosa si ha comido cebo teñido. Es útil al revisar estaciones de cebo.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 120 (fotos P178-179)",
+  "img": "img/id/r03.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "R04",
+  "block": 2,
+  "text": "Individuo de Reticulitermes con el abdomen enorme y estirado. ¿Qué es?",
+  "correct": "Una reina con abdomen fisogástrico",
+  "wrong": [
+   "Una obrera que ha comido mucho",
+   "Un soldado inmaduro",
+   "Una larva"
+  ],
+  "justification": "Es una reina de Reticulitermes sp. El libro explica que su abdomen fisogástrico le permite poner cientos de huevos al día. Las reproductoras primarias viven normalmente de 7 a 10 años.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 93 (foto P137)",
+  "img": "img/id/r04.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "R05",
+  "block": 2,
+  "text": "En la foto aparecen una reina y un soldado de Reticulitermes. ¿Cómo se reconoce a la reina?",
+  "correct": "Por su gran abdomen fisogástrico con bandas oscuras",
+  "wrong": [
+   "Por sus mandíbulas largas y oscuras",
+   "Por sus alas completas",
+   "Por su cabeza en forma de pera"
+  ],
+  "justification": "El pie de foto indica reina y soldado de Reticulitermes sp. La reina tiene el abdomen fisogástrico, muy desarrollado, que le permite poner cientos de huevos al día. El soldado se reconoce por su cabeza alargada y sus mandíbulas.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 93 y 96 (fotos P137 y P140)",
+  "img": "img/id/r05.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "R06",
+  "block": 2,
+  "text": "En esta pareja real de Reticulitermes, ¿cuál es el rey?",
+  "correct": "El pequeño y oscuro: no desarrolla abdomen fisogástrico",
+  "wrong": [
+   "El grande de abdomen hinchado",
+   "Ninguno: los dos son reinas",
+   "No se puede distinguir nunca"
+  ],
+  "justification": "El libro explica que, aunque la reina era casi idéntica al rey al principio, el rey no desarrolla un abdomen fisogástrico. Por eso el individuo grande es la reina y el pequeño y oscuro es el rey.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 104 (fotos P150-153)",
+  "img": "img/id/r06.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "R07",
+  "block": 2,
+  "text": "La reina de Reticulitermes está rodeada de obreras. ¿Quién cuida de los huevos?",
+  "correct": "Las obreras: los recogen, los apilan, los limpian y los giran",
+  "wrong": [
+   "La propia reina",
+   "Los soldados",
+   "Nadie: los huevos se cuidan solos"
+  ],
+  "justification": "El libro indica que los huevos son removidos y apilados constantemente, y que las obreras los limpian y giran con sus mandíbulas. En colonias jóvenes los atienden primero los reproductores y después las obreras.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 90 y 108 (fotos P154-159)",
+  "img": "img/id/r07.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "R08",
+  "block": 2,
+  "text": "En la foto hay un individuo negro sin alas y otro claro. ¿Qué es el individuo negro?",
+  "correct": "Un reproductor primario: un alado que se quitó las alas y fundó la colonia",
+  "wrong": [
+   "Un soldado",
+   "Una obrera vieja",
+   "Un neoténico ergatoide"
+  ],
+  "justification": "El pie de foto del libro indica reproductor primario y neoténico braquíptero. El reproductor primario es un alado que se quitó las alas y colonizó una pieza de madera; el neoténico braquíptero procede de una ninfa y sustituye a los reproductores.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 156 (foto P269)",
+  "img": "img/id/r08.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "R09",
+  "block": 2,
+  "text": "Estos individuos de Reticulitermes son reproductores secundarios con rasgos juveniles, derivados de pseudobreras. ¿Cómo se llaman?",
+  "correct": "Neoténicos ergatoides",
+  "wrong": [
+   "Alados",
+   "Soldados blancos",
+   "Larvas"
+  ],
+  "justification": "El libro define los neoténicos ergatoides como reproductores secundarios con rasgos morfológicos juveniles derivados de las pseudobreras. Se desarrollan entre 4 semanas y 4 meses después de que un grupo quede separado de la colonia.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 89, 92 y 156 (fotos P272-283)",
+  "img": "img/id/r09.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "R10",
+  "block": 2,
+  "text": "Estos reproductores de Reticulitermes flavipes (Tenerife) tienen pequeños esbozos de alas. ¿Qué son?",
+  "correct": "Neoténicos braquípteros, desarrollados a partir de ninfas",
+  "wrong": [
+   "Alados recién salidos",
+   "Soldados",
+   "Obreras"
+  ],
+  "justification": "El libro explica que los neoténicos braquípteros son una casta reproductiva que se desarrolla a partir de una ninfa, normalmente cuando muere la reina o el rey y hay ninfas en el nido. Tienen ojos y ocelos y llegan a 12 mm.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 92 y 159 (fotos P284-285)",
+  "img": "img/id/r10.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "R11",
+  "block": 2,
+  "text": "Individuos de Reticulitermes con esbozos de alas. ¿Qué son?",
+  "correct": "Ninfas, que pueden convertirse en alados",
+  "wrong": [
+   "Obreras",
+   "Soldados",
+   "Huevos"
+  ],
+  "justification": "El libro define la ninfa como el estadio con esbozos de alas que dará lugar a los alados. Según las necesidades de la colonia, las pseudobreras pueden mudar a ninfas y en pocos estadios transformarse en imagos con alas completas.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 89 y 139 (fotos P220-245)",
+  "img": "img/id/r11.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "R12",
+  "block": 2,
+  "text": "¿Qué se ve en esta foto de Reticulitermes?",
+  "correct": "Huevos",
+  "wrong": [
+   "Pellets fecales",
+   "Larvas de carcoma",
+   "Esporas de hongo"
+  ],
+  "justification": "Son huevos de Reticulitermes sp. El libro indica que la reina puede poner de 60 a más de 1 000 huevos al día según las necesidades de la colonia, y que las obreras los colocan y se ocupan de ellos.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 160 (fotos P286-308)",
+  "img": "img/id/r12.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "R13",
+  "block": 2,
+  "text": "Individuo inmaduro de Reticulitermes sin esbozos de alas ni forma de soldado, que parece una obrera pequeña. ¿Qué es?",
+  "correct": "Una larva",
+  "wrong": [
+   "Una ninfa",
+   "Un neoténico",
+   "Un soldado blanco"
+  ],
+  "justification": "El libro describe la larva de Reticulitermes como un individuo inmaduro sin signos externos de alas ni morfología de soldado, que parece una obrera pequeña. Las larvas son los dos primeros estadios tras la eclosión.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 89 y 167 (fotos P309-314)",
+  "img": "img/id/r13.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "R14",
+  "block": 2,
+  "text": "Las obreras de esta foto de Coptotermes gestroi rodean a un individuo grande de abdomen hinchado. ¿Qué es?",
+  "correct": "La reina",
+  "wrong": [
+   "Un soldado",
+   "Una larva de escarabajo",
+   "Un alado"
+  ],
+  "justification": "El pie de foto del libro indica obreras cuidando de la reina de C. gestroi. La reina fue una obrera que se convirtió en alado, dejó su nido y fundó una colonia con su pareja; la pareja real es el sistema reproductor del superorganismo.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 25 (fotos P20-P26)",
+  "img": "img/id/r14.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "R15",
+  "block": 2,
+  "text": "Individuo de cabeza rojiza con ojos compuestos de una termita de madera seca invasora en Canarias. ¿Qué es?",
+  "correct": "Una reina de Cryptotermes brevis",
+  "wrong": [
+   "Un soldado de Reticulitermes",
+   "Una obrera de Coptotermes",
+   "Una hormiga"
+  ],
+  "justification": "Es una reina de Cryptotermes brevis. El libro explica que en este género las ninfas y los reproductores se distinguen fácilmente por tener ojos, mientras que los soldados se reconocen por sus adaptaciones morfológicas.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 222 y 236 (fotos P440-442 y P459)",
+  "img": "img/id/r15.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "R16",
+  "block": 2,
+  "text": "Reina con abdomen enorme rodeada de soldados de cabeza negra con naso. ¿De qué género es?",
+  "correct": "Nasutitermes",
+  "wrong": [
+   "Reticulitermes",
+   "Cryptotermes",
+   "Kalotermes"
+  ],
+  "justification": "Es una reina fisogástrica de Nasutitermes nigriceps, rodeada de soldados con naso. El libro explica que su abdomen voluminoso le permite una gran puesta.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 283 (fotos P523-525)",
+  "img": "img/id/r16.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "A01",
+  "block": 3,
+  "text": "Alados de cuerpo negro con dos pares de alas iguales y blanquecinas, junto a obreras. ¿De qué género son?",
+  "correct": "Reticulitermes",
+  "wrong": [
+   "Cryptotermes",
+   "Heterotermes",
+   "Coptotermes"
+  ],
+  "justification": "Son alados de Reticulitermes sp. El libro los describe marrones o negros, con dos pares de alas blanquecinas de igual tamaño y de 10 a 12 mm. En la península, R. grassei y R. banyulensis vuelan entre marzo y junio.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 87, 92 y 123 (foto P182)",
+  "img": "img/id/a01.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "A02",
+  "block": 3,
+  "text": "Alado de cuerpo anaranjado y alas claras, de un género subterráneo parecido a Reticulitermes pero adaptado a ambientes áridos. ¿Cuál es?",
+  "correct": "Heterotermes",
+  "wrong": [
+   "Reticulitermes",
+   "Nasutitermes",
+   "Cryptotermes"
+  ],
+  "justification": "Es un imago de Heterotermes sp. El libro describe sus alas con el margen costal ciliado (pelos pequeños) y la vena Media extendida a lo largo del ala, cerca del margen costal.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 62-63 y 69 (foto P104)",
+  "img": "img/id/a02.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "A03",
+  "block": 3,
+  "text": "Alados de una termita de madera seca invasora en Canarias, con alas transparentes, iridiscentes y sin pelos. ¿Qué especie es?",
+  "correct": "Cryptotermes brevis",
+  "wrong": [
+   "Reticulitermes grassei",
+   "Heterotermes sp.",
+   "Coptotermes gestroi"
+  ],
+  "justification": "Son alados de Cryptotermes brevis. El libro indica que tienen las alas transparentes, iridiscentes y sin pelos, y que la vena Media se dirige al Sector Radial antes del final del ala, un carácter diagnóstico del género.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 217 y 241 (foto P465)",
+  "img": "img/id/a03.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "A04",
+  "block": 3,
+  "text": "Alado de cuerpo pardo-anaranjado y ojo grande de un género de Kalotermitidae del Caribe. ¿Cuál es?",
+  "correct": "Neotermes",
+  "wrong": [
+   "Reticulitermes",
+   "Nasutitermes",
+   "Heterotermes"
+  ],
+  "justification": "El pie de foto del libro indica que es un alado de Neotermes sp., género de la familia Kalotermitidae, la misma que Kalotermes y Cryptotermes.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 320 (foto P575)",
+  "img": "img/id/a04.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "A05",
+  "block": 3,
+  "text": "Imago de una termita de madera seca de la península que se distingue por el color amarillento de su pronoto. ¿Qué especie es?",
+  "correct": "Kalotermes flavicollis",
+  "wrong": [
+   "Reticulitermes grassei",
+   "Reticulitermes banyulensis",
+   "Coptotermes gestroi"
+  ],
+  "justification": "El libro indica que el imago de Kalotermes flavicollis destaca por el color amarillento de su pronoto. Los alados de Reticulitermes, en cambio, son marrones o negros.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 330 (fotos P592-594)",
+  "img": "img/id/a05.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "A06",
+  "block": 3,
+  "text": "Imago con ojos muy desarrollados y ocelos (marcas blancas sobre los ojos). ¿Para qué sirven los ocelos?",
+  "correct": "Para detectar cambios de luz",
+  "wrong": [
+   "Para oler la madera",
+   "Para producir la secreción defensiva",
+   "Para oír las vibraciones"
+  ],
+  "justification": "El pie de foto del libro, sobre un imago de Termes hispaniolae, explica que los ocelos son una estructura especial que permite detectar los cambios de luz. Las obreras y los soldados de muchas termitas no tienen ojos.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 318 (foto P573)",
+  "img": "img/id/a06.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "I01",
+  "block": 4,
+  "text": "Estos gránulos aparecen bajo un mueble infestado. ¿Qué tipo de termita los produce?",
+  "correct": "Termita de madera seca (Cryptotermes)",
+  "wrong": [
+   "Termita subterránea (Reticulitermes)",
+   "Coptotermes",
+   "No son de termita: son huevos de carcoma"
+  ],
+  "justification": "Son pellets fecales de Cryptotermes. El libro explica que el excremento en forma de gránulos delata a las termitas de madera seca y que su tamaño ayuda a orientar la especie. Las termitas subterráneas, en cambio, tienen defecaciones líquidas, por lo general blancas.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 225 y 348 (foto P443)",
+  "img": "img/id/i01.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "I02",
+  "block": 4,
+  "text": "Bajo este mueble se acumulan montones de gránulos. ¿Qué indican?",
+  "correct": "Una infestación de termita de madera seca (Cryptotermes), que expulsa sus pellets fuera de la madera",
+  "wrong": [
+   "Humedad por capilaridad",
+   "Una colonia de Reticulitermes en el suelo",
+   "Restos de serrín de carpintería"
+  ],
+  "justification": "El libro explica que a las termitas del género Cryptotermes se las llama a veces «powderpost termites» por los pellets fecales que se acumulan debajo de la madera infestada. Es un indicio típico de termita de madera seca.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 227 (fotos P445-453)",
+  "img": "img/id/i02.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "I03",
+  "block": 4,
+  "text": "Agrupación de pellets de Cryptotermes brevis en Santa Cruz de Tenerife. ¿Por qué se forman estas agrupaciones?",
+  "correct": "Porque la colonia anida en madera expuesta a la intemperie, con más humedad ambiental",
+  "wrong": [
+   "Porque las termitas los pegan con saliva para hacer el nido",
+   "Porque son huevos agrupados",
+   "Porque es un cebo consumido"
+  ],
+  "justification": "El libro explica que, cuando las termitas anidan en un elemento de madera expuesto a la intemperie, es frecuente ver agrupaciones de pellets como consecuencia de un mayor grado de humedad ambiental.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 234 (foto P457)",
+  "img": "img/id/i03.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "I04",
+  "block": 4,
+  "text": "¿Por qué en este montón hay pellets claros y oscuros?",
+  "correct": "Porque el excremento fresco es claro y se oscurece con el tiempo",
+  "wrong": [
+   "Porque son de dos especies distintas",
+   "Porque los oscuros son huevos",
+   "Porque los claros son de hormiga"
+  ],
+  "justification": "El pie de foto del libro indica que el excremento fresco es claro y se oscurece con el tiempo. Ver pellets claros puede indicar actividad reciente.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 227 y 239 (fotos P445-453 y P463-464)",
+  "img": "img/id/i04.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "I05",
+  "block": 4,
+  "text": "Daño en un rodapié de Barcelona con la superficie fina intacta y el interior vaciado. ¿Qué especie lo causó, según el libro?",
+  "correct": "Cryptotermes brevis",
+  "wrong": [
+   "Reticulitermes grassei",
+   "Nasutitermes nigriceps",
+   "Coptotermes gestroi"
+  ],
+  "justification": "El pie de foto del libro indica que es un daño causado por Cryptotermes brevis en Barcelona (España, 2010). C. brevis está registrada en edificios de España y Portugal.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 216 y 232 (fotos P454-455)",
+  "img": "img/id/i05.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "I06",
+  "block": 4,
+  "text": "Vivienda con la estructura de madera hundida. ¿Qué tipo de daño muestra la foto, según el libro?",
+  "correct": "Daño grave por Reticulitermes que puede dejar la vivienda inhabitable",
+  "wrong": [
+   "Daño por hongos sin intervención de termitas",
+   "Daño por carcoma grande",
+   "Daño por Cryptotermes en muebles"
+  ],
+  "justification": "El pie de foto del libro indica que es un daño causado por Reticulitermes sp. Las termitas pueden causar daños severos, incluso hacer que las estructuras no puedan seguir habitadas, y pueden comer cualquier cosa hecha de celulosa. Ante daños así debe intervenir un técnico de estructuras.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 179 (fotos P337-371)",
+  "img": "img/id/i06.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "I07",
+  "block": 4,
+  "text": "Montículo de tierra construido por termitas dentro de un local. ¿Qué es?",
+  "correct": "Un nido epigeo de Coptotermes gestroi",
+  "wrong": [
+   "Un hormiguero",
+   "Un nido de cartón de Nasutitermes en un árbol",
+   "Un montón de pellets de Cryptotermes"
+  ],
+  "justification": "El pie de foto del libro indica que es un nido epigeo de Coptotermes gestroi. Los nidos epigeos se construyen sobre el suelo.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 22 (fotos P15-P19)",
+  "img": "img/id/i07.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "I08",
+  "block": 4,
+  "text": "Estructura en forma de esponja construida por Coptotermes. ¿De qué está hecha?",
+  "correct": "De heces, saliva, tierra y partículas de madera (nido de «cartón»)",
+  "wrong": [
+   "De cera",
+   "De seda",
+   "De arena pura"
+  ],
+  "justification": "El libro indica que el nido de cartón de Coptotermes gestroi es una mezcla de heces, saliva, tierra y partículas de madera.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 34 (foto P43)",
+  "img": "img/id/i08.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ },
+ {
+  "id": "I09",
+  "block": 4,
+  "text": "Nido grande y oscuro colgado de las ramas de un árbol en el Caribe. ¿De qué termita es?",
+  "correct": "Nasutitermes corniger (nido arbóreo)",
+  "wrong": [
+   "Reticulitermes grassei",
+   "Cryptotermes brevis",
+   "Kalotermes flavicollis"
+  ],
+  "justification": "El pie de foto del libro indica que es un nido arbóreo de Nasutitermes corniger. Los nidos de Nasutitermes están hechos de tierra, heces, saliva y madera parcialmente digerida.",
+  "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 255 (fotos P482-483)",
+  "img": "img/id/i09.jpg",
+  "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control» (con permiso)"
+ }
+];
+
+    // Bloques y número de preguntas que entran en cada examen (total 30)
+    const blocks = [
+      { id: 1, title: "Bloque 1. Soldados", count: 10 },
+      { id: 2, title: "Bloque 2. Obreras, reproductores y otras castas", count: 8 },
+      { id: 3, title: "Bloque 3. Alados", count: 5 },
+      { id: 4, title: "Bloque 4. Indicios, daños y nidos", count: 7 }
+    ];
+
+    // Registro opcional de resultados en un formulario de Google.
+    // Déjalo vacío para no enviar nada. Si creas un formulario, pon aquí su URL .../formResponse
+    // y los "entry.XXXX" de cada campo en FORM_FIELDS.
+    const FORM_URL = "";
+    const FORM_FIELDS = { fecha: "", nota: "", aciertos: "", errores: "", blanco: "", bloques: "" };
+
+    const letters = ["A", "B", "C", "D"];
+    let questions = [];
+    let userAnswers = {};
+    let examFinished = false;
+    let resultadoEnviado = false;
+
+    function esc(s) {
+      return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // Genera un examen nuevo: preguntas al azar por bloque y opciones barajadas
+    function generateExam() {
+      questions = [];
+      let n = 1;
+      blocks.forEach((b) => {
+        const pool = shuffle(BANK.filter((q) => q.block === b.id)).slice(0, b.count);
+        b.count = pool.length;
+        pool.forEach((q) => {
+          const options = shuffle([q.correct, ...q.wrong]);
+          questions.push({
+            id: n++, bankId: q.id, block: b.id, text: q.text, options,
+            correct: options.indexOf(q.correct), justification: q.justification, ref: q.ref,
+            img: q.img || "", credit: q.credit || ""
+          });
+        });
+      });
+    }
+
+    function formatTime(totalSec) {
+      const m = String(Math.floor(totalSec / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function formatGrade(value) {
+      return value.toFixed(2).replace(".", ",");
+    }
+
+    function getQualification(grade10) {
+      if (grade10 >= 9) return { label: "SOBRESALIENTE · APTO", pass: true };
+      if (grade10 >= 7) return { label: "NOTABLE · APTO", pass: true };
+      if (grade10 >= 6) return { label: "BIEN · APTO", pass: true };
+      if (grade10 >= 5) return { label: "SUFICIENTE · APTO", pass: true };
+      return { label: "INSUFICIENTE · NO APTO", pass: false };
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = "";
+
+      blocks.forEach((b) => {
+        const blockHeader = document.createElement("div");
+        blockHeader.className = "block-title";
+        blockHeader.innerHTML = `${esc(b.title)} <span>${b.count} preguntas</span>`;
+        container.appendChild(blockHeader);
+
+        questions.filter((q) => q.block === b.id).forEach((q) => {
+          const card = document.createElement("article");
+          card.className = "card question-card";
+          card.id = `q-${q.id}`;
+          const optsHtml = q.options
+            .map(
+              (opt, idx) => `
+              <button class="option-btn" onclick="selectOption(${q.id}, ${idx})">
+                <span class="opt-letter">${letters[idx]}</span>
+                <span>${esc(opt)}</span>
+              </button>`
+            )
+            .join("");
+          card.innerHTML = `
+            <div class="q-header">
+              <div class="q-num">${q.id}</div>
+              <div class="q-text">${esc(q.text)}</div>
+            </div>
+            ${imgHtml(q)}
+            <div class="options">${optsHtml}</div>
+            <div class="feedback" id="fb-${q.id}"></div>
+          `;
+          container.appendChild(card);
+        });
+      });
+
+      updateProgress();
+    }
+
+    function imgHtml(q, small) {
+      if (!q.img) return "";
+      return `<figure class="q-figure${small ? " small" : ""}"><img src="${esc(q.img)}" alt="Foto para identificar" loading="lazy"><figcaption>${esc(q.credit)}</figcaption></figure>`;
+    }
+
+    function feedbackHtml(q, header) {
+      return `
+        <strong>${header}</strong>
+        ${esc(q.justification)}
+        <span class="ref">Fuente: ${esc(q.ref)}</span>
+      `;
+    }
+
+    function selectOption(qId, selectedIdx) {
+      if (examFinished || userAnswers[qId] !== undefined) return;
+
+      const q = questions.find((item) => item.id === qId);
+      userAnswers[qId] = selectedIdx;
+
+      const buttons = document.getElementById(`q-${qId}`).querySelectorAll(".option-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correct) btn.classList.add("correct");
+        else if (idx === selectedIdx) btn.classList.add("wrong");
+        else btn.classList.add("dimmed");
+      });
+
+      const fb = document.getElementById(`fb-${qId}`);
+      const isCorrect = selectedIdx === q.correct;
+      fb.className = `feedback show ${isCorrect ? "ok" : "ko"}`;
+      fb.innerHTML = feedbackHtml(q, isCorrect ? "✓ Respuesta correcta." : `✗ Incorrecto. La respuesta correcta es la ${letters[q.correct]}.`);
+
+      updateProgress();
+      if (Object.keys(userAnswers).length === questions.length) finishExam(true);
+    }
+
+    function updateProgress() {
+      const answeredTotal = Object.keys(userAnswers).length;
+      document.getElementById("answeredCount").textContent = `Respondidas: ${answeredTotal} / ${questions.length}`;
+      document.getElementById("progressBar").style.width = `${(answeredTotal / questions.length) * 100}%`;
+      const remaining = questions.length - answeredTotal;
+      document.getElementById("finishHint").textContent = remaining > 0
+        ? `Te faltan ${remaining} preguntas por responder. Puedes completarlas o finalizar ahora (las preguntas en blanco cuentan como no acertadas).`
+        : "Has respondido a todas las preguntas.";
+    }
+
+    function finishExam(autoTriggered) {
+      if (examFinished) return;
+
+      const unanswered = questions.length - Object.keys(userAnswers).length;
+      if (!autoTriggered && unanswered > 0) {
+        if (!confirm(`Te quedan ${unanswered} preguntas sin responder (contarán como no acertadas). ¿Deseas finalizar el examen y calcular tu nota ahora?`)) return;
+      }
+
+      examFinished = true;
+
+      let hits = 0, wrong = 0, blank = 0;
+      const blockHits = {};
+      blocks.forEach((b) => (blockHits[b.id] = 0));
+      const review = [];
+
+      questions.forEach((q) => {
+        const ans = userAnswers[q.id];
+        if (ans === undefined) {
+          blank++;
+          const buttons = document.getElementById(`q-${q.id}`).querySelectorAll(".option-btn");
+          buttons.forEach((btn, idx) => {
+            btn.disabled = true;
+            btn.classList.add(idx === q.correct ? "correct" : "dimmed");
+          });
+          const fb = document.getElementById(`fb-${q.id}`);
+          fb.className = "feedback show blank";
+          fb.innerHTML = feedbackHtml(q, `— Sin responder. La respuesta correcta es la ${letters[q.correct]}.`);
+          review.push({ q, ans });
+        } else if (ans === q.correct) {
+          hits++;
+          blockHits[q.block]++;
+        } else {
+          wrong++;
+          review.push({ q, ans });
+        }
+      });
+
+      const grade10 = (hits / questions.length) * 10;
+      const qual = getQualification(grade10);
+
+      const topPill = document.getElementById("topGradePill");
+      topPill.textContent = `Nota: ${formatGrade(grade10)} / 10`;
+      topPill.className = `pill grade-pill ${qual.pass ? "" : "fail"}`;
+      topPill.style.display = "inline-block";
+
+      document.getElementById("finishBox").style.display = "none";
+      document.getElementById("examDate").textContent = `Fecha: ${new Date().toLocaleString("es-ES")}`;
+
+      const badge = document.getElementById("gradeBadge");
+      badge.textContent = qual.label;
+      badge.className = `grade-badge ${qual.pass ? "pass" : "fail"}`;
+
+      const scoreEl = document.getElementById("finalGrade10");
+      scoreEl.textContent = `${formatGrade(grade10)} / 10`;
+      scoreEl.className = `big-score ${qual.pass ? "pass" : "fail"}`;
+
+      document.getElementById("statHits").textContent = `Aciertos: ${hits} / ${questions.length}`;
+      document.getElementById("statWrong").textContent = `Errores: ${wrong}`;
+      document.getElementById("statBlank").textContent = `En blanco: ${blank}`;
+
+      document.getElementById("blockScores").innerHTML = blocks
+        .map((b) => {
+          const bGrade = b.count ? (blockHits[b.id] / b.count) * 10 : 0;
+          return `
+            <div class="block-stat">
+              <strong>${esc(b.title.split(".")[0])}</strong>
+              ${esc(b.title.split(". ")[1])}
+              <div class="b-grade">${blockHits[b.id]} / ${b.count} aciertos (${formatGrade(bGrade)} / 10)</div>
+            </div>`;
+        })
+        .join("");
+
+      // Lista de preguntas falladas o en blanco, con la respuesta correcta y la fuente
+      const reviewDiv = document.getElementById("reviewList");
+      reviewDiv.innerHTML = review.length === 0
+        ? `<h3>¡Todo correcto! No hay preguntas que revisar.</h3>`
+        : `<h3>Preguntas falladas o en blanco (${review.length})</h3>` + review.map(({ q, ans }) => `
+            <div class="review-item ${ans === undefined ? "blank" : ""}">
+              <div class="ri-q">${q.id}. ${esc(q.text)}</div>
+              ${imgHtml(q, true)}
+              ${ans === undefined
+                ? `<div class="ri-bad">En blanco</div>`
+                : `<div class="ri-bad">✗ Tu respuesta: ${letters[ans]}) ${esc(q.options[ans])}</div>`}
+              <div class="ri-ok">✓ Correcta: ${letters[q.correct]}) ${esc(q.options[q.correct])}</div>
+              <div>${esc(q.justification)}</div>
+              <span class="ri-ref">Fuente: ${esc(q.ref)}</span>
+            </div>`).join("");
+
+      registrarResultado({ grade10, hits, wrong, blank, blockHits });
+
+      const summaryCard = document.getElementById("summaryCard");
+      summaryCard.classList.add("show");
+      summaryCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function registrarResultado(datos) {
+      const estado = document.getElementById("registroEstado");
+      if (!FORM_URL || resultadoEnviado) {
+        estado.textContent = "";
+        return;
+      }
+      resultadoEnviado = true;
+      estado.textContent = "Registrando tu resultado…";
+      const valores = {
+        fecha: new Date().toLocaleString("es-ES"),
+        nota: formatGrade(datos.grade10),
+        aciertos: String(datos.hits),
+        errores: String(datos.wrong),
+        blanco: String(datos.blank),
+        bloques: blocks.map((b) => `${b.title}: ${datos.blockHits[b.id]}/${b.count}`).join("\n")
+      };
+      const params = new URLSearchParams();
+      Object.keys(FORM_FIELDS).forEach((k) => { if (FORM_FIELDS[k]) params.append(FORM_FIELDS[k], valores[k]); });
+      fetch(FORM_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: params.toString()
+      }).then(() => {
+        estado.textContent = "Resultado registrado correctamente.";
+      }).catch(() => {
+        resultadoEnviado = false;
+        estado.textContent = "No se ha podido registrar el resultado. Comprueba tu conexión.";
+      });
+    }
+
+    function resetQuiz() {
+      if (!examFinished && Object.keys(userAnswers).length > 0 &&
+          !confirm("¿Seguro que quieres empezar un examen nuevo y borrar todas las respuestas?")) {
+        return;
+      }
+      userAnswers = {};
+      examFinished = false;
+      resultadoEnviado = false;
+      document.getElementById("registroEstado").textContent = "";
+      document.getElementById("reviewList").innerHTML = "";
+      document.getElementById("topGradePill").style.display = "none";
+      document.getElementById("summaryCard").classList.remove("show");
+      document.getElementById("finishBox").style.display = "block";
+      generateExam();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    generateExam();
+    renderQuiz();
+
+  </script>
+</body>
+</html>
