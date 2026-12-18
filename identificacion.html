@@ -531,6 +531,26 @@
 @media (max-width:640px){.exam-hero{grid-template-columns:1fr;text-align:center;gap:16px;padding:24px 18px 20px}.exam-hero .hero-logo{border-right:0;padding:0 0 16px;border-bottom:1px solid #e3e8ee}.exam-hero .hero-logo img{margin:0 auto;width:170px}.exam-hero .hero-chips{justify-content:center}.exam-hero h1{font-size:1.4rem}}
 @media (max-width:640px){.exam-hero{grid-template-columns:minmax(0,1fr)}.exam-hero .hero-logo{flex-direction:column;align-items:center;gap:10px}.exam-hero .hero-logo img.hero-photo{width:96px;height:96px}.exam-hero .hero-author{min-width:0;max-width:100%;align-items:center}.exam-hero .hero-author strong{font-size:1.15rem}.exam-hero .hero-text{min-width:0}.exam-hero .hero-sub,.exam-hero h1,.exam-hero .hero-author{overflow-wrap:anywhere}}
 .gloss{display:block;margin-top:8px;font-size:.88em;color:#3b4b5c;background:rgba(15,76,129,.06);border-radius:8px;padding:6px 10px;line-height:1.45}
+body.slides #quizContainer .block-title{display:none}
+.slide-hidden{display:none!important}
+.slide-in-right{animation:slideInR .28s ease-out}
+.slide-in-left{animation:slideInL .28s ease-out}
+@keyframes slideInR{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes slideInL{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+body.slides{padding-bottom:110px}
+body.slides #quizContainer,body.slides #finishBox{touch-action:pan-y}
+body.slides .question-card,body.slides #finishBox{scroll-margin-top:110px;min-height:55vh}
+.slide-nav{display:none}
+body.slides .slide-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;align-items:center;gap:14px;padding:12px max(14px,env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom));background:#0f2238;box-shadow:0 -4px 18px rgba(0,0,0,.18)}
+.slide-btn{flex:0 0 auto;width:68px;height:68px;border-radius:50%;border:0;background:#14a3a3;color:#fff;font-size:2.6rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding-bottom:6px}
+.slide-btn:disabled{background:#3a4b5e;color:#7d8c9c;cursor:default}
+.slide-mid{flex:1;min-width:0;color:#fff;text-align:center}
+.slide-label{font-weight:700;font-size:1.05rem;margin-bottom:8px}
+.slide-label span{display:block;font-weight:500;font-size:.82rem;color:#b8c7d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slide-track{height:12px;background:#33475c;border-radius:999px;overflow:hidden}
+.slide-fill{height:100%;width:0;background:linear-gradient(90deg,#14a3a3,#5fd38d);border-radius:999px;transition:width .3s}
+@media print{.slide-nav{display:none!important}}
+@media (max-width:640px){.slide-btn{width:50px;height:50px;font-size:2rem}.slide-label{font-size:.92rem;margin-bottom:6px}.slide-label span{font-size:.75rem}body.slides .slide-nav{gap:10px;padding-top:10px}body.slides{padding-bottom:96px}}
 @media print{.exam-hero{box-shadow:none}}
 
   
@@ -583,6 +603,7 @@
               <li>Indicios, daños, nidos y comportamiento (10 preguntas).</li>
             </ol>
           </li>
+          <li>Las preguntas salen <strong>de una en una</strong>: desliza el dedo a la izquierda o a la derecha, o usa las flechas de abajo, para pasar de pregunta. La barra inferior muestra por dónde vas.</li>
           <li>Al pulsar una opción, la <strong>respuesta correcta se marcará en verde</strong> y verás la explicación y la <strong>fuente</strong> (página y número de foto del libro).</li>
           <li>Al finalizar verás la <strong>nota de 0 a 10</strong> y la lista de preguntas falladas o en blanco, con su foto, la respuesta correcta y la fuente.</li>
           <li>La identificación por foto es orientativa: en un caso real, la especie se confirma en campo o en laboratorio.</li>
@@ -5238,6 +5259,87 @@
       renderQuiz();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+
+
+    // ===== Modo diapositiva para pantallas táctiles: una pregunta por pantalla =====
+    (function () {
+      let cur = 0, slides = [];
+      const nav = document.createElement("div");
+      nav.className = "slide-nav";
+      nav.innerHTML = `<button class="slide-btn" id="slPrev" aria-label="Pregunta anterior">&#8249;</button>
+        <div class="slide-mid"><div class="slide-label" id="slLabel"></div><div class="slide-track"><div class="slide-fill" id="slFill"></div></div></div>
+        <button class="slide-btn" id="slNext" aria-label="Pregunta siguiente">&#8250;</button>`;
+      document.body.appendChild(nav);
+      const active = () => document.body.classList.contains("slides");
+      function collect() {
+        slides = [...document.querySelectorAll("#quizContainer .question-card")];
+        slides.push(document.getElementById("finishBox"));
+      }
+      function update() {
+        const n = slides.length - 1;
+        let label;
+        if (cur < n) {
+          const q = questions[cur];
+          const b = blocks.find((x) => x.id === q.block);
+          const done = userAnswers[q.id] !== undefined ? " ✓" : "";
+          label = `Pregunta ${cur + 1} de ${n}${done}<span>${b ? esc(b.title) : ""}</span>`;
+        } else {
+          label = `Finalizar<span>${Object.keys(userAnswers).length} de ${n} respondidas</span>`;
+        }
+        document.getElementById("slLabel").innerHTML = label;
+        document.getElementById("slFill").style.width = `${((cur + 1) / slides.length) * 100}%`;
+        document.getElementById("slPrev").disabled = cur === 0;
+        document.getElementById("slNext").disabled = cur === slides.length - 1;
+      }
+      function show(i, dir) {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        slides.forEach((s, k) => s.classList.toggle("slide-hidden", k !== i));
+        const s = slides[i];
+        s.classList.remove("slide-in-left", "slide-in-right");
+        void s.offsetWidth;
+        if (dir) s.classList.add(dir > 0 ? "slide-in-right" : "slide-in-left");
+        cur = i;
+        update();
+        if (dir) {
+          const top = s.getBoundingClientRect().top;
+          if (top < 90 || top > window.innerHeight * 0.4) s.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+      window.slideGo = (d) => { if (active()) show(cur + d, d); };
+      document.getElementById("slPrev").onclick = () => slideGo(-1);
+      document.getElementById("slNext").onclick = () => slideGo(1);
+      document.addEventListener("keydown", (e) => {
+        if (!active()) return;
+        if (e.key === "ArrowRight") slideGo(1);
+        if (e.key === "ArrowLeft") slideGo(-1);
+      });
+      let sx = null, sy = 0;
+      document.addEventListener("touchstart", (e) => {
+        if (!active() || e.touches.length !== 1) { sx = null; return; }
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      }, { passive: true });
+      document.addEventListener("touchend", (e) => {
+        if (sx === null || !active()) return;
+        const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        sx = null;
+        if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) slideGo(dx < 0 ? 1 : -1);
+      }, { passive: true });
+      function exit() {
+        document.body.classList.remove("slides");
+        slides.forEach((s) => s.classList.remove("slide-hidden", "slide-in-left", "slide-in-right"));
+      }
+      const _render = renderQuiz;
+      renderQuiz = function () {
+        _render();
+        document.body.classList.add("slides");
+        collect();
+        show(0, 0);
+      };
+      const _select = selectOption;
+      selectOption = function (qId, idx) { _select(qId, idx); if (active()) update(); };
+      const _finish = finishExam;
+      finishExam = function (auto) { _finish(auto); if (examFinished) exit(); };
+    })();
 
     generateExam();
     renderQuiz();
