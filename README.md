@@ -2,9 +2,9 @@
 
 Dos páginas:
 - `index.html`: examen teórico (30 preguntas, 5 bloques).
-- `identificacion.html`: examen solo de identificación por fotos (30 preguntas de un banco de 48, en 4 bloques: soldados, castas, alados e indicios).
+- `identificacion.html`: examen solo de identificación por fotos (30 preguntas de un banco de 270, todas con fotos del libro de David Mora, en 4 bloques: soldados, castas, alados e indicios, daños, nidos y comportamiento).
 
-Examen tipo test en una sola página HTML. Cada vez que se abre o se pulsa «Nuevo examen» genera 30 preguntas al azar (4 bloques) a partir de un banco de 145, sin límite de tiempo. El bloque 5 tiene preguntas con fotos para identificar soldados, obreras, alados y pellets.
+Examen tipo test en una sola página HTML. Cada vez que se abre o se pulsa «Nuevo examen» genera 30 preguntas al azar (5 bloques) a partir de un banco de 145, sin límite de tiempo. El bloque 5 tiene preguntas con fotos para identificar soldados, obreras, alados y pellets.
 
 - Al responder, marca en verde la correcta y muestra la explicación y la fuente (documento, apartado y página).
 - Al finalizar, da la nota de 0 a 10, la calificación, el resultado por bloques y la lista de preguntas falladas o en blanco con la respuesta correcta y la fuente.
