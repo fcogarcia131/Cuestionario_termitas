@@ -550,6 +550,20 @@ body.slides .slide-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-ind
 .slide-track{height:12px;background:#33475c;border-radius:999px;overflow:hidden}
 .slide-fill{height:100%;width:0;background:linear-gradient(90deg,#14a3a3,#5fd38d);border-radius:999px;transition:width .3s}
 @media print{.slide-nav{display:none!important}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.slide-start{display:none}
+body.slides .slide-start{display:block;text-align:center;margin-top:12px}
+body.slides .slide-start .btn{font-size:1.05rem;padding:12px 26px}
+body.slides .exam-hero{margin:8px 0;padding:14px 18px 12px;gap:12px}
+body.slides .exam-hero .hero-photo{width:64px;height:64px}
+body.slides .exam-hero h1{font-size:1.25rem;margin-bottom:4px}
+body.slides .exam-hero .hero-sub{font-size:.8rem;margin-bottom:8px}
+body.slides .exam-hero .hero-author strong{font-size:1rem}
+body.slides .exam-hero .hero-chips span{font-size:.72rem;padding:2px 9px}
+body.slides .header-card{padding:12px 16px;margin-bottom:8px}
+body.slides .header-card .instructions{font-size:.8rem;line-height:1.35;padding:10px 14px}
+body.slides .header-card .instructions li{margin:2px 0}
+@media (max-width:640px){body.slides .exam-hero .hero-logo img.hero-photo{width:56px;height:56px}body.slides .exam-hero .hero-logo{flex-direction:row;padding-bottom:8px;gap:10px}body.slides .exam-hero .hero-author{align-items:flex-start;text-align:left}body.slides .exam-hero .hero-chips,body.slides .exam-hero .hero-sub,body.slides .exam-hero .hero-kicker{display:none}body.slides .exam-hero .hero-author span{font-size:.62rem}body.slides .exam-hero h1{font-size:1.1rem}body.slides .header-card .instructions,body.slides .header-card .instructions *{font-size:.74rem!important;line-height:1.35}}
 @media (max-width:640px){.slide-btn{width:50px;height:50px;font-size:2rem}.slide-label{font-size:.92rem;margin-bottom:6px}.slide-label span{font-size:.75rem}body.slides .slide-nav{gap:10px;padding-top:10px}body.slides{padding-bottom:96px}}
 @media print{.exam-hero{box-shadow:none}}
 
@@ -5279,39 +5293,50 @@ body.slides .slide-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-ind
         <button class="slide-btn" id="slNext" aria-label="Pregunta siguiente">&#8250;</button>`;
       document.body.appendChild(nav);
       const active = () => document.body.classList.contains("slides");
+      const intro = [document.querySelector(".exam-hero"), document.querySelector(".header-card")].filter(Boolean);
+      if (intro.length && !document.getElementById("slStart")) {
+        const go = document.createElement("div");
+        go.className = "slide-start";
+        go.innerHTML = `<button class="btn btn-success" id="slStart" type="button">Empezar el cuestionario &#8250;</button>`;
+        intro[intro.length - 1].appendChild(go);
+        go.querySelector("button").onclick = () => slideGo(1);
+      }
       function collect() {
-        slides = [...document.querySelectorAll("#quizContainer .question-card")];
+        slides = [intro, ...document.querySelectorAll("#quizContainer .question-card")];
         slides.push(document.getElementById("finishBox"));
       }
+      const els = (s) => (Array.isArray(s) ? s : [s]);
       function update() {
-        const n = slides.length - 1;
+        const n = slides.length - 2;
         let label;
-        if (cur < n) {
-          const q = questions[cur];
+        if (cur === 0) {
+          label = `Indicaciones<span>Desliza o pulsa › para empezar</span>`;
+        } else if (cur <= n) {
+          const q = questions[cur - 1];
           const b = blocks.find((x) => x.id === q.block);
           const done = userAnswers[q.id] !== undefined ? " ✓" : "";
-          label = `Pregunta ${cur + 1} de ${n}${done}<span>${b ? esc(b.title) : ""}</span>`;
+          label = `Pregunta ${cur} de ${n}${done}<span>${b ? esc(b.title) : ""}</span>`;
         } else {
           label = `Finalizar<span>${Object.keys(userAnswers).length} de ${n} respondidas</span>`;
         }
         document.getElementById("slLabel").innerHTML = label;
-        document.getElementById("slFill").style.width = `${((cur + 1) / slides.length) * 100}%`;
+        document.getElementById("slFill").style.width = `${(cur / (slides.length - 1)) * 100}%`;
         document.getElementById("slPrev").disabled = cur === 0;
         document.getElementById("slNext").disabled = cur === slides.length - 1;
       }
       function show(i, dir) {
         i = Math.max(0, Math.min(slides.length - 1, i));
-        slides.forEach((s, k) => s.classList.toggle("slide-hidden", k !== i));
-        const s = slides[i];
-        s.classList.remove("slide-in-left", "slide-in-right");
-        void s.offsetWidth;
-        if (dir) s.classList.add(dir > 0 ? "slide-in-right" : "slide-in-left");
+        slides.forEach((s, k) => els(s).forEach((e) => e.classList.toggle("slide-hidden", k !== i)));
+        const s = els(slides[i])[0];
+        els(slides[i]).forEach((e) => {
+          e.classList.remove("slide-in-left", "slide-in-right");
+          void e.offsetWidth;
+          if (dir) e.classList.add(dir > 0 ? "slide-in-right" : "slide-in-left");
+        });
         cur = i;
         update();
-        if (dir) {
-          const top = s.getBoundingClientRect().top;
-          if (top < 90 || top > window.innerHeight * 0.4) s.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
+        document.body.classList.toggle("slide-intro", i === 0);
+        window.scrollTo({ top: 0, behavior: dir ? "smooth" : "auto" });
       }
       window.slideGo = (d) => { if (active()) show(cur + d, d); };
       document.getElementById("slPrev").onclick = () => slideGo(-1);
@@ -5333,13 +5358,15 @@ body.slides .slide-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-ind
         if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) slideGo(dx < 0 ? 1 : -1);
       }, { passive: true });
       function exit() {
-        document.body.classList.remove("slides");
-        slides.forEach((s) => s.classList.remove("slide-hidden", "slide-in-left", "slide-in-right"));
+        document.body.classList.remove("slides", "slide-intro");
+        slides.forEach((s) => els(s).forEach((e) => e.classList.remove("slide-hidden", "slide-in-left", "slide-in-right")));
+        intro.forEach((e) => e.classList.add("slide-hidden"));
       }
       const _render = renderQuiz;
       renderQuiz = function () {
         _render();
         document.body.classList.add("slides");
+        intro.forEach((e) => e.classList.remove("slide-hidden"));
         collect();
         show(0, 0);
       };
