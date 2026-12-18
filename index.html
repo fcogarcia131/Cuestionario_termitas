@@ -551,6 +551,32 @@ body.slides .slide-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-ind
 .slide-fill{height:100%;width:0;background:linear-gradient(90deg,#14a3a3,#5fd38d);border-radius:999px;transition:width .3s}
 @media print{.slide-nav{display:none!important}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.player-box{display:none}
+body.slides .player-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin-top:12px;font-size:.9rem}
+.player-box label{font-weight:700;color:#0f2238}
+.player-box input{flex:1 1 220px;max-width:360px;font-size:1.05rem;padding:10px 12px;border:2px solid #c9d6e3;border-radius:10px}
+.player-box input:focus{outline:none;border-color:#14a3a3}
+.player-box .round-info{flex-basis:100%;text-align:center;color:#5b6b7c;font-size:.85rem}
+.player-box .rank-open{padding:8px 16px;font-size:.9rem}
+.player-result{font-size:1.15rem;margin:4px 0 10px;color:#0f2238}
+.rank-overlay{display:none;position:fixed;inset:0;z-index:100;background:rgba(10,25,45,.72);align-items:center;justify-content:center;padding:16px}
+.rank-overlay.show{display:flex}
+.rank-panel{background:#fff;border-radius:18px;max-width:720px;width:100%;max-height:92vh;overflow:auto;padding:22px 24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.rank-panel h2{margin:0 0 8px;color:#0f2238}
+.rank-trophy{font-size:5rem;line-height:1;animation:trophy 1.2s ease-in-out infinite alternate}
+@keyframes trophy{from{transform:scale(1) rotate(-6deg)}to{transform:scale(1.15) rotate(6deg)}}
+.rank-winner{font-size:1.5rem;font-weight:800;color:#b7791f;margin:6px 0 2px}
+.rank-prize{color:#5b6b7c;margin-bottom:12px}
+.rank-partial,.rank-empty{color:#5b6b7c;margin:4px 0 12px}
+.rank-table{width:100%;border-collapse:collapse;font-size:1.05rem;text-align:left}
+.rank-table th{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:#6b7785;border-bottom:2px solid #e3e8ee;padding:6px 8px}
+.rank-table td{padding:8px;border-bottom:1px solid #eef2f6}
+.rank-table td.rk{font-size:1.3rem;width:60px}
+.rank-table td.gr{font-weight:800;color:#0f4c81}
+.rank-table tr.top td{background:#fff7e0}
+.rank-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+@media print{.rank-overlay{display:none!important}}
+
 .slide-start{display:none}
 body.slides .slide-start{display:block;text-align:center;margin-top:12px}
 body.slides .slide-start .btn{font-size:1.05rem;padding:12px 26px}
@@ -618,6 +644,7 @@ body.slides .header-card .instructions li{margin:2px 0}
               <li>Identificación con fotos: soldados, obreras, alados y pellets de distintos géneros (5 preguntas).</li>
             </ol>
           </li>
+          <li>Escribe tu <strong>nombre</strong> antes de empezar. Al terminar 10 participantes sale la <strong>clasificación</strong> con el ganador. Los resultados se guardan solo en este dispositivo.</li>
           <li>Las preguntas salen <strong>de una en una</strong>: desliza el dedo a la izquierda o a la derecha, o usa las flechas de abajo, para pasar de pregunta. La barra inferior muestra por dónde vas.</li>
           <li>Al pulsar una opción, la <strong>respuesta correcta se marcará en verde</strong> y verás la explicación y la <strong>fuente</strong> (documento, apartado y página).</li>
           <li>Al finalizar verás la <strong>nota de 0 a 10</strong> y la lista de preguntas falladas o en blanco con su respuesta correcta y su fuente.</li>
@@ -3017,6 +3044,7 @@ body.slides .header-card .instructions li{margin:2px 0}
       document.getElementById("slNext").onclick = () => slideGo(1);
       document.addEventListener("keydown", (e) => {
         if (!active()) return;
+        if (e.target.closest && e.target.closest("input, textarea")) return;
         if (e.key === "ArrowRight") slideGo(1);
         if (e.key === "ArrowLeft") slideGo(-1);
       });
@@ -3048,6 +3076,103 @@ body.slides .header-card .instructions li{margin:2px 0}
       selectOption = function (qId, idx) { _select(qId, idx); if (active()) update(); };
       const _finish = finishExam;
       finishExam = function (auto) { _finish(auto); if (examFinished) exit(); };
+    })();
+
+
+    // ===== Participantes y clasificación (se guarda solo en este dispositivo) =====
+    (function () {
+      const MAX = 10;
+      const KEY = "termitas_ranking_" + location.pathname;
+      const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+      const save = (l) => { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {} };
+      const card = document.querySelector(".header-card");
+      const box = document.createElement("div");
+      box.className = "player-box";
+      box.innerHTML = `<label for="playerName">Nombre del participante</label>
+        <input id="playerName" type="text" maxlength="40" autocomplete="off" placeholder="Escribe tu nombre">
+        <div class="round-info" id="roundInfo"></div>
+        <button class="btn btn-secondary rank-open" type="button" id="rankOpen">Ver clasificación</button>`;
+      const start = card.querySelector(".slide-start");
+      card.insertBefore(box, start);
+      const ov = document.createElement("div");
+      ov.className = "rank-overlay";
+      ov.id = "rankOverlay";
+      document.body.appendChild(ov);
+      function info() {
+        const n = load().length;
+        document.getElementById("roundInfo").textContent = n >= MAX
+          ? `La ronda de ${MAX} participantes ya ha terminado. Mira la clasificación o empieza una ronda nueva.`
+          : `Participante ${n + 1} de ${MAX} de esta ronda.`;
+      }
+      function ranked(list) {
+        const l = list.map((r, i) => ({ ...r, i })).sort((a, b) => b.grade - a.grade || b.hits - a.hits || a.i - b.i);
+        let pos = 0, prev = null;
+        l.forEach((r, k) => { if (prev === null || r.grade !== prev) pos = k + 1; prev = r.grade; r.pos = pos; });
+        return l;
+      }
+      function showRanking(final) {
+        const list = load();
+        const l = ranked(list);
+        const medal = (p) => (p === 1 ? "🥇" : p === 2 ? "🥈" : p === 3 ? "🥉" : p + ".");
+        const winners = l.filter((r) => r.pos === 1);
+        const head = !l.length
+          ? `<p class="rank-empty">Todavía no hay participantes en esta ronda.</p>`
+          : final
+            ? `<div class="rank-trophy">🏆</div><div class="rank-winner">${winners.length > 1 ? "¡Empate! Ganadores" : "¡Ganador/a"}: ${winners.map((w) => esc(w.name)).join(", ")}${winners.length > 1 ? "" : "!"}</div><div class="rank-prize">Premio a la mejor nota: ${formatGrade(winners[0].grade)} / 10</div>`
+            : `<div class="rank-partial">Clasificación provisional: ${list.length} de ${MAX} participantes</div>`;
+        const rows = l.map((r) => `<tr class="${r.pos === 1 ? "top" : ""}"><td class="rk">${medal(r.pos)}</td><td>${esc(r.name)}</td><td class="gr">${formatGrade(r.grade)}</td><td class="ht">${r.hits}/${r.total}</td></tr>`).join("");
+        ov.innerHTML = `<div class="rank-panel${final ? " final" : ""}">
+          <h2>Clasificación</h2>${head}
+          ${l.length ? `<table class="rank-table"><thead><tr><th>Puesto</th><th>Participante</th><th>Nota</th><th>Aciertos</th></tr></thead><tbody>${rows}</tbody></table>` : ""}
+          <div class="rank-actions">
+            <button class="btn btn-secondary" type="button" id="rankReset">Nueva ronda (borrar clasificación)</button>
+            <button class="btn btn-primary" type="button" id="rankClose">Cerrar</button>
+          </div></div>`;
+        ov.classList.add("show");
+        document.getElementById("rankClose").onclick = () => ov.classList.remove("show");
+        document.getElementById("rankReset").onclick = () => {
+          if (!confirm("¿Borrar la clasificación y empezar una ronda nueva?")) return;
+          save([]); ov.classList.remove("show"); info();
+        };
+      }
+      window.showRanking = showRanking;
+      document.getElementById("rankOpen").onclick = () => showRanking(load().length >= MAX);
+      let clearName = false;
+      const _render2 = renderQuiz;
+      renderQuiz = function () {
+        _render2();
+        if (clearName) { document.getElementById("playerName").value = ""; clearName = false; }
+        info();
+      };
+      const _finish2 = finishExam;
+      finishExam = function (auto) {
+        const was = examFinished;
+        _finish2(auto);
+        if (!examFinished || was) return;
+        const list = load();
+        if (list.length >= MAX) list.length = 0;
+        const hits = questions.filter((q) => userAnswers[q.id] === q.correct).length;
+        const grade = Math.round((hits / questions.length) * 1000) / 100;
+        const name = document.getElementById("playerName").value.trim() || `Participante ${list.length + 1}`;
+        list.push({ name, grade, hits, total: questions.length, date: new Date().toISOString() });
+        save(list);
+        clearName = true;
+        const sc = document.getElementById("summaryCard");
+        let pb = document.getElementById("playerResult");
+        if (!pb) { pb = document.createElement("div"); pb.id = "playerResult"; pb.className = "player-result"; sc.insertBefore(pb, sc.querySelector(".grade-badge")); }
+        pb.innerHTML = `<strong>${esc(name)}</strong> · participante ${list.length} de ${MAX}`;
+        const acts = sc.querySelector(".actions");
+        if (!document.getElementById("rankBtn")) {
+          const b = document.createElement("button");
+          b.className = "btn btn-success"; b.id = "rankBtn"; b.type = "button";
+          b.textContent = "Ver clasificación";
+          b.onclick = () => showRanking(load().length >= MAX);
+          acts.appendChild(b);
+        }
+        const nb = [...acts.querySelectorAll("button")].find((x) => /Nuevo examen|Siguiente participante/.test(x.textContent));
+        if (nb) nb.textContent = "Siguiente participante";
+        if (list.length >= MAX) setTimeout(() => showRanking(true), 600);
+      };
     })();
 
     generateExam();
