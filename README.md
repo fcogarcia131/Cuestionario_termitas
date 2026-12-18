@@ -4,13 +4,13 @@ Dos páginas:
 - `index.html`: examen teórico (30 preguntas, 5 bloques).
 - `identificacion.html`: examen solo de identificación por fotos (30 preguntas de un banco de 48, en 4 bloques: soldados, castas, alados e indicios).
 
-Examen tipo test en una sola página HTML. Cada vez que se abre o se pulsa «Nuevo examen» genera 30 preguntas al azar (4 bloques) a partir de un banco de 114, sin límite de tiempo. El bloque 5 tiene preguntas con fotos para identificar soldados, obreras, alados y pellets.
+Examen tipo test en una sola página HTML. Cada vez que se abre o se pulsa «Nuevo examen» genera 30 preguntas al azar (4 bloques) a partir de un banco de 141, sin límite de tiempo. El bloque 5 tiene preguntas con fotos para identificar soldados, obreras, alados y pellets.
 
 - Al responder, marca en verde la correcta y muestra la explicación y la fuente (documento, apartado y página).
 - Al finalizar, da la nota de 0 a 10, la calificación, el resultado por bloques y la lista de preguntas falladas o en blanco con la respuesta correcta y la fuente.
 - Se puede imprimir o guardar en PDF.
 
-**Fuentes:** PNE 56418 *Protocolo de actuación en cascos urbanos afectados por ataques de termitas subterráneas* (borrador; versión publicada UNE 56418:2016), la guía *Termitas. Tratamiento y métodos de control*, el libro *660 fotografías sobre las termitas y su control* de D. Mora (solo datos en texto, citados), la ficha de Texas A&M sobre *Reticulitermes* y los artículos de Lainé y Wright (2003), Cárdenas et al. (2018) y Oberst et al. (2018).
+**Fuentes:** PNE 56418 *Protocolo de actuación en cascos urbanos afectados por ataques de termitas subterráneas* (borrador; versión publicada UNE 56418:2016), la guía *Termitas. Tratamiento y métodos de control*, el libro *660 fotografías sobre las termitas y su control* de D. Mora (solo datos en texto, citados), la ficha de Texas A&M sobre *Reticulitermes* y los artículos de Lainé y Wright (2003), Cárdenas et al. (2018), Oberst et al. (2018), Chouvenc (2025), Chouvenc et al. (2016), Hernández-Teixidor et al. (2024) y Khan et al. (2024).
 
 **Fotos:** las de la carpeta `img/` (y `img/id/`) son © David Mora, del libro *660 fotografías sobre las termitas y su control*, y se publican con su permiso. Los PDF no se incluyen por derechos de autor. Algunos datos reflejan la fecha de cada documento y pueden haber cambiado.
 
