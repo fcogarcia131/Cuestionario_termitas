@@ -4724,8 +4724,9 @@
     function generateExam() {
       questions = [];
       let n = 1;
+      const seen = new Set();
       blocks.forEach((b) => {
-        const pool = shuffle(BANK.filter((q) => q.block === b.id)).slice(0, b.count);
+        const pool = shuffle(BANK.filter((q) => q.block === b.id)).filter((q) => { const k = q.text; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, b.count);
         b.count = pool.length;
         pool.forEach((q) => {
           const options = shuffle([q.correct, ...q.wrong]);
