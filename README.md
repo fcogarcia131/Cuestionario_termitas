@@ -3,6 +3,7 @@
 Dos páginas:
 - `index.html`: examen teórico (30 preguntas, 5 bloques).
 - `identificacion.html`: examen solo de identificación por fotos (30 preguntas de un banco de 270, todas con fotos del libro de David Mora, en 4 bloques: soldados, castas, alados e indicios, daños, nidos y comportamiento).
+- `identificacion_especies.html`: la misma colección de 270 preguntas con fotos, pero agrupada en 6 bloques por especie o género del libro (Coptotermes gestroi, Heterotermes, Reticulitermes, Cryptotermes brevis, Nasutitermes y otras especies); 30 preguntas por examen.
 
 Examen tipo test en una sola página HTML. Cada vez que se abre o se pulsa «Nuevo examen» genera 30 preguntas al azar (5 bloques) a partir de un banco de 145, sin límite de tiempo. El bloque 5 tiene preguntas con fotos para identificar soldados, obreras, alados y pellets.
 
