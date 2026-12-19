@@ -529,7 +529,7 @@
 .exam-hero .hero-chips{display:flex;flex-wrap:wrap;gap:8px}
 .exam-hero .hero-chips span{font-size:.82rem;font-weight:600;color:#0f4c81;background:#eaf2fb;border:1px solid #d3e3f5;border-radius:999px;padding:4px 12px}
 @media (max-width:640px){.exam-hero{grid-template-columns:1fr;text-align:center;gap:16px;padding:24px 18px 20px}.exam-hero .hero-logo{border-right:0;padding:0 0 16px;border-bottom:1px solid #e3e8ee}.exam-hero .hero-logo img{margin:0 auto;width:170px}.exam-hero .hero-chips{justify-content:center}.exam-hero h1{font-size:1.4rem}}
-@media (max-width:640px){.exam-hero{grid-template-columns:minmax(0,1fr)}.exam-hero .hero-logo{flex-direction:column;align-items:center;gap:10px}.exam-hero .hero-logo img.hero-photo{width:96px;height:96px}.exam-hero .hero-author{min-width:0;max-width:100%;align-items:center}.exam-hero .hero-author strong{font-size:1.15rem}.exam-hero .hero-text{min-width:0}.exam-hero .hero-sub,.exam-hero h1,.exam-hero .hero-author{overflow-wrap:anywhere}}
+@media (max-width:640px){.exam-hero .biblio-btn{align-self:center}.exam-hero{grid-template-columns:minmax(0,1fr)}.exam-hero .hero-logo{flex-direction:column;align-items:center;gap:10px}.exam-hero .hero-logo img.hero-photo{width:96px;height:96px}.exam-hero .hero-author{min-width:0;max-width:100%;align-items:center}.exam-hero .hero-author strong{font-size:1.15rem}.exam-hero .hero-text{min-width:0}.exam-hero .hero-sub,.exam-hero h1,.exam-hero .hero-author{overflow-wrap:anywhere}}
 .gloss{display:block;margin-top:8px;font-size:.88em;color:#3b4b5c;background:rgba(15,76,129,.06);border-radius:8px;padding:6px 10px;line-height:1.45}
 body.slides #quizContainer .block-title{display:none}
 .slide-hidden{display:none!important}
@@ -624,6 +624,8 @@ body.slides .header-card .instructions li{margin:2px 0}
 .rank-next{margin-top:14px}
 .rank-next .btn{font-size:1.25rem;padding:16px 32px;min-width:260px}
 .rank-overlay.show ~ .after-bar{display:none!important}
+.biblio-btn{display:inline-block;align-self:flex-start;margin-top:8px;padding:7px 14px;border-radius:10px;background:#124a7e;color:#fff!important;font-weight:700;font-size:.9rem;text-decoration:none;letter-spacing:0;text-transform:none}
+.biblio-btn:hover{background:#0f3c66}
 </style>
 </head>
 <body>
@@ -643,11 +645,11 @@ body.slides .header-card .instructions li{margin:2px 0}
 
   <main class="container">
     <header class="exam-hero">
-      <div class="hero-logo"><div class="hero-author"><span>Cuestionario basado en</span><strong>la norma PNE 56418, la obra de David Mora y artículos científicos</strong></div></div>
+      <div class="hero-logo"><div class="hero-author"><span>Cuestionario basado en</span><strong>diversas fuentes</strong><a class="biblio-btn" href="bibliografia.txt" target="_blank" rel="noopener">📄 Ver bibliografía</a></div></div>
       <div class="hero-text">
         <span class="hero-kicker">Evaluación técnica · Termitas</span>
         <h1>Examen Interno de Control de <em>Termitas</em></h1>
-        <p class="hero-sub">PNE 56418 (AENOR), guía y libro de David Mora, artículos de Thomas Chouvenc y otros investigadores, y Texas A&amp;M</p>
+        <p class="hero-sub">Preguntas basadas en normas técnicas, libros y artículos científicos</p>
         <div class="hero-chips"><span>10, 15, 20 o 25 preguntas</span><span>5 bloques</span><span>Sin límite de tiempo</span><span>Banco de 145 preguntas</span><span>Preguntas con fotos</span></div>
       </div>
     </header>
