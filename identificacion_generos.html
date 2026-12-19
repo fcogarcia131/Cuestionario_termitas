@@ -625,6 +625,17 @@ body.slides .header-card .instructions li{margin:2px 0}
 .rank-next{margin-top:14px}
 .rank-next .btn{font-size:1.25rem;padding:16px 32px;min-width:260px}
 .rank-overlay.show ~ .after-bar{display:none!important}
+.q-figure img{cursor:zoom-in}
+.q-figure{position:relative}
+.q-figure .zoom-hint{position:absolute;right:8px;top:8px;background:rgba(15,34,56,.75);color:#fff;font-size:.8rem;font-weight:700;padding:4px 9px;border-radius:999px;pointer-events:none}
+.zoom-box{display:none;position:fixed;inset:0;z-index:200;background:rgba(5,12,22,.96);touch-action:none;overflow:hidden}
+.zoom-box.show{display:block}
+.zoom-box img{position:absolute;left:50%;top:50%;max-width:96vw;max-height:86vh;transform-origin:center center;user-select:none;-webkit-user-drag:none;will-change:transform}
+.zoom-bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:12px;justify-content:center;padding:12px 12px calc(14px + env(safe-area-inset-bottom));z-index:2}
+.zoom-bar button{min-width:64px;height:56px;border-radius:14px;border:0;font-size:1.6rem;font-weight:800;background:#fff;color:#0f2238;cursor:pointer}
+.zoom-bar button.zx{background:#c0392b;color:#fff;font-size:1.1rem;padding:0 18px}
+.zoom-tip{position:absolute;top:10px;left:50%;transform:translateX(-50%);max-width:92vw;text-align:center;color:#fff;background:rgba(5,12,22,.7);padding:5px 12px;border-radius:999px;font-size:.85rem;z-index:2;pointer-events:none}
+@media print{.zoom-box,.zoom-hint{display:none!important}}
 </style>
 </head>
 <body>
@@ -4692,18 +4703,18 @@ body.slides .header-card .instructions li{margin:2px 0}
  {
   "id": "M202",
   "block": 7,
-  "text": "Bifiditermes rogierae, de Canarias. ¿Dónde vive, según el libro?",
+  "text": "En esta planta seca de Canarias no se ve ninguna termita. ¿Dónde vive Bifiditermes rogierae, según el libro?",
   "correct": "Dentro de ciertas euforbias secas",
   "wrong": [
    "En el suelo, bajo piedras",
    "En nidos arbóreos de cartón",
    "En las vigas de las casas antiguas"
   ],
-  "justification": "Bifiditermes rogierae (Islas Canarias), presente en el interior de ciertas Euphorbias secas. Note las largas mandíbulas mordedoras y tibia de gran grosor en el soldado. Según el libro vive dentro de ciertas euforbias secas de Canarias, y su soldado tiene mandíbulas largas y tibias muy gruesas.",
+  "justification": "El libro indica que Bifiditermes rogierae (Islas Canarias) está «presente en el interior de ciertas Euphorbias secas». Por eso en esta foto de la serie no se ve ninguna termita: la colonia vive dentro de la madera seca de la planta.",
   "ref": "Libro «660 fotografías sobre las termitas y su control» (D. Mora), p. 323 (fotos P578–P591)",
   "img": "img/id/m202.jpg",
   "credit": "Foto: © David Mora, «660 fotografías sobre las termitas y su control»",
-  "gloss": "Arbóreo / arborícola: que vive o construye su nido en los árboles. Mandíbulas mordedoras: mandíbulas que muerden y cortan."
+  "gloss": "Euforbia (Euphorbia): género de plantas al que pertenecen, por ejemplo, las tabaibas y los cardones de Canarias. Kalotermitidae: familia de las termitas de madera seca (Kalotermes, Cryptotermes, Neotermes…). Arbóreo / arborícola: que vive o construye su nido en los árboles."
  },
  {
   "id": "M203",
@@ -5041,7 +5052,7 @@ body.slides .header-card .instructions li{margin:2px 0}
     ];
     const BASE_COUNTS = blocks.map((b) => b.count);
     const QN_KEY = "termitas_numq_" + location.pathname;
-    let numQ = (() => { const v = +localStorage.getItem(QN_KEY); return [10, 15, 20, 25].includes(v) ? v : 20; })();
+    let numQ = (() => { let v = 20; try { v = +localStorage.getItem(QN_KEY); } catch (e) {} return [10, 15, 20, 25].includes(v) ? v : 20; })();
     // Reparte numQ preguntas entre los bloques en proporción a su tamaño (mínimo 1 por bloque si caben)
     function allocCounts(N, caps) {
       const S = BASE_COUNTS.reduce((x, y) => x + y, 0);
@@ -5162,7 +5173,7 @@ body.slides .header-card .instructions li{margin:2px 0}
 
     function imgHtml(q, small) {
       if (!q.img) return "";
-      return `<figure class="q-figure${small ? " small" : ""}"><img src="${esc(q.img)}" alt="Foto para identificar" loading="lazy"><figcaption>${esc(q.credit)}</figcaption></figure>`;
+      return `<figure class="q-figure${small ? " small" : ""}"><img src="${esc(q.img)}" alt="Foto para identificar" loading="lazy" onclick="zoomPhoto(this.src)"><span class="zoom-hint">🔍 Ampliar</span><figcaption>${esc(q.credit)}</figcaption></figure>`;
     }
 
     function feedbackHtml(q, header) {
@@ -5612,6 +5623,57 @@ body.slides .header-card .instructions li{margin:2px 0}
         renderQuiz();
       });
       paint();
+    })();
+
+    // ===== Ampliar fotos: toca la foto; pellizca, doble toque o botones + / − =====
+    (function () {
+      const box = document.createElement("div");
+      box.className = "zoom-box"; box.id = "zoomBox";
+      box.innerHTML = `<div class="zoom-tip">Pellizca o toca dos veces para ampliar · arrastra para mover</div><img alt="Foto ampliada"><div class="zoom-bar"><button type="button" data-z="-" aria-label="Alejar">−</button><button type="button" data-z="+" aria-label="Acercar">+</button><button type="button" class="zx" aria-label="Cerrar">✕ Cerrar</button></div>`;
+      document.body.appendChild(box);
+      const img = box.querySelector("img");
+      let sc = 1, tx = 0, ty = 0;
+      const pts = new Map();
+      let pinch = null, drag = null, lastTap = 0;
+      const apply = () => { img.style.transform = `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(${sc})`; };
+      const clamp = () => { sc = Math.min(6, Math.max(1, sc)); if (sc === 1) { tx = 0; ty = 0; } };
+      const open = (src) => { img.src = src; sc = 1; tx = 0; ty = 0; apply(); box.classList.add("show"); };
+      const close = () => { box.classList.remove("show"); pts.clear(); pinch = drag = null; };
+      window.zoomPhoto = open;
+      box.querySelector(".zx").onclick = close;
+      box.querySelectorAll("[data-z]").forEach((b) => b.onclick = () => { sc *= b.dataset.z === "+" ? 1.6 : 1 / 1.6; clamp(); apply(); });
+      ["touchstart", "touchmove", "touchend"].forEach((ev) => box.addEventListener(ev, (e) => e.stopPropagation(), { passive: true }));
+      document.addEventListener("keydown", (e) => { if (!box.classList.contains("show")) return; if (e.key === "Escape") close(); e.stopPropagation(); }, true);
+      img.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        img.setPointerCapture(e.pointerId);
+        pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pts.size === 2) {
+          const [a, b] = [...pts.values()];
+          pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), sc };
+          drag = null;
+        } else if (pts.size === 1) {
+          drag = { x: e.clientX, y: e.clientY, tx, ty };
+          const now = Date.now();
+          if (now - lastTap < 300) { sc = sc > 1 ? 1 : 2.5; clamp(); apply(); drag = null; }
+          lastTap = now;
+        }
+      });
+      img.addEventListener("pointermove", (e) => {
+        if (!pts.has(e.pointerId)) return;
+        pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pinch && pts.size === 2) {
+          const [a, b] = [...pts.values()];
+          sc = pinch.sc * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d; clamp(); apply();
+        } else if (drag && sc > 1) {
+          tx = drag.tx + e.clientX - drag.x; ty = drag.ty + e.clientY - drag.y; apply();
+        }
+      });
+      const up = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (pts.size === 0) drag = null; };
+      img.addEventListener("pointerup", up);
+      img.addEventListener("pointercancel", up);
+      box.addEventListener("wheel", (e) => { e.preventDefault(); sc *= e.deltaY < 0 ? 1.15 : 1 / 1.15; clamp(); apply(); }, { passive: false });
+      box.addEventListener("click", (e) => { if (e.target === box) close(); });
     })();
     generateExam();
     renderQuiz();
