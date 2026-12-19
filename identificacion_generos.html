@@ -618,6 +618,13 @@ body.slides .header-card .instructions li{margin:2px 0}
 .qn-btn{min-width:64px;padding:6px 12px;font-size:1.05rem;font-weight:700;border-radius:12px;border:2px solid #124a7e;background:#fff;color:#124a7e;cursor:pointer}
 .qn-btn.on{background:#124a7e;color:#fff}
 @media print{.qn-box{display:none}}
+.rank-me{font-size:1.15rem;margin:4px 0 10px;padding:10px 12px;border-radius:12px;background:#e8f5ec;color:#0f2238}
+.rank-table tr.me td{font-weight:700;background:#dff3e5}
+.rank-overlay.mine{background:rgba(10,25,45,.94)}
+@media (max-width:560px){.rank-panel{padding:18px 12px}.rank-table{font-size:.9rem;width:100%}.rank-table th,.rank-table td{padding:6px 4px!important;letter-spacing:0!important}.rank-table th{font-size:.7rem}}
+.rank-next{margin-top:14px}
+.rank-next .btn{font-size:1.25rem;padding:16px 32px;min-width:260px}
+.rank-overlay.show ~ .after-bar{display:none!important}
 </style>
 </head>
 <body>
@@ -5494,7 +5501,7 @@ body.slides .header-card .instructions li{margin:2px 0}
         l.forEach((r, k) => { if (prev === null || r.grade !== prev) pos = k + 1; prev = r.grade; r.pos = pos; });
         return l;
       }
-      function showRanking(final) {
+      function showRanking(final, me) {
         const list = load();
         const l = ranked(list);
         const medal = (p) => (p === 1 ? "🥇" : p === 2 ? "🥈" : p === 3 ? "🥉" : p + ".");
@@ -5504,16 +5511,23 @@ body.slides .header-card .instructions li{margin:2px 0}
           : final
             ? `<div class="rank-trophy">🏆</div><div class="rank-winner">${winners.length > 1 ? "¡Empate! Ganadores" : "¡Ganador/a"}: ${winners.map((w) => esc(w.name)).join(", ")}${winners.length > 1 ? "" : "!"}</div><div class="rank-prize">Premio a la mejor nota: ${formatGrade(winners[0].grade)} / 10</div>`
             : `<div class="rank-partial">Clasificación provisional: ${list.length} de ${MAX} participantes</div>`;
-        const rows = l.map((r) => `<tr class="${r.pos === 1 ? "top" : ""}"><td class="rk">${medal(r.pos)}</td><td>${esc(r.name)}</td><td class="gr">${formatGrade(r.grade)}</td><td class="ht">${r.hits}/${r.total}</td></tr>`).join("");
+        const meRow = me ? list.length - 1 : -1;
+        const mine = me ? list[meRow] : null;
+        const meHead = mine ? `<div class="rank-me"><strong>${esc(mine.name)}</strong>: nota <strong>${formatGrade(mine.grade)} / 10</strong> (${mine.hits} de ${mine.total} aciertos)</div>` : "";
+        const rows = l.map((r) => `<tr class="${r.pos === 1 ? "top" : ""}${r.i === meRow ? " me" : ""}"><td class="rk">${medal(r.pos)}</td><td>${esc(r.name)}</td><td class="gr">${formatGrade(r.grade)}</td><td class="ht">${r.hits}/${r.total}</td></tr>`).join("");
         ov.innerHTML = `<div class="rank-panel${final ? " final" : ""}">
-          <h2>Clasificación</h2>${head}
+          <h2>Clasificación</h2>${meHead}${head}
           ${l.length ? `<table class="rank-table"><thead><tr><th>Puesto</th><th>Participante</th><th>Nota</th><th>Aciertos</th></tr></thead><tbody>${rows}</tbody></table>` : ""}
+          ${me ? `<div class="rank-actions rank-next"><button class="btn btn-success" type="button" id="rankNext">Siguiente participante &#8250;</button></div>` : ""}
           <div class="rank-actions">
             <button class="btn btn-secondary" type="button" id="rankReset">Nueva ronda (borrar clasificación)</button>
-            <button class="btn btn-primary" type="button" id="rankClose">Cerrar</button>
+            <button class="btn btn-secondary" type="button" id="rankClose">${me ? "Ver mis respuestas" : "Cerrar"}</button>
           </div></div>`;
         ov.classList.add("show");
+        ov.classList.toggle("mine", !!me);
         document.getElementById("rankClose").onclick = () => ov.classList.remove("show");
+        const nx = document.getElementById("rankNext");
+        if (nx) nx.onclick = () => { ov.classList.remove("show"); resetQuiz(); };
         document.getElementById("rankReset").onclick = () => {
           if (!confirm("¿Borrar la clasificación y empezar una ronda nueva?")) return;
           save([]); ov.classList.remove("show"); info();
@@ -5567,7 +5581,7 @@ body.slides .header-card .instructions li{margin:2px 0}
           document.getElementById("abRank").onclick = () => showRanking(load().length >= MAX);
         }
         document.body.classList.add("finished");
-        if (list.length >= MAX) setTimeout(() => showRanking(true), 600);
+        showRanking(list.length >= MAX, true);
       };
     })();
 
