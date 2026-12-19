@@ -5531,6 +5531,7 @@ body.slides .header-card .instructions li{margin:2px 0}
         document.getElementById("rankReset").onclick = () => {
           if (!confirm("¿Borrar la clasificación y empezar una ronda nueva?")) return;
           save([]); ov.classList.remove("show"); info();
+          if (examFinished) resetQuiz();
         };
       }
       window.showRanking = showRanking;
