@@ -612,6 +612,12 @@ body.slides .header-card .instructions li{margin:2px 0}
 .review-item .ri-bad{color:var(--red-text)}
 .review-item .ri-ok{color:var(--green-text);font-weight:600}
 .review-item .ri-ref{display:block;color:var(--muted);font-size:.84rem;margin-top:4px}
+.qn-box{margin:4px 0 0;text-align:center;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.qn-box .qn-label{font-weight:700;font-size:.95rem}
+.qn-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.qn-btn{min-width:64px;padding:6px 12px;font-size:1.05rem;font-weight:700;border-radius:12px;border:2px solid #124a7e;background:#fff;color:#124a7e;cursor:pointer}
+.qn-btn.on{background:#124a7e;color:#fff}
+@media print{.qn-box{display:none}}
 </style>
 </head>
 <body>
@@ -636,7 +642,7 @@ body.slides .header-card .instructions li{margin:2px 0}
         <span class="hero-kicker">Identificación y comportamiento · Por géneros</span>
         <h1>Conocimiento de las <em>Termitas</em> por géneros</h1>
         <p class="hero-sub">Fotos del libro «660 fotografías sobre las termitas y su control» de David Mora</p>
-        <div class="hero-chips"><span>30 preguntas con foto</span><span>9 bloques, uno por género</span><span>Sin límite de tiempo</span><span>Banco de 270 preguntas</span></div>
+        <div class="hero-chips"><span>10, 15, 20 o 25 preguntas con foto</span><span>9 bloques, uno por género</span><span>Sin límite de tiempo</span><span>Banco de 270 preguntas</span></div>
       </div>
     </header>
     <section class="card header-card">
@@ -644,18 +650,18 @@ body.slides .header-card .instructions li{margin:2px 0}
       <div class="instructions">
         <strong>Instrucciones:</strong>
         <ul>
-          <li>Cada vez que abres o reinicias la página se genera un examen distinto de <strong>30 preguntas con foto</strong> elegidas al azar de un banco de <strong>270 preguntas</strong>, todas con fotos del libro de David Mora, así que cada intento es distinto. No hay límite de tiempo.</li>
+          <li>Cada vez que abres o reinicias la página se genera un examen distinto con el <strong>número de preguntas con foto que elijas (10, 15, 20 o 25)</strong>, elegidas al azar de un banco de <strong>270 preguntas</strong>, todas con fotos del libro de David Mora, así que cada intento es distinto. No hay límite de tiempo.</li>
           <li>Hay <strong>un bloque por cada género</strong> del libro (9 bloques):
             <ol style="margin: 4px 0 0 18px;">
-              <li><em>Coptotermes</em> (<em>C. gestroi</em>): 4 preguntas.</li>
-              <li><em>Heterotermes</em>: 3 preguntas.</li>
-              <li><em>Reticulitermes</em> (<em>R. grassei</em>, <em>R. banyulensis</em>, <em>R. flavipes</em>): 10 preguntas.</li>
-              <li><em>Cryptotermes</em> (<em>C. brevis</em>): 3 preguntas.</li>
-              <li><em>Nasutitermes</em> (<em>N. nigriceps</em>, <em>N. corniger</em>, <em>N. hubbardi</em> y otras): 4 preguntas.</li>
-              <li><em>Kalotermes</em> (<em>K. flavicollis</em>): 2 preguntas.</li>
-              <li><em>Bifiditermes</em> (<em>B. rogierae</em>): 2 preguntas.</li>
-              <li><em>Neotermes</em>: 1 pregunta.</li>
-              <li><em>Termes</em> (<em>T. hispaniolae</em>): 1 pregunta.</li>
+              <li><em>Coptotermes</em> (<em>C. gestroi</em>).</li>
+              <li><em>Heterotermes</em>.</li>
+              <li><em>Reticulitermes</em> (<em>R. grassei</em>, <em>R. banyulensis</em>, <em>R. flavipes</em>).</li>
+              <li><em>Cryptotermes</em> (<em>C. brevis</em>).</li>
+              <li><em>Nasutitermes</em> (<em>N. nigriceps</em>, <em>N. corniger</em>, <em>N. hubbardi</em> y otras).</li>
+              <li><em>Kalotermes</em> (<em>K. flavicollis</em>).</li>
+              <li><em>Bifiditermes</em> (<em>B. rogierae</em>).</li>
+              <li><em>Neotermes</em>.</li>
+              <li><em>Termes</em> (<em>T. hispaniolae</em>).</li>
             </ol>
           </li>
           <li>Escribe tu <strong>nombre</strong> antes de empezar. Al terminar 10 participantes sale la <strong>clasificación</strong> con el ganador. Los resultados se guardan solo en este dispositivo.</li>
@@ -5014,7 +5020,7 @@ body.slides .header-card .instructions li{margin:2px 0}
  }
 ];
 
-    // Bloques y número de preguntas que entran en cada examen (total 30)
+    // Bloques y número de preguntas que entran en cada examen (base 30; se reparten en proporción al número elegido)
     const blocks = [
       { id: 1, title: "Bloque 1. Coptotermes", count: 4 },
       { id: 2, title: "Bloque 2. Heterotermes", count: 3 },
@@ -5026,6 +5032,22 @@ body.slides .header-card .instructions li{margin:2px 0}
       { id: 8, title: "Bloque 8. Neotermes", count: 1 },
       { id: 9, title: "Bloque 9. Termes", count: 1 }
     ];
+    const BASE_COUNTS = blocks.map((b) => b.count);
+    const QN_KEY = "termitas_numq_" + location.pathname;
+    let numQ = (() => { const v = +localStorage.getItem(QN_KEY); return [10, 15, 20, 25].includes(v) ? v : 20; })();
+    // Reparte numQ preguntas entre los bloques en proporción a su tamaño (mínimo 1 por bloque si caben)
+    function allocCounts(N, caps) {
+      const S = BASE_COUNTS.reduce((x, y) => x + y, 0);
+      const c = blocks.map((_, i) => (N >= blocks.length && caps[i] > 0 ? 1 : 0));
+      let left = N - c.reduce((x, y) => x + y, 0);
+      while (left > 0) {
+        let best = -1, bd = -Infinity;
+        blocks.forEach((_, i) => { if (c[i] >= caps[i]) return; const d = BASE_COUNTS[i] * N / S - c[i]; if (d > bd || (d === bd && BASE_COUNTS[i] > BASE_COUNTS[best])) { bd = d; best = i; } });
+        if (best < 0) break;
+        c[best]++; left--;
+      }
+      return c;
+    }
 
     // Registro opcional de resultados en un formulario de Google.
     // Déjalo vacío para no enviar nada. Si creas un formulario, pon aquí su URL .../formResponse
@@ -5057,8 +5079,10 @@ body.slides .header-card .instructions li{margin:2px 0}
       questions = [];
       let n = 1;
       const seen = new Set();
-      blocks.forEach((b) => {
-        const pool = shuffle(BANK.filter((q) => q.block === b.id)).filter((q) => { const k = q.text; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, b.count);
+      const pools = blocks.map((b) => shuffle(BANK.filter((q) => q.block === b.id)).filter((q) => { const k = q.text; if (seen.has(k)) return false; seen.add(k); return true; }));
+      const counts = allocCounts(numQ, pools.map((p) => p.length));
+      blocks.forEach((b, bi) => {
+        const pool = pools[bi].slice(0, counts[bi]);
         b.count = pool.length;
         pool.forEach((q) => {
           const options = shuffle([q.correct, ...q.wrong]);
@@ -5094,6 +5118,7 @@ body.slides .header-card .instructions li{margin:2px 0}
       container.innerHTML = "";
 
       blocks.forEach((b) => {
+        if (!b.count) return;
         const blockHeader = document.createElement("div");
         blockHeader.className = "block-title";
         blockHeader.innerHTML = `${esc(b.title)} <span>${b.count} preguntas</span>`;
@@ -5546,6 +5571,33 @@ body.slides .header-card .instructions li{margin:2px 0}
       };
     })();
 
+
+    // ===== Elegir el número de preguntas (10, 15, 20 o 25) =====
+    (function () {
+      const card = document.querySelector(".header-card");
+      const box = document.createElement("div");
+      box.className = "qn-box";
+      box.id = "qnBox";
+      box.innerHTML = `<div class="qn-label">¿Cuántas preguntas quieres responder?</div><div class="qn-btns">` +
+        [10, 15, 20, 25].map((n) => `<button type="button" class="qn-btn" data-n="${n}">${n}</button>`).join("") + `</div>`;
+      const start = card.querySelector(".slide-start");
+      if (start) card.insertBefore(box, start); else card.appendChild(box);
+      const paint = () => box.querySelectorAll(".qn-btn").forEach((b) => b.classList.toggle("on", +b.dataset.n === numQ));
+      box.querySelectorAll(".qn-btn").forEach((b) => b.onclick = () => {
+        const n = +b.dataset.n;
+        if (n === numQ) return;
+        if (!examFinished && Object.keys(userAnswers).length > 0 &&
+            !confirm("Cambiar el número de preguntas empieza un cuestionario nuevo. ¿Continuar?")) return;
+        numQ = n;
+        try { localStorage.setItem(QN_KEY, String(n)); } catch (e) {}
+        paint();
+        userAnswers = {};
+        examFinished = false;
+        generateExam();
+        renderQuiz();
+      });
+      paint();
+    })();
     generateExam();
     renderQuiz();
 
