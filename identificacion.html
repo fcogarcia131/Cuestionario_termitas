@@ -551,6 +551,10 @@ body.slides .slide-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-ind
 .slide-fill{height:100%;width:0;background:linear-gradient(90deg,#14a3a3,#5fd38d);border-radius:999px;transition:width .3s}
 @media print{.slide-nav{display:none!important}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.missing-list .ml-title{font-weight:700;color:#9a3412;margin:14px 0 10px}
+.missing-list .ml-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.missing-list .ml-btn{min-width:56px;height:56px;border-radius:12px;border:2px solid #f59e0b;background:#fff7e6;color:#9a3412;font-size:1.25rem;font-weight:800;cursor:pointer}
+.missing-list .ml-btn:hover{background:#fde9c4}
 .player-box{display:none}
 body.slides .player-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin-top:12px;font-size:.9rem}
 .player-box label{font-weight:700;color:#0f2238}
@@ -658,6 +662,7 @@ body.slides .header-card .instructions li{margin:2px 0}
     <!-- Botón para finalizar examen -->
     <section class="card finish-box" id="finishBox">
       <p id="finishHint">Cuando hayas respondido todas las preguntas, pulsa el botón para finalizar el examen y obtener tu nota sobre 10.</p>
+      <div class="missing-list" id="missingList"></div>
       <button class="btn btn-success" onclick="finishExam(false)">Finalizar examen y calcular nota</button>
     </section>
 
@@ -5153,7 +5158,7 @@ body.slides .header-card .instructions li{margin:2px 0}
       document.getElementById("progressBar").style.width = `${(answeredTotal / questions.length) * 100}%`;
       const remaining = questions.length - answeredTotal;
       document.getElementById("finishHint").textContent = remaining > 0
-        ? `Te faltan ${remaining} preguntas por responder. Puedes completarlas o finalizar ahora (las preguntas en blanco cuentan como no acertadas).`
+        ? (remaining === 1 ? "Te falta 1 pregunta por responder. Puedes completarla o finalizar ahora (las preguntas en blanco cuentan como no acertadas)." : `Te faltan ${remaining} preguntas por responder. Puedes completarlas o finalizar ahora (las preguntas en blanco cuentan como no acertadas).`)
         : "Has respondido a todas las preguntas.";
     }
 
@@ -5162,7 +5167,7 @@ body.slides .header-card .instructions li{margin:2px 0}
 
       const unanswered = questions.length - Object.keys(userAnswers).length;
       if (!autoTriggered && unanswered > 0) {
-        if (!confirm(`Te quedan ${unanswered} preguntas sin responder (contarán como no acertadas). ¿Deseas finalizar el examen y calcular tu nota ahora?`)) return;
+        if (!confirm(unanswered === 1 ? "Te queda 1 pregunta sin responder (contará como no acertada). ¿Deseas finalizar el examen y calcular tu nota ahora?" : `Te quedan ${unanswered} preguntas sin responder (contarán como no acertadas). ¿Deseas finalizar el examen y calcular tu nota ahora?`)) return;
       }
 
       examFinished = true;
@@ -5340,6 +5345,13 @@ body.slides .header-card .instructions li{margin:2px 0}
           label = `Finalizar<span>${Object.keys(userAnswers).length} de ${n} respondidas</span>`;
         }
         document.getElementById("slLabel").innerHTML = label;
+        const ml = document.getElementById("missingList");
+        if (ml) {
+          const miss = questions.filter((q) => userAnswers[q.id] === undefined);
+          ml.innerHTML = cur === slides.length - 1 && miss.length
+            ? `<div class="ml-title">${miss.length === 1 ? "Te falta esta pregunta (pulsa para ir a ella):" : "Te faltan estas preguntas (pulsa en una para ir a ella):"}</div><div class="ml-btns">${miss.map((q) => `<button type="button" class="ml-btn" onclick="slideTo(${q.id})">${q.id}</button>`).join("")}</div>`
+            : "";
+        }
         document.getElementById("slFill").style.width = `${(cur / (slides.length - 1)) * 100}%`;
         document.getElementById("slPrev").disabled = cur === 0;
         document.getElementById("slNext").disabled = cur === slides.length - 1;
@@ -5359,6 +5371,11 @@ body.slides .header-card .instructions li{margin:2px 0}
         window.scrollTo({ top: 0, behavior: dir ? "smooth" : "auto" });
       }
       window.slideGo = (d) => { if (active()) show(cur + d, d); };
+      window.slideTo = (n) => {
+        if (active()) { show(n, -1); return; }
+        const el = document.getElementById("q-" + n);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
       document.getElementById("slPrev").onclick = () => slideGo(-1);
       document.getElementById("slNext").onclick = () => slideGo(1);
       document.addEventListener("keydown", (e) => {
