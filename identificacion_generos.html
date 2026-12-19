@@ -555,6 +555,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .missing-list .ml-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .missing-list .ml-btn{min-width:56px;height:56px;border-radius:12px;border:2px solid #f59e0b;background:#fff7e6;color:#9a3412;font-size:1.25rem;font-weight:800;cursor:pointer}
 .missing-list .ml-btn:hover{background:#fde9c4}
+.after-bar{display:none}
+body.finished .after-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:12px;justify-content:center;flex-wrap:wrap;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#0f2238;box-shadow:0 -4px 18px rgba(0,0,0,.18)}
+body.finished .after-bar .btn{font-size:1.1rem;padding:14px 26px;min-width:220px}
+body.finished{padding-bottom:110px}
+@media print{.after-bar{display:none!important}}
 .player-box{display:none}
 body.slides .player-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin-top:12px;font-size:.9rem}
 .player-box label{font-weight:700;color:#0f2238}
@@ -5348,7 +5353,7 @@ body.slides .header-card .instructions li{margin:2px 0}
           const q = questions[cur - 1];
           const b = blocks.find((x) => x.id === q.block);
           const done = userAnswers[q.id] !== undefined ? " ✓" : "";
-          label = `Pregunta ${cur} de ${n}${done}<span>${b ? esc(b.title) : ""}</span>`;
+          label = `Pregunta ${cur} de ${n}${done}<span>${review ? "Repasando las preguntas sin responder: › lleva a la siguiente pendiente" : b ? esc(b.title) : ""}</span>`;
         } else {
           label = `Finalizar<span>${Object.keys(userAnswers).length} de ${n} respondidas</span>`;
         }
@@ -5374,13 +5379,23 @@ body.slides .header-card .instructions li{margin:2px 0}
           if (dir) e.classList.add(dir > 0 ? "slide-in-right" : "slide-in-left");
         });
         cur = i;
+        if (i === slides.length - 1 || i === 0) review = false;
         update();
         document.body.classList.toggle("slide-intro", i === 0);
         window.scrollTo({ top: 0, behavior: dir ? "smooth" : "auto" });
       }
-      window.slideGo = (d) => { if (active()) show(cur + d, d); };
+      let review = false;
+      window.slideGo = (d) => {
+        if (!active()) return;
+        if (review && d > 0 && cur > 0 && cur < slides.length - 1) {
+          const nxt = questions.find((q) => q.id > cur && userAnswers[q.id] === undefined);
+          show(nxt ? nxt.id : slides.length - 1, 1);
+          return;
+        }
+        show(cur + d, d);
+      };
       window.slideTo = (n) => {
-        if (active()) { show(n, -1); return; }
+        if (active()) { review = true; show(n, 1); return; }
         const el = document.getElementById("q-" + n);
         if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
       };
@@ -5486,6 +5501,7 @@ body.slides .header-card .instructions li{margin:2px 0}
       renderQuiz = function () {
         _render2();
         if (clearName) { document.getElementById("playerName").value = ""; clearName = false; }
+        document.body.classList.remove("finished");
         info();
       };
       const _finish2 = finishExam;
@@ -5515,6 +5531,17 @@ body.slides .header-card .instructions li{margin:2px 0}
         }
         const nb = [...acts.querySelectorAll("button")].find((x) => /Nuevo examen|Siguiente participante/.test(x.textContent));
         if (nb) nb.textContent = "Siguiente participante";
+        let bar = document.getElementById("afterBar");
+        if (!bar) {
+          bar = document.createElement("div");
+          bar.id = "afterBar";
+          bar.className = "after-bar";
+          bar.innerHTML = `<button class="btn btn-primary" type="button" id="abNext">Siguiente participante &#8250;</button><button class="btn btn-success" type="button" id="abRank">Ver clasificación 🏆</button>`;
+          document.body.appendChild(bar);
+          document.getElementById("abNext").onclick = () => resetQuiz();
+          document.getElementById("abRank").onclick = () => showRanking(load().length >= MAX);
+        }
+        document.body.classList.add("finished");
         if (list.length >= MAX) setTimeout(() => showRanking(true), 600);
       };
     })();
