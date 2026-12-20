@@ -668,7 +668,7 @@ body.slides .header-card .instructions li{margin:2px 0}
       <div class="instructions">
         <strong>Instrucciones:</strong>
         <ul>
-          <li>Cada vez que abres o reinicias la página se genera un examen distinto con el <strong>número de preguntas con foto que elijas (10, 15, 20 o 25)</strong>, elegidas al azar de un banco de <strong>270 preguntas</strong>, todas con fotos del libro de David Mora, así que cada intento es distinto. No hay límite de tiempo.</li>
+          <li>Cada vez que abres o reinicias la página se genera un cuestionario distinto con el <strong>número de preguntas con foto que elijas (10, 15, 20 o 25)</strong>, elegidas al azar de un banco de <strong>270 preguntas</strong>, todas con fotos del libro de David Mora, así que cada intento es distinto. No hay límite de tiempo.</li>
           <li>Los <strong>4 bloques</strong> son:
             <ol style="margin: 4px 0 0 18px;">
               <li>Soldados: identificar el género o la especie.</li>
@@ -688,16 +688,16 @@ body.slides .header-card .instructions li{margin:2px 0}
 
     <div id="quizContainer"></div>
 
-    <!-- Botón para finalizar examen -->
+    <!-- Botón para finalizar el cuestionario -->
     <section class="card finish-box" id="finishBox">
-      <p id="finishHint">Cuando hayas respondido todas las preguntas, pulsa el botón para finalizar el examen y obtener tu nota sobre 10.</p>
+      <p id="finishHint">Cuando hayas respondido todas las preguntas, pulsa el botón para finalizar el cuestionario y obtener tu nota sobre 10.</p>
       <div class="missing-list" id="missingList"></div>
       <button class="btn btn-success" onclick="finishExam(false)">Finalizar examen y calcular nota</button>
     </section>
 
     <!-- Panel de calificación final (solo visible al terminar) -->
     <section class="card summary-card" id="summaryCard">
-      <h2>Resultado Final del Examen</h2>
+      <h2>Resultado final del cuestionario</h2>
       <div id="examDate" style="color: var(--muted); font-size: 0.95rem; margin-bottom: 10px;"></div>
       <div class="grade-badge" id="gradeBadge"></div>
       <div class="big-score" id="finalGrade10">0,00 / 10</div>
@@ -714,7 +714,7 @@ body.slides .header-card .instructions li{margin:2px 0}
 
       <div class="actions">
         <button class="btn btn-primary" onclick="window.print()">Imprimir / Guardar PDF</button>
-        <button class="btn btn-secondary" onclick="resetQuiz()">Nuevo examen</button>
+        <button class="btn btn-secondary" onclick="resetQuiz()">Nuevo cuestionario</button>
       </div>
     </section>
   </main>
@@ -5215,7 +5215,7 @@ body.slides .header-card .instructions li{margin:2px 0}
 
       const unanswered = questions.length - Object.keys(userAnswers).length;
       if (!autoTriggered && unanswered > 0) {
-        if (!confirm(unanswered === 1 ? "Te queda 1 pregunta sin responder (contará como no acertada). ¿Deseas finalizar el examen y calcular tu nota ahora?" : `Te quedan ${unanswered} preguntas sin responder (contarán como no acertadas). ¿Deseas finalizar el examen y calcular tu nota ahora?`)) return;
+        if (!confirm(unanswered === 1 ? "Te queda 1 pregunta sin responder (contará como no acertada). ¿Deseas finalizar el cuestionario y calcular tu nota ahora?" : `Te quedan ${unanswered} preguntas sin responder (contarán como no acertadas). ¿Deseas finalizar el cuestionario y calcular tu nota ahora?`)) return;
       }
 
       examFinished = true;
@@ -5339,7 +5339,7 @@ body.slides .header-card .instructions li{margin:2px 0}
 
     function resetQuiz() {
       if (!examFinished && Object.keys(userAnswers).length > 0 &&
-          !confirm("¿Seguro que quieres empezar un examen nuevo y borrar todas las respuestas?")) {
+          !confirm("¿Seguro que quieres empezar un cuestionario nuevo y borrar todas las respuestas?")) {
         return;
       }
       userAnswers = {};
@@ -5572,7 +5572,7 @@ body.slides .header-card .instructions li{margin:2px 0}
           b.onclick = () => showRanking(load().length >= MAX);
           acts.appendChild(b);
         }
-        const nb = [...acts.querySelectorAll("button")].find((x) => /Nuevo examen|Siguiente participante/.test(x.textContent));
+        const nb = [...acts.querySelectorAll("button")].find((x) => /Nuevo examen|Nuevo cuestionario|Siguiente participante/.test(x.textContent));
         if (nb) nb.textContent = "Siguiente participante";
         let bar = document.getElementById("afterBar");
         if (!bar) {
