@@ -1,7 +1,8 @@
 # Cuestionario sobre termitas
 
-Dos páginas:
-- `index.html`: cuestionario teórico (30 preguntas, 5 bloques).
+Páginas:
+- `index.html`: menú principal con los tres cuestionarios y la clasificación de cada uno.
+- `teorico.html`: cuestionario teórico (30 preguntas, 5 bloques).
 - `identificacion.html`: cuestionario con fotos sobre identificación y comportamiento de las termitas (30 preguntas de un banco de 270, todas con fotos del libro de David Mora, en 4 bloques: soldados, castas, alados e indicios, daños, nidos y comportamiento).
 - `identificacion_generos.html`: la misma colección de 270 preguntas con fotos, pero con un bloque por cada género del libro (Coptotermes, Heterotermes, Reticulitermes, Cryptotermes, Nasutitermes, Kalotermes, Bifiditermes, Neotermes y Termes); 30 preguntas por cuestionario. `identificacion_especies.html` redirige aquí.
 

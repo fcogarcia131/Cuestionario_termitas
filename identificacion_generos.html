@@ -636,6 +636,9 @@ body.slides .header-card .instructions li{margin:2px 0}
 .zoom-bar button.zx{background:#c0392b;color:#fff;font-size:1.1rem;padding:0 18px}
 .zoom-tip{position:absolute;top:10px;left:50%;transform:translateX(-50%);max-width:92vw;text-align:center;color:#fff;background:rgba(5,12,22,.7);padding:5px 12px;border-radius:999px;font-size:.85rem;z-index:2;pointer-events:none}
 @media print{.zoom-box,.zoom-hint{display:none!important}}
+.menu-link{display:inline-block;margin-left:14px;font-weight:700;color:#124a7e;text-decoration:none;padding:10px 6px}
+.menu-link:hover{text-decoration:underline}
+@media (max-width:560px){.menu-link{display:block;margin:6px 0 0}}
 </style>
 </head>
 <body>
@@ -5378,7 +5381,7 @@ body.slides .header-card .instructions li{margin:2px 0}
       if (intro.length && !document.getElementById("slStart")) {
         const go = document.createElement("div");
         go.className = "slide-start";
-        go.innerHTML = `<button class="btn btn-success" id="slStart" type="button">Empezar el cuestionario &#8250;</button>`;
+        go.innerHTML = `<button class="btn btn-success" id="slStart" type="button">Empezar el cuestionario &#8250;</button><a class="menu-link" href="index.html">&#8249; Menú principal</a>`;
         intro[intro.length - 1].appendChild(go);
         go.querySelector("button").onclick = () => slideGo(1);
       }
@@ -5484,6 +5487,16 @@ body.slides .header-card .instructions li{margin:2px 0}
     // ===== Participantes y clasificación (se guarda solo en este dispositivo) =====
     (function () {
       const MAX = 10;
+      const MENU = "index.html";
+      let cdT = null;
+      const goMenu = () => { if (cdT) clearInterval(cdT); location.href = MENU; };
+      function countdown(btn) {
+        let n = 15;
+        const lab = () => { btn.innerHTML = `Volver al menú principal (${n}) &#8250;`; };
+        lab();
+        if (cdT) clearInterval(cdT);
+        cdT = setInterval(() => { n--; if (n <= 0) goMenu(); else lab(); }, 1000);
+      }
       const KEY = "termitas_ranking_" + location.pathname;
       const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
       const save = (l) => { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {} };
@@ -5529,20 +5542,20 @@ body.slides .header-card .instructions li{margin:2px 0}
         ov.innerHTML = `<div class="rank-panel${final ? " final" : ""}">
           <h2>Clasificación</h2>${meHead}${head}
           ${l.length ? `<table class="rank-table"><thead><tr><th>Puesto</th><th>Participante</th><th>Nota</th><th>Aciertos</th></tr></thead><tbody>${rows}</tbody></table>` : ""}
-          ${me ? `<div class="rank-actions rank-next"><button class="btn btn-success" type="button" id="rankNext">Siguiente participante &#8250;</button></div>` : ""}
+          ${me ? `<div class="rank-actions rank-next"><button class="btn btn-success" type="button" id="rankNext">Volver al menú principal &#8250;</button></div>` : ""}
           <div class="rank-actions">
             <button class="btn btn-secondary" type="button" id="rankReset">Nueva ronda (borrar clasificación)</button>
             <button class="btn btn-secondary" type="button" id="rankClose">${me ? "Ver mis respuestas" : "Cerrar"}</button>
           </div></div>`;
         ov.classList.add("show");
         ov.classList.toggle("mine", !!me);
-        document.getElementById("rankClose").onclick = () => ov.classList.remove("show");
+        document.getElementById("rankClose").onclick = () => { if (cdT) clearInterval(cdT); ov.classList.remove("show"); };
         const nx = document.getElementById("rankNext");
-        if (nx) nx.onclick = () => { ov.classList.remove("show"); resetQuiz(); };
+        if (nx) { nx.onclick = goMenu; countdown(nx); }
         document.getElementById("rankReset").onclick = () => {
           if (!confirm("¿Borrar la clasificación y empezar una ronda nueva?")) return;
           save([]); ov.classList.remove("show"); info();
-          if (examFinished) resetQuiz();
+          if (examFinished) goMenu();
         };
       }
       window.showRanking = showRanking;
@@ -5587,9 +5600,9 @@ body.slides .header-card .instructions li{margin:2px 0}
           bar = document.createElement("div");
           bar.id = "afterBar";
           bar.className = "after-bar";
-          bar.innerHTML = `<button class="btn btn-primary" type="button" id="abNext">Siguiente participante &#8250;</button><button class="btn btn-success" type="button" id="abRank">Ver clasificación 🏆</button>`;
+          bar.innerHTML = `<button class="btn btn-primary" type="button" id="abNext">Volver al menú principal &#8250;</button><button class="btn btn-success" type="button" id="abRank">Ver clasificación 🏆</button>`;
           document.body.appendChild(bar);
-          document.getElementById("abNext").onclick = () => resetQuiz();
+          document.getElementById("abNext").onclick = goMenu;
           document.getElementById("abRank").onclick = () => showRanking(load().length >= MAX);
         }
         document.body.classList.add("finished");
