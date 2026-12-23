@@ -640,6 +640,13 @@ body.slides .header-card .instructions li{margin:2px 0}
 .menu-link{display:inline-block;margin-left:14px;font-weight:700;color:#124a7e;text-decoration:none;padding:10px 6px}
 .menu-link:hover{text-decoration:underline}
 @media (max-width:560px){.menu-link{display:block;margin:6px 0 0}}
+.q-block{display:none}
+body.slides .q-block{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-4px 0 12px;padding:8px 12px;border-radius:12px;background:#eaf2fb;color:#0f4c81;font-weight:800;font-size:.95rem;line-height:1.3}
+body.slides .q-block small{font-weight:600;color:#4a5868;font-size:.82rem}
+body.slides .q-block.first{background:#124a7e;color:#fff}
+body.slides .q-block.first small{color:#dbe7f3}
+body.slides .q-block .nb{background:#1e9e4a;color:#fff;border-radius:999px;padding:2px 9px;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
+@media print{.q-block{display:none!important}}
 </style>
 </head>
 <body>
@@ -3518,6 +3525,28 @@ body.slides .header-card .instructions li{margin:2px 0}
       img.addEventListener("pointercancel", up);
       box.addEventListener("wheel", (e) => { e.preventDefault(); sc *= e.deltaY < 0 ? 1.15 : 1 / 1.15; clamp(); apply(); }, { passive: false });
       box.addEventListener("click", (e) => { if (e.target === box) close(); });
+    })();
+
+    // ===== Rótulo del bloque en cada pregunta (modo diapositiva) =====
+    (function () {
+      const _r = renderQuiz;
+      renderQuiz = function () {
+        _r();
+        const shown = blocks.filter((b) => b.count > 0);
+        let prev = null;
+        questions.forEach((q) => {
+          const card = document.getElementById("q-" + q.id);
+          if (!card || card.querySelector(".q-block")) return;
+          const b = blocks.find((x) => x.id === q.block);
+          const k = shown.indexOf(b) + 1;
+          const first = q.block !== prev;
+          prev = q.block;
+          const tag = document.createElement("div");
+          tag.className = "q-block" + (first ? " first" : "");
+          tag.innerHTML = `${first ? '<span class="nb">Nuevo bloque</span>' : ""}<span>${esc(b.title)}</span><small>(${k} de ${shown.length} · ${b.count} ${b.count === 1 ? "pregunta" : "preguntas"})</small>`;
+          card.insertBefore(tag, card.firstChild);
+        });
+      };
     })();
     generateExam();
     renderQuiz();
